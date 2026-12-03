@@ -2,7 +2,9 @@ import { Button } from "./ui.js";
 import { isBackdropClick } from "./dialog.js";
 import { useEffect, useRef, useState } from "react";
 import styles from "./PwaControls.module.css";
+import { useLocale } from "./Locale.js";
 export default function PwaControls() {
+  const { t } = useLocale();
   const [ready, setReady] = useState(false),
     [failed, setFailed] = useState(false),
     [online, setOnline] = useState(true),
@@ -116,28 +118,30 @@ export default function PwaControls() {
       cleanups.forEach((fn) => fn());
     };
   }, []);
-  const status = ready
-    ? online
-      ? "✓ Works offline"
-      : "✓ Works offline"
-    : !online
-      ? "Offline · setup incomplete"
-      : process.env.NODE_ENV !== "production"
-        ? "Offline: live app only"
-        : failed
-          ? "Offline setup unavailable"
-          : "Preparing offline tools…";
+  const status = t(
+    ready
+      ? online
+        ? "✓ Works offline"
+        : "✓ Works offline"
+      : !online
+        ? "Offline · setup incomplete"
+        : process.env.NODE_ENV !== "production"
+          ? "Offline: live app only"
+          : failed
+            ? "Offline setup unavailable"
+            : "Preparing offline tools…",
+  );
   return (
     <>
       <div className="app-controls">
         <Button
           className={`app-status ${styles.statusButton}`}
           data-install-app={prompt && !installed ? true : undefined}
-          aria-label={`${installed ? "App and offline status" : "Install MyDocPro"}: ${status}`}
+          aria-label={`${t(installed ? "App and offline status" : "Install MyDocPro")}: ${status}`}
           onClick={() => dialog.current.showModal()}
         >
           <span className={styles.installLabel}>
-            {installed ? "App & offline" : "Install app"}
+            {t(installed ? "App & offline" : "Install app")}
           </span>
           <span
             className={styles.offlineStatus}
@@ -157,33 +161,38 @@ export default function PwaControls() {
           if (isBackdropClick(e)) dialog.current.close();
         }}
       >
-        <h2 id="pwa-heading">MyDocPro, on your home screen</h2>
+        <h2 id="pwa-heading">{t("MyDocPro, on your home screen")}</h2>
         <p>
-          Keep your PDF and image tools a tap away. Your documents stay on your
-          device.
+          {t(
+            "Keep your PDF and image tools a tap away. Your documents stay on your device.",
+          )}
         </p>
         <p className="pwa-dialog-status">{status}.</p>
         <p hidden={!waiting}>
-          An update is ready. Finish your work, then close all MyDocPro tabs and
-          app windows and reopen to use it.
+          {t(
+            "An update is ready. Finish your work, then close all MyDocPro tabs and app windows and reopen to use it.",
+          )}
         </p>
         {installed ? (
-          <p>MyDocPro is running as an app.</p>
+          <p>{t("MyDocPro is running as an app.")}</p>
         ) : (
           <div className="pwa-install-help">
             <p>
-              Install from your browser menu, or use Share → Add to Home Screen
-              on iPhone and iPad.
+              {t(
+                "Install from your browser menu, or use Share → Add to Home Screen on iPhone and iPad.",
+              )}
             </p>
             <p>
-              If using an in-app browser, open the site in your usual browser
-              first.
+              {t(
+                "If using an in-app browser, open the site in your usual browser first.",
+              )}
             </p>
           </div>
         )}
         <p>
-          Your files and downloads are never saved in the app cache. Browser
-          storage eviction may remove offline availability.
+          {t(
+            "Your files and downloads are never saved in the app cache. Browser storage eviction may remove offline availability.",
+          )}
         </p>
         <div className="pwa-dialog-actions">
           {prompt && !installed && (
@@ -196,11 +205,11 @@ export default function PwaControls() {
                 await event.userChoice;
               }}
             >
-              Install MyDocPro
+              {t("Install MyDocPro")}
             </Button>
           )}
           <Button className="secondary" onClick={() => dialog.current.close()}>
-            Close
+            {t("Close")}
           </Button>
         </div>
       </dialog>

@@ -1,10 +1,12 @@
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { Button } from "./ui.js";
 import styles from "./WhatsAppChannel.module.css";
+import { useLocale } from "./Locale.js";
 
 const channelUrl = "https://whatsapp.com/channel/0029Vb9UJoV0G0XlFoX2C53h";
 
 export default function WhatsAppChannel({ visible = true }) {
+  const { t } = useLocale();
   return (
     <div
       className={`${styles.slot} ${visible ? "" : styles.pending}`}
@@ -19,7 +21,7 @@ export default function WhatsAppChannel({ visible = true }) {
         tabIndex={visible ? undefined : -1}
       >
         <MessageCircle width={20} height={20} aria-hidden="true" />
-        <span>Join our WhatsApp channel</span>
+        <span>{t("Join our WhatsApp channel")}</span>
         <ArrowUpRight width={16} height={16} aria-hidden="true" />
       </Button>
     </div>

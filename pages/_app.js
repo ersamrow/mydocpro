@@ -29,8 +29,15 @@ import SiteScripts from "../components/SiteScripts.js";
 import { Footer } from "../components/Shared.js";
 import { useEffect } from "react";
 import { catalogTool, listDocumentTools } from "../src/agent-catalog.js";
+import { LocaleProvider } from "../components/Locale.js";
+import { stripLocale } from "../src/localization.js";
+import "../src/localization.css";
 
 export default function App({ Component, pageProps }) {
+  const locale = pageProps.locale || "en";
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
   useEffect(() => {
     const context = navigator.modelContext;
     if (!context?.registerTool) return;
@@ -49,11 +56,21 @@ export default function App({ Component, pageProps }) {
     return () => controller.abort();
   }, []);
   return (
-    <div id="app" data-clarity-mask="true">
-      {!pageProps.exam && <SiteScripts />}
-      <Header id={pageProps.exam ? "exam-photo" : pageProps.id} />
-      <Component {...pageProps} />
-      <Footer examLinks={pageProps.examLinks} />
-    </div>
+    <LocaleProvider locale={locale}>
+      <div id="app" data-clarity-mask="true">
+        {!pageProps.exam && <SiteScripts />}
+        <Header
+          id={
+            pageProps.exam
+              ? "exam-photo"
+              : locale === "hi"
+                ? stripLocale("/" + pageProps.id).slice(1)
+                : pageProps.id
+          }
+        />
+        <Component {...pageProps} />
+        <Footer examLinks={pageProps.examLinks} />
+      </div>
+    </LocaleProvider>
   );
 }

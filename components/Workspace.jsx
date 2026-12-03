@@ -1,4 +1,5 @@
 import TrustBadges from "./TrustBadges.js";
+import { useLocale } from "./Locale.js";
 import {
   Button,
   Card,
@@ -52,6 +53,7 @@ const UpscSignaturePreset = dynamic(() => import("./UpscSignaturePreset.js"));
 const useResultUrl = useObjectUrl;
 
 function Download({ result }) {
+  const { t } = useLocale();
   const url = useResultUrl(result.blob);
   const format =
     result.blob.type === "application/pdf"
@@ -62,7 +64,7 @@ function Download({ result }) {
   if (!url)
     return (
       <Button className="primary" disabled>
-        Preparing download…
+        {t("Preparing download…")}
       </Button>
     );
   return (
@@ -72,9 +74,9 @@ function Download({ result }) {
       className="merge-bar-download"
       href={url}
       download={result.name}
-      aria-label={`Download ${result.name}`}
+      aria-label={t("Download {name}", { name: result.name })}
     >
-      Download {format} ↓
+      {t("Download {format} ↓", { format })}
     </Button>
   );
 }
@@ -93,10 +95,11 @@ function FileThumbnail({ file }) {
 }
 
 function SelectedImagePreview({ file }) {
+  const { t } = useLocale();
   const url = useResultUrl(file);
   return url ? (
     <div className="ui-source-preview">
-      <img src={url} alt={`Selected image: ${file.name}`} />
+      <img src={url} alt={t("Selected image: {name}", { name: file.name })} />
     </div>
   ) : null;
 }
@@ -114,6 +117,7 @@ function DownloadActions({ outputs }) {
 }
 
 function ResultPreview({ result }) {
+  const { t } = useLocale();
   const image = [
     "image/jpeg",
     "image/png",
@@ -131,7 +135,7 @@ function ResultPreview({ result }) {
           src={url}
           width="64"
           height="64"
-          alt={`Preview of ${result.name}`}
+          alt={t("Preview of {name}", { name: result.name })}
         />
       )}
       <span>
@@ -139,7 +143,7 @@ function ResultPreview({ result }) {
         <small>{size(result.blob.size)}</small>
         {result.warnings?.map((warning) => (
           <small className="result-warning" key={warning}>
-            {warning}
+            {t(warning)}
           </small>
         ))}
       </span>
@@ -150,9 +154,9 @@ function ResultPreview({ result }) {
           className="primary result-file-download"
           href={url}
           download={result.name}
-          aria-label={`Download ${result.name}`}
+          aria-label={t("Download {name}", { name: result.name })}
         >
-          <span aria-hidden="true">↓</span> Download
+          <span aria-hidden="true">↓</span> {t("Download")}
         </Button>
       )}
     </FileRow>
@@ -183,6 +187,7 @@ export default function Workspace({
   onFilesChange,
   onWorkingChange,
 }) {
+  const { t, href } = useLocale();
   const [id, title] = tool,
     router = useRouter();
   const [files, setFiles] = useState(initialFiles),
@@ -431,7 +436,12 @@ export default function Workspace({
           : [files];
         for (const [index, batch] of batches.entries()) {
           throwIfCancelled(signal);
-          setStatus(`Processing image ${index + 1} of ${batches.length}…`);
+          setStatus(
+            t("Processing image {current} of {total}…", {
+              current: index + 1,
+              total: batches.length,
+            }),
+          );
           const blob = await processImage(id, batch, values, false, signal);
           output(blob, toolOutputName(batch[0].name, id, values, blob.type));
         }
@@ -482,7 +492,7 @@ export default function Workspace({
     : id === "compress-image"
       ? "div"
       : Fragment;
-  const summary = settingsSummary(id, values);
+  const summary = settingsSummary(id, values, t);
   const selectResizePreset = (preset) => {
     onValues(resizePresetValues(preset));
     setSettingsOpen(true);
@@ -503,15 +513,17 @@ export default function Workspace({
       <div className="tool-heading">
         <div className="tool-heading-meta">
           <span className="eyebrow">
-            {tool[3] === "pdf"
-              ? "PDF TOOLS"
-              : tool[3] === "special"
-                ? "PHOTO PRESETS"
-                : "IMAGE TOOLS"}
+            {t(
+              tool[3] === "pdf"
+                ? "PDF TOOLS"
+                : tool[3] === "special"
+                  ? "PHOTO PRESETS"
+                  : "IMAGE TOOLS",
+            )}
           </span>
-          <Button as={Link} className="back" href="/">
+          <Button as={Link} className="back" href={href("/")}>
             <Icon name="grid2x2" />
-            All tools
+            {t("All tools")}
           </Button>
         </div>
         <div className="page-intro-heading">
@@ -565,7 +577,7 @@ export default function Workspace({
       >
         <ol
           className="workflow-steps"
-          aria-label="Tool workflow"
+          aria-label={t("Tool workflow")}
           hidden={sideLayout && files.length > 0}
         >
           {(isMerge
@@ -582,7 +594,7 @@ export default function Workspace({
                 <span aria-hidden="true">
                   {index < stage ? "✓" : index + 1}
                 </span>
-                {label}
+                {t(label)}
               </li>
             );
           })}
@@ -592,8 +604,8 @@ export default function Workspace({
             {sideLayout && files.length > 0 && (
               <ToolSectionHeading
                 step="✓"
-                title="Your file"
-                description="Check it before saving."
+                title={t("Your file")}
+                description={t("Check it before saving.")}
               />
             )}
             <Dropzone
@@ -637,7 +649,12 @@ export default function Workspace({
             />
             <div className="upload-actions" hidden={!files.length}>
               <span className="upload-summary" role="status">
-                {files.length} {files.length === 1 ? "file" : "files"} selected
+                {t(
+                  files.length === 1
+                    ? "{count} file selected"
+                    : "{count} files selected",
+                  { count: files.length },
+                )}
               </span>
               <div className="upload-buttons">
                 {multi && (
@@ -649,7 +666,7 @@ export default function Workspace({
                       upload.current.click();
                     }}
                   >
-                    Add more files
+                    {t("Add more files")}
                   </Button>
                 )}
                 {files.length > 0 && (
@@ -661,7 +678,7 @@ export default function Workspace({
                       upload.current.click();
                     }}
                   >
-                    {multi ? "Replace all" : "Upload another file"}
+                    {t(multi ? "Replace all" : "Upload another file")}
                   </Button>
                 )}
               </div>
@@ -697,7 +714,7 @@ export default function Workspace({
                       <Button
                         className="secondary"
                         disabled={busy || i === 0}
-                        aria-label={"Move " + file.name + " up"}
+                        aria-label={t("Move {name} up", { name: file.name })}
                         onClick={() => {
                           const next = [...files];
                           [next[i - 1], next[i]] = [next[i], next[i - 1]];
@@ -711,7 +728,7 @@ export default function Workspace({
                       <Button
                         className="secondary"
                         disabled={busy || validating || i === files.length - 1}
-                        aria-label={"Move " + file.name + " down"}
+                        aria-label={t("Move {name} down", { name: file.name })}
                         onClick={() => {
                           const next = [...files];
                           [next[i], next[i + 1]] = [next[i + 1], next[i]];
@@ -724,7 +741,7 @@ export default function Workspace({
                     <Button
                       className="secondary"
                       disabled={busy}
-                      aria-label={"Remove " + file.name}
+                      aria-label={t("Remove {name}", { name: file.name })}
                       onClick={() =>
                         changeFiles(files.filter((_, j) => j !== i))
                       }
@@ -805,8 +822,8 @@ export default function Workspace({
               {sideLayout && files.length > 0 && (
                 <ToolSectionHeading
                   step="2"
-                  title="Choose settings"
-                  description="Choose the size and format you need."
+                  title={t("Choose settings")}
+                  description={t("Choose the size and format you need.")}
                 />
               )}
               {id === "convert-image" && (
@@ -907,11 +924,13 @@ export default function Workspace({
                     if (!files.length) event.preventDefault();
                   }}
                 >
-                  {id === "convert-image"
-                    ? "Filename & preferences"
-                    : sideLayout
-                      ? "Size & output options"
-                      : "Adjust settings"}
+                  {t(
+                    id === "convert-image"
+                      ? "Filename & preferences"
+                      : sideLayout
+                        ? "Size & output options"
+                        : "Adjust settings",
+                  )}
                   <span className="tool-settings-summary" title={summary}>
                     {summary}
                   </span>
@@ -976,14 +995,14 @@ export default function Workspace({
                       disabled={busy || validating || !canUndo}
                       onClick={undo}
                     >
-                      Undo settings
+                      {t("Undo settings")}
                     </Button>
                     <Button
                       className="secondary"
                       disabled={busy || validating}
                       onClick={reset}
                     >
-                      Reset settings
+                      {t("Reset settings")}
                     </Button>
                     <label>
                       <input
@@ -992,11 +1011,11 @@ export default function Workspace({
                         disabled={busy || validating}
                         onChange={(e) => setRemember(e.target.checked)}
                       />{" "}
-                      Remember settings on this device
+                      {t("Remember settings on this device")}
                     </label>
                   </div>
                   <p className="preference-note" role="status">
-                    {storageNote}
+                    {t(storageNote)}
                   </p>
                 </PreferenceContainer>
               </details>
@@ -1011,9 +1030,20 @@ export default function Workspace({
                   hidden={false}
                 >
                   {outputs.length > 0 && !busy
-                    ? `${outputs.length} ${outputs.length === 1 ? "file" : "files"} ready to download${error ? " · Some files could not be completed" : ""}`
+                    ? t(
+                        outputs.length === 1
+                          ? "{count} file ready to download"
+                          : "{count} files ready to download",
+                        { count: outputs.length },
+                      ) +
+                      (error ? t(" · Some files could not be completed") : "")
                     : !isPdf
-                      ? `${files.length} ${files.length === 1 ? "image" : "images"} ready · Review settings, then save.`
+                      ? t(
+                          files.length === 1
+                            ? "{count} image ready · Review settings, then save."
+                            : "{count} images ready · Review settings, then save.",
+                          { count: files.length },
+                        )
                       : (pdf.error ? "Choose another PDF to continue." : "") ||
                         (!pdf.ready
                           ? "Loading page previews…"
@@ -1044,7 +1074,7 @@ export default function Workspace({
                   aria-describedby="output-summary"
                 >
                   <Icon name="wand-sparkles" />
-                  {busy ? "Processing…" : actionLabels[id] || "Save result"}
+                  {t(busy ? "Processing…" : actionLabels[id] || "Save result")}
                 </Button>
                 {outputs.length > 0 && !busy && (
                   <DownloadActions outputs={outputs} />
@@ -1059,7 +1089,7 @@ export default function Workspace({
                       setStatus("Cancelling… finishing the current operation.");
                     }}
                   >
-                    {cancelling ? "Cancelling…" : "Cancel processing"}
+                    {t(cancelling ? "Cancelling…" : "Cancel processing")}
                   </Button>
                 )}
               </ActionBar>
@@ -1067,7 +1097,7 @@ export default function Workspace({
             {busy && (
               <progress
                 className="processing-progress"
-                aria-label={status || "Processing file"}
+                aria-label={t(status || "Processing file")}
               />
             )}
             <div
@@ -1079,19 +1109,22 @@ export default function Workspace({
                 id === "convert-image" && outputs.length > 0 && !busy && !error
               }
             >
-              {status}
+              {t(status)}
             </div>
             <div className="outputs ui-results" id="outputs" tabIndex={-1}>
               {outputs.length > 0 && id !== "convert-image" && (
                 <div className="results-summary">
                   <h2>
-                    {busy || error
-                      ? "Available downloads"
-                      : "Your files are ready"}
+                    {t(
+                      busy || error
+                        ? "Available downloads"
+                        : "Your files are ready",
+                    )}
                   </h2>
                   <p>
-                    Original: {size(files.reduce((sum, f) => sum + f.size, 0))}{" "}
-                    → Output:{" "}
+                    {t("Original:")}{" "}
+                    {size(files.reduce((sum, f) => sum + f.size, 0))} →{" "}
+                    {t("Output:")}{" "}
                     {size(outputs.reduce((sum, r) => sum + r.blob.size, 0))}
                     {!busy &&
                       !error &&
@@ -1111,8 +1144,9 @@ export default function Workspace({
                       })()}
                   </p>
                   <small>
-                    Compare the result before submitting. Your original files
-                    are unchanged.
+                    {t(
+                      "Compare the result before submitting. Your original files are unchanged.",
+                    )}
                   </small>
                 </div>
               )}

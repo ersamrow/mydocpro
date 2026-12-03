@@ -2,6 +2,7 @@ import { Button } from "./ui.js";
 import { useEffect, useRef, useState } from "react";
 import { cropBox, dragCrop, clamp } from "../src/image-geometry.js";
 import { pixelsPerUnit } from "../src/image-dimensions.js";
+import { useLocale } from "./Locale.js";
 export default function ImageManipulator({
   file,
   kind,
@@ -11,6 +12,7 @@ export default function ImageManipulator({
   previewZoom = false,
   previewHeight = 380,
 }) {
+  const { t } = useLocale();
   const [viewWidth, setViewWidth] = useState(500);
   const viewZoom = previewZoom ? Number(values["image-zoom"] || 100) : 100;
   const panX = previewZoom ? Number(values["image-pan-x"] || 0) : 0;
@@ -314,43 +316,45 @@ export default function ImageManipulator({
       }
     >
       <p>
-        {error ||
-          (crop
-            ? "Drag edges to crop freely. Use the arrows to rotate 90°. Rotating resets the crop selection."
-            : "Drag the corner or use the size slider. Set exact dimensions in the options.")}
+        {t(
+          error ||
+            (crop
+              ? "Drag edges to crop freely. Use the arrows to rotate 90°. Rotating resets the crop selection."
+              : "Drag the corner or use the size slider. Set exact dimensions in the options."),
+        )}
       </p>
       {crop && (
         <div className="crop-rotation-bar">
           <Button
             className="secondary"
             disabled={busy}
-            aria-label="Rotate image left 90 degrees"
+            aria-label={t("Rotate image left 90 degrees")}
             onClick={() => onValues({ rotation: String((angle + 270) % 360) })}
           >
-            ↶ Rotate left
+            {t("↶ Rotate left")}
           </Button>
           <Button
             className="secondary"
             disabled={busy}
-            aria-label="Rotate image right 90 degrees"
+            aria-label={t("Rotate image right 90 degrees")}
             onClick={() => onValues({ rotation: String((angle + 90) % 360) })}
           >
-            ↷ Rotate right
+            {t("↷ Rotate right")}
           </Button>
           <Button className="secondary" disabled={busy} onClick={reset}>
-            Reset crop
+            {t("Reset crop")}
           </Button>
         </div>
       )}
       {previewZoom && (
         <div
           className="preview-zoom-controls"
-          aria-label="Preview zoom controls"
+          aria-label={t("Preview zoom controls")}
         >
           <Button
             type="button"
             disabled={viewZoom <= 100 || busy}
-            aria-label="Zoom out"
+            aria-label={t("Zoom out")}
             onClick={() => zoomTo(Math.max(100, viewZoom - 25))}
           >
             −
@@ -360,7 +364,7 @@ export default function ImageManipulator({
             min="100"
             max="400"
             step="25"
-            aria-label="Image zoom"
+            aria-label={t("Image zoom")}
             value={viewZoom}
             disabled={busy}
             onChange={(e) => zoomTo(+e.target.value)}
@@ -368,7 +372,7 @@ export default function ImageManipulator({
           <Button
             type="button"
             disabled={viewZoom >= 400 || busy}
-            aria-label="Zoom in"
+            aria-label={t("Zoom in")}
             onClick={() => zoomTo(Math.min(400, viewZoom + 25))}
           >
             +
@@ -382,7 +386,7 @@ export default function ImageManipulator({
               board.current?.scrollTo(0, 0);
             }}
           >
-            Fit image
+            {t("Fit image")}
           </Button>
         </div>
       )}
@@ -397,7 +401,7 @@ export default function ImageManipulator({
             ? () => board.current?.focus({ preventScroll: true })
             : undefined
         }
-        aria-label={previewZoom ? "Image crop preview" : undefined}
+        aria-label={previewZoom ? t("Image crop preview") : undefined}
       >
         <div
           style={
@@ -434,7 +438,7 @@ export default function ImageManipulator({
           >
             <canvas
               ref={canvas}
-              aria-label="Image editing surface"
+              aria-label={t("Image editing surface")}
               style={
                 !crop
                   ? {
@@ -452,13 +456,13 @@ export default function ImageManipulator({
               className="manipulator-box"
               tabIndex={0}
               role="group"
-              aria-label={
+              aria-label={t(
                 crop
                   ? previewZoom
                     ? "Crop area. Drag or use arrow keys to reposition the image."
                     : "Crop area. Drag or use arrow keys to move."
-                  : "Resize frame"
-              }
+                  : "Resize frame",
+              )}
               data-free={values.ratio === "free"}
               style={
                 crop
@@ -487,11 +491,14 @@ export default function ImageManipulator({
                   className={"image-handle " + handle}
                   data-handle={handle}
                   disabled={busy}
-                  aria-label={
-                    (crop ? "Crop " : "Resize ") +
-                    handle +
-                    " corner; use arrow keys for precision"
-                  }
+                  aria-label={t(
+                    crop
+                      ? "Crop {handle} corner; use arrow keys for precision"
+                      : "Resize {handle} corner; use arrow keys for precision",
+                    {
+                      handle: t(handle),
+                    },
+                  )}
                 />
               ))}
             </div>
@@ -500,8 +507,9 @@ export default function ImageManipulator({
       </div>
       {previewZoom && (
         <p className="preview-zoom-hint">
-          Click the image, then scroll to zoom. You can also pinch or use + / −.
-          Drag inside the frame to reposition; drag its handles to crop.
+          {t(
+            "Click the image, then scroll to zoom. You can also pinch or use + / −. Drag inside the frame to reposition; drag its handles to crop.",
+          )}
         </p>
       )}
       <div className="manipulator-toolbar">
@@ -515,16 +523,16 @@ export default function ImageManipulator({
                   onValues({ keepProportions: e.target.checked })
                 }
               />{" "}
-              Keep proportions
+              {t("Keep proportions")}
             </label>
             <label>
-              Size (% of original width)
+              {t("Size (% of original width)")}
               <input
                 type="range"
                 min="5"
                 max="200"
                 step="1"
-                aria-label="Resize scale"
+                aria-label={t("Resize scale")}
                 disabled={busy}
                 value={clamp((w / width) * 100 || 100, 5, 200)}
                 onChange={(e) => {
@@ -534,14 +542,21 @@ export default function ImageManipulator({
               />
             </label>
             <Button className="secondary" disabled={busy} onClick={reset}>
-              Original size
+              {t("Original size")}
             </Button>
           </>
         )}
         <span role="status">
           {crop
-            ? `${angle}° rotation · Crop: ${Math.round((rect.w * width) / (viewZoom / 100))} × ${Math.round((rect.h * height) / (viewZoom / 100))} px`
-            : `Output: ${Math.round(w) || 0} × ${Math.round(h) || 0} px`}
+            ? t("{angle}° rotation · Crop: {width} × {height} px", {
+                angle,
+                width: Math.round((rect.w * width) / (viewZoom / 100)),
+                height: Math.round((rect.h * height) / (viewZoom / 100)),
+              })
+            : t("Output: {width} × {height} px", {
+                width: Math.round(w) || 0,
+                height: Math.round(h) || 0,
+              })}
         </span>
       </div>
     </section>

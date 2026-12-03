@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { Upload } from "lucide-react";
 import { Button } from "./ui.js";
 import styles from "./Dropzone.module.css";
+import { useLocale } from "./Locale.js";
 
 export default function Dropzone({
   id,
@@ -16,6 +17,7 @@ export default function Dropzone({
   buttonLabel = "Choose files",
   className = "",
 }) {
+  const { t } = useLocale();
   const generatedId = useId();
   const inputId = id || generatedId;
   const hintId = `${inputId}-hint`;
@@ -45,9 +47,9 @@ export default function Dropzone({
     >
       <Upload className={styles.icon} aria-hidden="true" />
       <span className={styles.copy}>
-        <strong className="dropzone-desktop-title">{title}</strong>
-        <strong className="dropzone-touch-title">{buttonLabel}</strong>
-        {hint && <span id={hintId}>{hint}</span>}
+        <strong className="dropzone-desktop-title">{t(title)}</strong>
+        <strong className="dropzone-touch-title">{t(buttonLabel)}</strong>
+        {hint && <span id={hintId}>{t(hint)}</span>}
       </span>
       <input
         ref={inputRef}
@@ -57,7 +59,7 @@ export default function Dropzone({
         accept={accept}
         multiple={multiple}
         disabled={disabled}
-        aria-label={buttonLabel}
+        aria-label={t(buttonLabel)}
         aria-describedby={hint ? hintId : undefined}
         onChange={(event) => {
           const files = Array.from(event.target.files || []);
@@ -71,7 +73,7 @@ export default function Dropzone({
         className={styles.button}
         aria-hidden="true"
       >
-        {buttonLabel} <span>＋</span>
+        {t(buttonLabel)} <span>＋</span>
       </Button>
     </label>
   );

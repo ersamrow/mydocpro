@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { processImage } from "../src/processing.js";
 import ImageManipulator from "./ImageManipulator.js";
 import { useObjectUrl } from "./useObjectUrl.js";
+import { useLocale } from "./Locale.js";
 export function BlobImage({ blob, ...props }) {
   const url = useObjectUrl(blob);
   return url ? <img {...props} src={url} /> : null;
@@ -15,6 +16,7 @@ export default function ImageEditor({
   busy,
   compact = false,
 }) {
+  const { t } = useLocale();
   const [result, setResult] = useState(null),
     [note, setNote] = useState(""),
     [updating, setUpdating] = useState(false),
@@ -68,19 +70,22 @@ export default function ImageEditor({
     return (
       <figure
         className="ui-live-preview"
-        aria-label="Live output preview"
+        aria-label={t("Live output preview")}
         aria-busy={updating}
       >
         <figcaption>
-          Live output preview
+          {t("Live output preview")}
           {previewSize?.blob === result &&
-            ` · ${previewSize.width} × ${previewSize.height} px`}
+            t(" · {width} × {height} px", {
+              width: previewSize.width,
+              height: previewSize.height,
+            })}
         </figcaption>
         <div className="image-edit-stage">
           {result && (
             <BlobImage
               blob={result}
-              alt="Preview with current editing settings"
+              alt={t("Preview with current editing settings")}
               onLoad={(event) =>
                 setPreviewSize({
                   blob: result,
@@ -92,7 +97,7 @@ export default function ImageEditor({
           )}
         </div>
         <p className="image-preview-note" role="status">
-          {note} Apply this edit to update your download.
+          {t(note)} {t("Apply this edit to update your download.")}
         </p>
       </figure>
     );
@@ -102,7 +107,7 @@ export default function ImageEditor({
       className={
         "image-previews " + (hasManipulator ? "ui-single-preview" : "")
       }
-      aria-label="Image editing preview"
+      aria-label={t("Image editing preview")}
     >
       {hasManipulator && (
         <ImageManipulator
@@ -117,23 +122,32 @@ export default function ImageEditor({
       <ResultContainer
         className={hasManipulator ? "ui-preview-details" : undefined}
       >
-        {hasManipulator && <summary>Compare original & result</summary>}
+        {hasManipulator && <summary>{t("Compare original & result")}</summary>}
         <section className="image-result-panel">
           <h2>
-            {["crop-image", "resize-image"].includes(id)
-              ? "Result preview"
-              : "Image preview"}
+            {t(
+              ["crop-image", "resize-image"].includes(id)
+                ? "Result preview"
+                : "Image preview",
+            )}
           </h2>
           <details open={sourceOnly || undefined}>
             <summary>
-              {sourceOnly
-                ? "Images in output order"
-                : "Show original image" + (files.length > 1 ? "s" : "")}
+              {t(
+                sourceOnly
+                  ? "Images in output order"
+                  : files.length > 1
+                    ? "Show original images"
+                    : "Show original image",
+              )}
             </summary>
             <div className="image-originals">
               {files.map((file, i) => (
                 <figure key={i}>
-                  <BlobImage blob={file} alt={"Original: " + file.name} />
+                  <BlobImage
+                    blob={file}
+                    alt={t("Original: {name}", { name: file.name })}
+                  />
                   <figcaption>{file.name}</figcaption>
                 </figure>
               ))}
@@ -147,12 +161,13 @@ export default function ImageEditor({
                 aria-pressed={compare}
                 onClick={() => setCompare((v) => !v)}
               >
-                {compare ? "Show result only" : "Compare before / after"}
+                {t(compare ? "Show result only" : "Compare before / after")}
               </Button>
               {files.length > 1 && id !== "join-images" && (
                 <p className="preview-batch-note">
-                  Preview shows the first image. Settings apply to every image
-                  in the batch.
+                  {t(
+                    "Preview shows the first image. Settings apply to every image in the batch.",
+                  )}
                 </p>
               )}
               <div
@@ -162,25 +177,27 @@ export default function ImageEditor({
               >
                 {compare && (
                   <figure>
-                    <figcaption>Before</figcaption>
+                    <figcaption>{t("Before")}</figcaption>
                     <BlobImage
                       blob={files[0]}
-                      alt="Original image before edits"
+                      alt={t("Original image before edits")}
                     />
                   </figure>
                 )}
                 <div className="image-edit-stage" aria-busy={updating}>
-                  {compare && <span className="comparison-label">After</span>}
+                  {compare && (
+                    <span className="comparison-label">{t("After")}</span>
+                  )}
                   {result && (
                     <BlobImage
                       blob={result}
-                      alt="Preview with current editing settings"
+                      alt={t("Preview with current editing settings")}
                     />
                   )}
                 </div>
               </div>
               <p className="image-preview-note" role="status">
-                {note}
+                {t(note)}
               </p>
             </>
           )}

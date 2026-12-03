@@ -118,6 +118,14 @@ Microsoft Clarity uses project `zk587fqpuf` in the same production-only, online,
 
 ## Verification
 
+### Hindi pilot
+
+Hindi is available at `/hi`, `/hi/resize-image`, `/hi/cm-to-pixels` and all eight `/hi/resize-image/<size>` pages. English URLs remain unchanged. The header switcher preserves the page, query parameters and fragment; it never redirects by browser language or location. Tools outside the pilot remain English and are labelled accordingly from Hindi pages.
+
+`src/localization.js` owns the supported route list and link mapping. `components/Locale.js` supplies UI translations from `src/hi-messages.js`, `src/hi-shell.js` and `src/hi-editor.js`. Hindi guides, metadata and shared visible/schema FAQs live in `src/hi-content.js`; the calculator keeps its bilingual copy with its controls. `src/localized-seo.js` creates Hindi metadata with self-canonicals. `SeoHead` publishes reciprocal English/Hindi alternate links only for supported routes. The build includes the Hindi routes in the sitemap, public catalogue and offline cache.
+
+Add a language route only after translating its controls, errors, instructions, links and metadata. Deploy `.next/` and generated `public/` from the same build. After deployment, inspect the Hindi URLs in Search Console/Bing, submit the updated sitemap, and compare impressions, clicks and completed tool use by language. Localization does not guarantee traffic growth.
+
 ```sh
 npm run check
 npm run build

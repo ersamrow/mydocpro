@@ -5,6 +5,8 @@ import { examSeo } from "./exam-seo.js";
 import { pageSeo } from "./seo.js";
 import { photoSizes } from "./photo-sizes.js";
 import { photoSizeSeo } from "./photo-size-seo.js";
+import { hindiRouteIds } from "./localization.js";
+import { hindiPageSeo } from "./localized-seo.js";
 
 export const standardRouteIds = [
   "",
@@ -31,9 +33,11 @@ export const routeIds = [
   ...examLinks.map(({ slug }) => "exam-photo/" + slug),
   ...photoSizes.map(({ slug }) => "resize-image/" + slug),
   "cm-to-pixels",
+  ...hindiRouteIds.map((id) => "hi" + (id ? "/" + id : "")),
 ];
 
 export function publicPageSeo(id) {
+  if (id === "hi" || id.startsWith("hi/")) return hindiPageSeo(id.slice(3));
   const size = photoSizes.find(({ slug }) => id === "resize-image/" + slug);
   if (size) return photoSizeSeo(size);
   const exam = exams.find(({ slug }) => id === "exam-photo/" + slug);

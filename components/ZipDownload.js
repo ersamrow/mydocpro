@@ -1,7 +1,9 @@
 import { Button } from "./ui.js";
 import { useEffect, useState, useRef } from "react";
 import { zipOutputs } from "../src/zip.js";
+import { useLocale } from "./Locale.js";
 export default function ZipDownload({ outputs, busy }) {
+  const { t } = useLocale();
   const generation = useRef(0);
   const downloadLink = useRef(null);
   const [url, setUrl] = useState(""),
@@ -35,7 +37,7 @@ export default function ZipDownload({ outputs, busy }) {
           download="mydocpro-files.zip"
           href={url}
         >
-          Download all (ZIP)
+          {t("Download all (ZIP)")}
         </Button>
       ) : (
         <Button
@@ -56,10 +58,10 @@ export default function ZipDownload({ outputs, busy }) {
             }
           }}
         >
-          {packing ? "Preparing ZIP…" : "Download all (ZIP)"}
+          {t(packing ? "Preparing ZIP…" : "Download all (ZIP)")}
         </Button>
       )}
-      <span role="status">{error || (url ? "ZIP ready." : "")}</span>
+      <span role="status">{t(error || (url ? "ZIP ready." : ""))}</span>
     </div>
   );
 }

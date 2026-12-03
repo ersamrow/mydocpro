@@ -1,0 +1,29 @@
+html:lang(hi) {
+  line-height: 1.65;
+}
+html:lang(hi) h1,
+html:lang(hi) h2,
+html:lang(hi) h3 {
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+html:lang(hi) button,
+html:lang(hi) select,
+html:lang(hi) input {
+  font-family: inherit;
+}
+html:lang(hi) #app .tool-heading h1,
+html:lang(hi) #app .workspace .page-intro-heading h1 {
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+html:lang(hi) #app .tool-heading .trust-badges {
+  flex-wrap: wrap;
+  overflow: visible;
+  white-space: normal;
+}
+html:lang(hi) #app .hindi-home .grid .card p {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}

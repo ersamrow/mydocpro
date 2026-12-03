@@ -1,8 +1,10 @@
+import { useLocale } from "./Locale.js";
 export default function ExamLinks({ exams, footer = false }) {
+  const { locale, t } = useLocale();
   if (!exams?.length) return null;
-  const heading = footer
-    ? "Exam photo and signature tools"
-    : "Choose your exam";
+  const heading =
+    t(footer ? "Exam photo and signature tools" : "Choose your exam") +
+    (locale === "hi" ? " (English)" : "");
   return (
     <nav
       className={
@@ -21,7 +23,12 @@ export default function ExamLinks({ exams, footer = false }) {
                 <>
                   <span className="exam-link-content">
                     <strong>{shortName}</strong>
-                    <span>{description}</span>
+                    <span>
+                      {description
+                        ?.split(" · ")
+                        .map((part) => t(part))
+                        .join(" · ")}
+                    </span>
                   </span>
                   <span className="exam-link-arrow" aria-hidden="true">
                     →

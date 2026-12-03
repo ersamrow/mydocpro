@@ -3,6 +3,7 @@ import { Card } from "./ui.js";
 import ExamLinks from "./ExamLinks.js";
 import WhatsAppChannel from "./WhatsAppChannel.js";
 import PhotoSizeLinks from "./PhotoSizeLinks.js";
+import { useLocale } from "./Locale.js";
 import {
   Files,
   ShieldCheck,
@@ -83,14 +84,15 @@ export function Icon({ name }) {
   return <Component aria-hidden="true" />;
 }
 export function Logo() {
+  const { t, href } = useLocale();
   return (
-    <Link className="brand" href="/" aria-label="MyDocPro home">
+    <Link className="brand" href={href("/")} aria-label={t("MyDocPro home")}>
       <img
         className="brand-logo"
         src="/icons/icon.svg"
         width="48"
         height="48"
-        alt="MyDocPro logo"
+        alt={t("MyDocPro logo")}
       />
       <span>
         MyDoc<span>Pro</span>
@@ -99,6 +101,7 @@ export function Logo() {
   );
 }
 export function ContentLinks() {
+  const { locale, t } = useLocale();
   return (
     <>
       {[
@@ -109,35 +112,39 @@ export function ContentLinks() {
         ["updates", "Updates"],
       ].map(([id, name]) => (
         <Link key={id} href={"/" + id}>
-          {name}
+          {t(name)}
+          {locale === "hi" ? " (English)" : ""}
         </Link>
       ))}
     </>
   );
 }
 export function Breadcrumb({ title }) {
+  const { t, href } = useLocale();
   return (
-    <nav className="breadcrumbs" aria-label="Breadcrumb">
-      <Link href="/">MyDocPro</Link>
+    <nav className="breadcrumbs" aria-label={t("Breadcrumb")}>
+      <Link href={href("/")}>MyDocPro</Link>
       <span aria-hidden="true"> / </span>
       <span aria-current="page">{title}</span>
     </nav>
   );
 }
 export function Footer({ examLinks }) {
+  const { t } = useLocale();
   return (
     <footer className="site-footer">
       <div className="footer-identity">
         <Logo />
-        <p>Made for your everyday paperwork. Built for your privacy.</p>
+        <p>{t("Made for your everyday paperwork. Built for your privacy.")}</p>
         <p>
-          MyDocPro is free to use. No account, no watermark, and your files stay
-          on your device.
+          {t(
+            "MyDocPro is free to use. No account, no watermark, and your files stay on your device.",
+          )}
         </p>
         <WhatsAppChannel />
       </div>
       <nav aria-labelledby="footer-projects">
-        <h2 id="footer-projects">Our Products</h2>
+        <h2 id="footer-projects">{t("Our Products")}</h2>
         <div className="footer-projects">
           <Card as="a" href="https://greetlo.in/">
             <strong>
@@ -153,7 +160,7 @@ export function Footer({ examLinks }) {
               </span>
               <ArrowUpRight aria-hidden="true" />
             </strong>
-            <span>Create and share personalized greeting cards.</span>
+            <span>{t("Create and share personalized greeting cards.")}</span>
           </Card>
           <Card as="a" href="https://myledgerpro.in/">
             <strong>
@@ -170,14 +177,14 @@ export function Footer({ examLinks }) {
               </span>
               <ArrowUpRight aria-hidden="true" />
             </strong>
-            <span>Track customer balances, loans, and repayments.</span>
+            <span>{t("Track customer balances, loans, and repayments.")}</span>
           </Card>
         </div>
       </nav>
       <ExamLinks exams={examLinks} footer />
       <PhotoSizeLinks />
       <div className="footer-bottom">
-        <nav className="foot-links" aria-label="MyDocPro information">
+        <nav className="foot-links" aria-label={t("MyDocPro information")}>
           <ContentLinks />
         </nav>
         <small>© {new Date().getFullYear()} MyDocPro</small>

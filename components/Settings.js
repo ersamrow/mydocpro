@@ -1,4 +1,5 @@
 import { Button, Card } from "./ui.js";
+import { useLocale } from "./Locale.js";
 import { fieldHints } from "../src/ui-copy.js";
 import { fields } from "../src/tool-settings.js";
 import { resizeFieldProps } from "../src/image-dimensions.js";
@@ -16,9 +17,12 @@ export default function Settings({
   only,
   compact = false,
 }) {
+  const { t } = useLocale();
   return (
     <div className={"settings" + (compact ? " ui-settings--compact" : "")}>
       {fields(id).map(({ id: key, label, options, value, ...props }) => {
+        label = t(label);
+        if (props.placeholder) props.placeholder = t(props.placeholder);
         if (
           !visibleField(key, values) ||
           exclude.includes(key) ||
@@ -67,7 +71,7 @@ export default function Settings({
                 >
                   {options.map(([v, l]) => (
                     <option key={v} value={v}>
-                      {l}
+                      {t(l)}
                     </option>
                   ))}
                 </select>
@@ -101,7 +105,7 @@ export default function Settings({
                       aria-pressed={values[key] === v}
                       onClick={() => onChange(key, v)}
                     >
-                      {name}
+                      {t(name)}
                     </Button>
                   ))}
                 </div>
@@ -135,7 +139,7 @@ export default function Settings({
                     {...props}
                     className="range-exact"
                     id={key}
-                    aria-label={label + " — exact value"}
+                    aria-label={t("{label} — exact value", { label })}
                     aria-describedby={
                       fieldHints[key] ? key + "-hint" : undefined
                     }
@@ -167,7 +171,7 @@ export default function Settings({
               {presets.length > 0 && (
                 <div
                   className="setting-presets"
-                  aria-label={label + " presets"}
+                  aria-label={t("{label} presets", { label })}
                 >
                   {presets.map(([name, v]) => (
                     <Button
@@ -177,14 +181,14 @@ export default function Settings({
                       aria-pressed={values[key] === v}
                       onClick={() => onChange(key, v)}
                     >
-                      {name}
+                      {t(name)}
                     </Button>
                   ))}
                 </div>
               )}
               {fieldHints[key] && (
                 <span id={key + "-hint"} className="field-hint">
-                  {fieldHints[key]}
+                  {t(fieldHints[key])}
                 </span>
               )}
               {key === "threshold" && (
@@ -213,7 +217,7 @@ export default function Settings({
               >
                 {options.map(([v, l]) => (
                   <option key={v} value={v}>
-                    {l}
+                    {t(l)}
                   </option>
                 ))}
               </select>
@@ -229,7 +233,7 @@ export default function Settings({
             )}
             {fieldHints[key] && (
               <span id={key + "-hint"} className="field-hint">
-                {fieldHints[key]}
+                {t(fieldHints[key])}
               </span>
             )}
           </Card>

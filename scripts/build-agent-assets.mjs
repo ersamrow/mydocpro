@@ -61,14 +61,21 @@ const examDate = contentDate(
   ],
   "2026-11-17",
 );
+const hindiDate = contentDate(
+  ["src/hi-*.js", "src/localized-seo.js", "components/Hindi*.js", "pages/hi"],
+  "2026-12-02",
+);
 const entries = routeIds.map((id, index) => {
-  const date = !id
-    ? homeDate
-    : Object.hasOwn(sitePages, id)
-      ? infoDate
-      : id.startsWith("exam-photo/")
-        ? examDate
-        : toolDate;
+  const date =
+    id === "hi" || id.startsWith("hi/")
+      ? hindiDate
+      : !id
+        ? homeDate
+        : Object.hasOwn(sitePages, id)
+          ? infoDate
+          : id.startsWith("exam-photo/")
+            ? examDate
+            : toolDate;
   return `  <url><loc>${pages[index].url}</loc><lastmod>${date}</lastmod></url>`;
 });
 await Promise.all([

@@ -1,24 +1,31 @@
 import Link from "next/link";
 import { photoSizes } from "../src/photo-sizes.js";
+import { useLocale } from "./Locale.js";
 export default function PhotoSizeLinks({ exclude }) {
+  const { t, href } = useLocale();
   return (
     <nav
       className="exam-links exam-links-footer"
-      aria-label="Common photo sizes"
+      aria-label={t("Common photo sizes")}
     >
-      <h2>Common photo sizes</h2>
+      <h2>{t("Common photo sizes")}</h2>
       <ul>
         {photoSizes
           .filter((s) => s.slug !== exclude)
           .map((s) => (
             <li key={s.slug}>
-              <Link prefetch={false} href={"/resize-image/" + s.slug}>
-                {s.label}
+              <Link prefetch={false} href={href("/resize-image/" + s.slug)}>
+                {t("{width} × {height} cm", {
+                  width: s.width,
+                  height: s.height,
+                })}
               </Link>
             </li>
           ))}
         <li>
-          <Link href="/cm-to-pixels">CM to pixels calculator</Link>
+          <Link href={href("/cm-to-pixels")}>
+            {t("CM to pixels calculator")}
+          </Link>
         </li>
       </ul>
     </nav>

@@ -24,16 +24,16 @@ export function resizeUnitPatch(values, patch) {
   return next;
 }
 
-export function settingsSummary(id, values) {
+export function settingsSummary(id, values, t = (text) => text) {
   return fields(id)
     .filter((field) => visibleField(field.id, values))
     .map((field) => {
       const value = values[field.id] ?? field.value;
-      if (field.id === "output-name" && !value) return "Default filename";
+      if (field.id === "output-name" && !value) return t("Default filename");
       const label = field.options?.find(
         ([option]) => String(option) === String(value),
       )?.[1];
-      return `${field.label}: ${label ?? (value === "" ? "Not set" : value)}`;
+      return `${t(field.label)}: ${label ? t(label) : value === "" ? t("Not set") : value}`;
     })
     .join(" · ");
 }

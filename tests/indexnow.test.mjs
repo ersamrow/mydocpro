@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
-import { routeIds } from "../src/routes.js";
+import { routeIds, publicPageSeo } from "../src/routes.js";
 import {
   createPayload,
   submitPayload,
@@ -16,7 +16,16 @@ test("IndexNow includes current canonical routes and deduplicates changed pages"
   const all = createPayload(key);
   assert.equal(all.host, "mydocpro.co.in");
   assert.equal(all.keyLocation, keyLocation);
-  assert.equal(all.urlList.length, routeIds.length);
+  assert.equal(
+    all.urlList.length,
+    routeIds.filter((id) => !publicPageSeo(id).robots.includes("noindex"))
+      .length,
+  );
+  assert.ok(
+    !all.urlList.some(
+      (url) => url.includes("/hi/") || url.endsWith("/cuet-ug"),
+    ),
+  );
   assert.ok(all.urlList.includes("https://mydocpro.co.in/"));
   assert.ok(all.urlList.includes("https://mydocpro.co.in/exam-photo/ssc"));
   assert.deepEqual(

@@ -22,7 +22,10 @@ export default {
         source: "/pdf.worker-:version.js",
         headers: [
           { key: "Content-Type", value: "text/javascript; charset=utf-8" },
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
         ],
       },
       {
@@ -38,7 +41,11 @@ export default {
   },
   async redirects() {
     return [
-      ...removedPhotoSizes.map(({ slug }) => ({ source: `/resize-image/${slug}`, destination: `/resize-image?preset=${slug}`, statusCode: 301 })),
+      ...removedPhotoSizes.map(({ slug }) => ({
+        source: `/resize-image/${slug}`,
+        destination: `/resize-image?preset=${slug}`,
+        statusCode: 301,
+      })),
       {
         source: "/api/contact.php",
         destination: "/api/contact",

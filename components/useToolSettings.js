@@ -75,8 +75,8 @@ export default function useToolSettings(
   }, [id, storageId, setValues]);
   useEffect(() => {
     if (!loaded || !router.isReady || id !== "resize-image") return;
-    const size = photoSizes.find(s => s.slug === router.query.preset);
-    if (size) setValues(v => ({ ...v, ...sizeSettings(size) }));
+    const size = photoSizes.find((s) => s.slug === router.query.preset);
+    if (size) setValues((v) => ({ ...v, ...sizeSettings(size) }));
   }, [loaded, router.isReady, router.query.preset, id, setValues]);
   useEffect(() => {
     if (!loaded) return;

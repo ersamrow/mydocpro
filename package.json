@@ -19,7 +19,8 @@
     "test:combined": "node tests/combined.browser.cjs",
     "test:pdf-workbench": "node tests/pdf-workbench.browser.cjs",
     "test:productivity": "node tests/productivity.browser.cjs",
-    "test:visual": "playwright test --config playwright.visual.config.cjs"
+    "test:visual": "playwright test --config playwright.visual.config.cjs",
+    "check:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "0.10.21",

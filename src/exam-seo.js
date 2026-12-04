@@ -11,7 +11,9 @@ export function examSeo(exam) {
     name: exam.h1,
     title: exam.title,
     description: exam.metaDescription,
-    robots: exam.scaffold ? "noindex, follow" : "index,follow,max-image-preview:large",
+    robots: exam.scaffold
+      ? "noindex, follow"
+      : "index,follow,max-image-preview:large",
     known: true,
     url,
     breadcrumbs,

@@ -122,6 +122,9 @@ function ImagePreset({
               )
               .join(" · ")}
           </p>
+          {doc.verificationTodo && (
+            <p className={styles.hint}>{doc.verificationTodo}</p>
+          )}
           {doc.rangeNote && <p className={styles.hint}>{doc.rangeNote}</p>}
           {!hasFrame && (
             <p className={styles.hint}>
@@ -414,7 +417,7 @@ export default function ExamDocumentTool({ exam, initialFile, onFileChange }) {
   const [selected, setSelected] = useState(exam.documents[0].type);
   const doc =
     exam.documents.find((item) => item.type === selected) || exam.documents[0];
-  const documentSelector = exam.documents.length > 1 && (
+  const documentSelector = (
     <div className={styles.buttons} role="group" aria-label="Choose a document">
       {exam.documents.map((item) => (
         <Button

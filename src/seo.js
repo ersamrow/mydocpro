@@ -211,6 +211,14 @@ export function pageSeo(id = "") {
           : []),
       ]
     : [];
+  if (known && !graph.some((item) => item["@type"] === "BreadcrumbList"))
+    graph.push({
+      "@type": "BreadcrumbList",
+      "@id": url + "#breadcrumb",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "MyDocPro", item: url },
+      ],
+    });
   return {
     name,
     title:

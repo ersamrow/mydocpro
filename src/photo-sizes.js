@@ -70,7 +70,9 @@ export const photoSizes = [
 export const indexablePhotoSizes = photoSizes.slice(0, 2);
 export const removedPhotoSizes = photoSizes.slice(2);
 export function photoSizeHref(size) {
-  return indexablePhotoSizes.some(s => s.slug === size.slug) ? `/resize-image/${size.slug}` : `/resize-image?preset=${size.slug}`;
+  return indexablePhotoSizes.some((s) => s.slug === size.slug)
+    ? `/resize-image/${size.slug}`
+    : `/resize-image?preset=${size.slug}`;
 }
 export function sizePixels(size, dpi = 300) {
   return [size.width, size.height].map((cm) => Math.round((cm / 2.54) * dpi));

@@ -5,6 +5,7 @@ import styles from "./PwaControls.module.css";
 import { useLocale } from "./Locale.js";
 export default function PwaControls() {
   const { t } = useLocale();
+  const [mounted, setMounted] = useState(false);
   const [ready, setReady] = useState(false),
     [failed, setFailed] = useState(false),
     [online, setOnline] = useState(true),
@@ -13,6 +14,7 @@ export default function PwaControls() {
     [prompt, setPrompt] = useState(null);
   const dialog = useRef(null);
   useEffect(() => {
+    setMounted(true);
     let disposed = false,
       registration;
     const cleanups = [];
@@ -119,17 +121,19 @@ export default function PwaControls() {
     };
   }, []);
   const status = t(
-    ready
-      ? online
-        ? "✓ Works offline"
-        : "✓ Works offline"
-      : !online
-        ? "Offline · setup incomplete"
-        : process.env.NODE_ENV !== "production"
-          ? "Offline: live app only"
-          : failed
-            ? "Offline setup unavailable"
-            : "Preparing offline tools…",
+    !mounted
+      ? "On-device tools with optional offline access"
+      : ready
+        ? online
+          ? "✓ Works offline"
+          : "✓ Works offline"
+        : !online
+          ? "Offline · setup incomplete"
+          : process.env.NODE_ENV !== "production"
+            ? "Offline: live app only"
+            : failed
+              ? "Offline setup unavailable"
+              : "Preparing offline tools…",
   );
   return (
     <>

@@ -4,17 +4,6 @@ import { loadAnalyticsWorker } from "./analytics-worker.js";
 const measurementId = "G-YZZFKYVDF4";
 const clarityProjectId = "zk587fqpuf";
 
-function loadAds() {
-  if (document.getElementById("mydocpro-ads")) return;
-  const script = document.createElement("script");
-  script.id = "mydocpro-ads";
-  script.async = true;
-  script.crossOrigin = "anonymous";
-  script.src =
-    "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4905030687832208";
-  document.head.appendChild(script);
-}
-
 function loadAnalytics() {
   if (document.getElementById("mydocpro-analytics-loader")) return;
   window.dataLayer ??= [];
@@ -75,7 +64,7 @@ export default function SiteScripts() {
         document.readyState !== "complete"
       )
         return;
-      for (const task of [loadAds, loadAnalytics, loadClarity]) {
+      for (const task of [loadAnalytics, loadClarity]) {
         pending.push(
           window.requestIdleCallback
             ? window.requestIdleCallback(task, { timeout: 1500 })

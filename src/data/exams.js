@@ -594,23 +594,44 @@ const existingExams = [
 
 // The repository contains source links and a historical month, not archived evidence.
 // Do not silently turn those links into a newly verified current-cycle claim.
-export const exams = [...existingExams.map(exam => {
-  const todo = `TODO(verify): recheck every numeric requirement and cycle-specific rule against the current official notice — ${exam.officialSite}`;
-  const mark = text => /\d/.test(text) ? `${text} ${todo}` : text;
-  return {
-    ...exam, updated: "2026-12-04", verificationTodo: todo,
-    intro: mark(exam.intro),
-    documents: exam.documents.map(doc => ({ ...doc,
-      dimensions: { widthPx: doc.widthPx ?? null, heightPx: doc.heightPx ?? null, physicalSize: doc.physicalSize ?? null },
-      verificationTodo: todo, rules: doc.rules.map(mark),
-      ...(doc.rangeNote ? { rangeNote: mark(doc.rangeNote) } : {}),
-    })),
-    faqs: exam.faqs.map(item => ({ ...item, answer: mark(item.answer) })),
-  };
-}), ...examScaffolds].map(exam => ({
+export const exams = [
+  ...existingExams.map((exam) => {
+    const todo = `TODO(verify): recheck every numeric requirement and cycle-specific rule against the current official notice — ${exam.officialSite}`;
+    const mark = (text) => (/\d/.test(text) ? `${text} ${todo}` : text);
+    return {
+      ...exam,
+      updated: "2026-12-04",
+      verificationTodo: todo,
+      intro: mark(exam.intro),
+      title: exam.title.replace(/ 2026/g, ""),
+      metaDescription: exam.metaDescription.replace(/ 2026/g, ""),
+      steps: exam.steps.map(mark),
+      notes: (exam.notes || []).map(mark),
+      livePhoto: {
+        ...exam.livePhoto,
+        note: mark(exam.livePhoto.note),
+        tips: (exam.livePhoto.tips || []).map(mark),
+      },
+      rejectionReasons: exam.rejectionReasons.map(mark),
+      documents: exam.documents.map((doc) => ({
+        ...doc,
+        dimensions: {
+          widthPx: doc.widthPx ?? null,
+          heightPx: doc.heightPx ?? null,
+          physicalSize: doc.physicalSize ?? null,
+        },
+        verificationTodo: todo,
+        rules: doc.rules.map(mark),
+        ...(doc.rangeNote ? { rangeNote: mark(doc.rangeNote) } : {}),
+      })),
+      faqs: exam.faqs.map((item) => ({ ...item, answer: mark(item.answer) })),
+    };
+  }),
+  ...examScaffolds,
+].map((exam) => ({
   ...exam,
   liveCapture: exam.livePhoto,
   commonRejections: exam.rejectionReasons,
   faq: exam.faqs,
-  officialSources: exam.sources.map(s => ({ title: s.label, url: s.url })),
+  officialSources: exam.sources.map((s) => ({ title: s.label, url: s.url })),
 }));

@@ -46,12 +46,19 @@ test("React renders interactive controls before hydration and 404 is non-indexab
   for (const id of ["404", "constructor", "__proto__"])
     assert.equal(pageSeo(id).known, false);
 });
-test("sitemap covers every public route", async () => {
+test("sitemap includes only indexable canonical routes", async () => {
   const xml = await readFile(
     new URL("../public/sitemap.xml", import.meta.url),
     "utf8",
   );
-  assert.equal([...xml.matchAll(/<loc>/g)].length, routeIds.length);
+  const indexable = routeIds.filter(
+    (id) => !pageSeo(id).robots.includes("noindex"),
+  );
+  assert.equal([...xml.matchAll(/<loc>/g)].length, indexable.length);
   for (const id of routeIds)
-    assert.ok(xml.includes(`https://mydocpro.co.in/${id}</loc>`));
+    assert.equal(
+      xml.includes(`https://mydocpro.co.in/${id}</loc>`),
+      indexable.includes(id),
+      id,
+    );
 });

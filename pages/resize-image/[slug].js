@@ -44,7 +44,12 @@ export default function PhotoSizePage({ size }) {
       />
       <ToolLayout as="section">
         <Card className="tool-guide">
-          {sizeEditorial[size.slug]?.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
+          {sizeEditorial[size.slug]?.map(([title, text]) => (
+            <section key={title}>
+              <h2>{title}</h2>
+              <p>{text}</p>
+            </section>
+          ))}
           <h2>Framing a {size.label} photo</h2>
           <p>{size.framing}</p>
           <h3>Centre-crop planning example</h3>

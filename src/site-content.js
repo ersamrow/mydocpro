@@ -1,5 +1,9 @@
 export const sitePages = {
-  terms: { title: "Terms of Use — MyDocPro", description: "Read the conditions for using MyDocPro browser tools, checking downloads, following official upload instructions and handling files you are authorised to use." },
+  terms: {
+    title: "Terms of Use — MyDocPro",
+    description:
+      "Read the conditions for using MyDocPro browser tools, checking downloads, following official upload instructions and handling files you are authorised to use.",
+  },
   about: {
     title: "About MyDocPro – Free, Private Document Tools",
     description:

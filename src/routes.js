@@ -32,7 +32,8 @@ export const examLinks = exams.map(({ slug, shortName, documents }) => ({
 }));
 export const routeIds = [
   ...standardRouteIds,
-  "guides", ...articles.map(a => "guides/" + a.slug),
+  "guides",
+  ...articles.map((a) => "guides/" + a.slug),
   ...examLinks.map(({ slug }) => "exam-photo/" + slug),
   ...indexablePhotoSizes.map(({ slug }) => "resize-image/" + slug),
   "cm-to-pixels",

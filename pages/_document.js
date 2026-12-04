@@ -6,7 +6,7 @@ export default function Document({ __NEXT_DATA__ }) {
         <meta name="theme-color" content="#1e6b52" />
         <meta name="application-name" content="MyDocPro" />
         <meta name="apple-mobile-web-app-title" content="MyDocPro" />
-        <meta name="google-adsense-account" content="ca-pub-4905030687832208" />
+        {/* AdSense script insertion point: add only after publisher details and approval are complete. */}
         <link rel="manifest" href="/manifest.webmanifest" />
         {/* Keep the font face in the initial head: deferred CSS must not
             introduce a new heading font after the first paint. */}

@@ -102,7 +102,7 @@ export default function Header({ id }) {
             <Link
               key={language}
               href={localizeHref(currentPath, language)}
-              hrefLang={language}
+              hrefLang={!id ? language : undefined}
               lang={language}
               aria-current={locale === language ? "true" : undefined}
               prefetch={false}

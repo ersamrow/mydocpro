@@ -1,0 +1,15 @@
+/* Keep article navigation readable despite the legacy mobile nav rules. */
+.navigation {
+  display: block;
+  font: inherit;
+}
+.navigation a,
+.navigation a:last-child {
+  display: inline;
+}
+.navigation ol {
+  padding-left: 1.5rem;
+}
+.navigation li + li {
+  margin-top: 0.5rem;
+}

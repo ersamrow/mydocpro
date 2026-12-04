@@ -56,7 +56,7 @@ function Requirements({ exam }) {
                   <span className={styles.cellLabel} aria-hidden="true">
                     Format
                   </span>
-                  {doc.format}
+                  {doc.format}{doc.verificationTodo && <p>{doc.verificationTodo}</p>}
                 </td>
                 <td>
                   <span className={styles.cellLabel} aria-hidden="true">
@@ -124,12 +124,18 @@ export default function ExamLanding({ exam, relatedExams }) {
           <TrustBadges toolId="exam-photo" />
         </div>
 
-        <div id="exam-prepare">
+        {!exam.scaffold && <div id="exam-prepare">
           <ExamDocumentTool key={exam.slug} exam={exam} />
-        </div>
-        <ExamChecker key={"check-" + exam.slug} exam={exam} />
+        </div>}
+        {!exam.scaffold && <ExamChecker key={"check-" + exam.slug} exam={exam} />}
+        {exam.scaffold && <p><a className="button" href="/resize-image">Open custom dimensions (confirm values first)</a></p>}
 
         <Card as="article" className={styles.guide}>
+          <p>Requirements checked against <a href={exam.sources[0].url}>{exam.sources[0].label}</a> on {exam.lastVerified || "TODO(verify): date pending"}. Always confirm on the official site before submitting.</p>
+          <p>Last verified: {exam.lastVerified ? `${exam.lastVerified} (historical repository record; current notice recheck pending)` : "Not yet verified"}.</p>
+          <p>{exam.verificationTodo}</p>
+          <p>Conducting body: {exam.conductingBody}.</p>
+
           <section className={styles.live} aria-labelledby="live-photo-title">
             <h2 id="live-photo-title">
               {livePhoto.required
@@ -181,19 +187,6 @@ export default function ExamLanding({ exam, relatedExams }) {
             hint="Sources and last-checked date"
             className={styles.sources}
           >
-            <p>
-              Requirements last checked:{" "}
-              <time dateTime={exam.lastVerified}>
-                {checkedMonth.format(
-                  new Date(exam.lastVerified + "-01T00:00:00Z"),
-                )}
-              </time>
-              . Always confirm with the official notification on{" "}
-              <a href={exam.officialSite} rel="nofollow noopener">
-                {new URL(exam.officialSite).hostname}
-              </a>
-              .
-            </p>
             {exam.sources?.length > 0 && (
               <ul>
                 {exam.sources.map(({ label, url }) => (

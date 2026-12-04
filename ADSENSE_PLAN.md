@@ -46,3 +46,26 @@ Six English size routes use HTTP 301 and query preset selection. Two retained pa
 ### Size verification register
 - TODO(verify): current Passport Seva uses of 3.5 × 4.5 cm and digital KB range — https://www.passportindia.gov.in/
 - TODO(verify): current SSC forms accepting 2 × 2.5 cm and KB range — https://ssc.gov.in/
+
+## Phase 2 completed
+Extended the existing data-driven model rather than replacing working exam tools. All six original records retain their functional presets and historical November verification month. Every numeric claim is marked for current-notice verification; table requirements carry a visible verification marker. Added aliases for the requested editorial fields, visible source/date provenance, and eight noindexed scaffolds with null numeric values and no guessed exam presets. Existing FAQ and breadcrumb schema are retained.
+
+### New noindex URLs (200; no redirect)
+/exam-photo/cuet-ug, /exam-photo/gate, /exam-photo/nda, /exam-photo/ctet, /exam-photo/sbi-po, /exam-photo/passport, /exam-photo/pan-card, /exam-photo/mpsc.
+
+### Exam verification register
+For each source below, TODO(verify): current cycle/notice, document types, formats, all minimum/maximum KB values, dimensions, physical sizes, dates, background and framing rules, signatures/impressions, live capture, and actual verification date. Existing source links are not proof of a fresh review. The full per-record markers are rendered from src/data/exams.js and exam-scaffolds.js; do not remove until evidence is checked.
+- NEET UG: TODO(verify): recheck every numeric requirement and cycle-specific rule against the current official notice — https://neet.nta.nic.in
+- JEE Main: TODO(verify): recheck every numeric requirement and cycle-specific rule against the current official notice — https://jeemain.nta.nic.in
+- UPSC: TODO(verify): recheck every numeric requirement and cycle-specific rule against the current official notice — https://upsconline.nic.in
+- SSC: TODO(verify): recheck every numeric requirement and cycle-specific rule against the current official notice — https://ssc.gov.in
+- IBPS: TODO(verify): recheck every numeric requirement and cycle-specific rule against the current official notice — https://www.ibps.in
+- RRB NTPC: TODO(verify): recheck every numeric requirement and cycle-specific rule against the current official notice — https://www.rrbapply.gov.in
+- CUET UG: TODO(verify): current CUET UG notice, document types, formats, minimum/maximum KB, dimensions, background, capture and signature rules — https://cuet.nta.nic.in/
+- GATE: TODO(verify): current GATE notice, document types, formats, minimum/maximum KB, dimensions, background, capture and signature rules — https://gate2026.iitg.ac.in/
+- NDA: TODO(verify): current NDA notice, document types, formats, minimum/maximum KB, dimensions, background, capture and signature rules — https://upsc.gov.in/
+- CTET: TODO(verify): current CTET notice, document types, formats, minimum/maximum KB, dimensions, background, capture and signature rules — https://ctet.nic.in/
+- SBI PO: TODO(verify): current SBI PO notice, document types, formats, minimum/maximum KB, dimensions, background, capture and signature rules — https://sbi.co.in/web/careers
+- Passport Seva: TODO(verify): current Passport Seva notice, document types, formats, minimum/maximum KB, dimensions, background, capture and signature rules — https://www.passportindia.gov.in/
+- PAN card: TODO(verify): current PAN card notice, document types, formats, minimum/maximum KB, dimensions, background, capture and signature rules — https://www.incometax.gov.in/
+- Maharashtra PSC: TODO(verify): current Maharashtra PSC notice, document types, formats, minimum/maximum KB, dimensions, background, capture and signature rules — https://mpsc.gov.in/

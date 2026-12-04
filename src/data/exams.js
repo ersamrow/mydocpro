@@ -1,3 +1,4 @@
+import { examScaffolds } from "./exam-scaffolds.js";
 // These records describe the named application cycles. Recheck the linked notice
 // before reusing a preset for a later cycle, especially its live-capture rules.
 const lastVerified = "2026-11";
@@ -20,7 +21,7 @@ const preferred = {
   dimensionsNote: "Preferred export dimensions in the PO/MT XVI notice.",
 };
 
-export const exams = [
+const existingExams = [
   {
     slug: "neet-ug",
     name: "National Eligibility cum Entrance Test (Undergraduate)",
@@ -590,3 +591,26 @@ export const exams = [
     ],
   },
 ];
+
+// The repository contains source links and a historical month, not archived evidence.
+// Do not silently turn those links into a newly verified current-cycle claim.
+export const exams = [...existingExams.map(exam => {
+  const todo = `TODO(verify): recheck every numeric requirement and cycle-specific rule against the current official notice — ${exam.officialSite}`;
+  const mark = text => /\d/.test(text) ? `${text} ${todo}` : text;
+  return {
+    ...exam, updated: "2026-12-04", verificationTodo: todo,
+    intro: mark(exam.intro),
+    documents: exam.documents.map(doc => ({ ...doc,
+      dimensions: { widthPx: doc.widthPx ?? null, heightPx: doc.heightPx ?? null, physicalSize: doc.physicalSize ?? null },
+      verificationTodo: todo, rules: doc.rules.map(mark),
+      ...(doc.rangeNote ? { rangeNote: mark(doc.rangeNote) } : {}),
+    })),
+    faqs: exam.faqs.map(item => ({ ...item, answer: mark(item.answer) })),
+  };
+}), ...examScaffolds].map(exam => ({
+  ...exam,
+  liveCapture: exam.livePhoto,
+  commonRejections: exam.rejectionReasons,
+  faq: exam.faqs,
+  officialSources: exam.sources.map(s => ({ title: s.label, url: s.url })),
+}));

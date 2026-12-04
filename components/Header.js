@@ -76,6 +76,7 @@ export default function Header({ id }) {
         className={menuOpen ? "mobile-nav-open" : ""}
         aria-label={t("Main navigation")}
       >
+        <Link href="/guides">Guides</Link>
         {navigation.map(([key, path, label, icon]) => (
           <Link
             key={key}

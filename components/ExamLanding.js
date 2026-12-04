@@ -201,6 +201,7 @@ export default function ExamLanding({ exam, relatedExams }) {
           </Disclosure>
           <section className={styles.related} aria-labelledby="related-title">
             <h2 id="related-title">Related exams and tools</h2>
+            <p><a href="/guides/exam-photo-rejected">Diagnose photo rejections</a> · <a href="/guides/photo-vs-signature">Prepare photos and signatures separately</a></p>
             <ul>
               {relatedExams.map(({ slug, shortName: name }) => (
                 <li key={slug}>

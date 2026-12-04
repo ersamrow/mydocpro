@@ -69,3 +69,16 @@ For each source below, TODO(verify): current cycle/notice, document types, forma
 - Passport Seva: TODO(verify): current Passport Seva notice, document types, formats, minimum/maximum KB, dimensions, background, capture and signature rules — https://www.passportindia.gov.in/
 - PAN card: TODO(verify): current PAN card notice, document types, formats, minimum/maximum KB, dimensions, background, capture and signature rules — https://www.incometax.gov.in/
 - Maharashtra PSC: TODO(verify): current Maharashtra PSC notice, document types, formats, minimum/maximum KB, dimensions, background, capture and signature rules — https://mpsc.gov.in/
+
+## Phase 3 completed
+Added eight static articles and a guide index, with original practical explanations, TOCs, owner/date fields, Article and breadcrumb JSON-LD, tool and exam links. Main navigation and footer now include Guides. Tool guidance links to 1–3 relevant articles. Guide publication/updated date is 2026-12-04 (this content change).
+
+### Guide verification register
+- /guides/exam-photo-rejected: undefined
+- /guides/photo-under-20kb-50kb: undefined
+- /guides/photo-vs-signature: undefined
+- /guides/dpi-pixels-cm: undefined
+- /guides/scan-signature-phone: undefined
+- /guides/pdf-government-size-limits: undefined
+- /guides/passport-photo-india: undefined
+- /guides/white-application-background: undefined

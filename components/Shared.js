@@ -106,6 +106,7 @@ export function ContentLinks() {
     <>
       {[
         ["about", "About"],
+        ["guides", "Guides"],
         ["help", "Help"],
         ["privacy", "Privacy"],
         ["contact", "Contact"],

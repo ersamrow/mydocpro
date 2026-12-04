@@ -3,52 +3,43 @@ import ContactForm from "./ContactForm.js";
 import { FaqItem } from "./FaqList.js";
 export const pageBodies = {
   about: function Content() {
-    return (
-      <>
-        <p>
-          {
-            "MyDocPro provides free image and PDF tools for everyday paperwork: preparing a photo, cleaning a signature scan, arranging pages and creating a document from images. You can use the tools without an account."
-          }
-        </p>
-        <h2>{"How the tools work"}</h2>
-        <p>
-          {
-            "Selected files are processed in your browser using image drawing and PDF libraries. They are not uploaded to an application server. This also means your device’s memory and browser capabilities affect the size of jobs you can complete."
-          }
-        </p>
-        <h2>{"What we can and cannot check"}</h2>
-        <p>
-          {
-            "MyDocPro changes file size, dimensions, layout or format. It cannot certify a document’s authenticity or guarantee that a photo meets an organisation’s application rules. Photo presets are generic. Read the current requirements from the receiving organisation and inspect every download before submitting it."
-          }
-        </p>
-        <h2>{"Maintaining the tools"}</h2>
-        <p>
-          {
-            "Each tool has guidance describing its current behaviour and limitations. The "
-          }
-          <Link href={"/updates"}>{"update log"}</Link>
-          {
-            " records published changes. Report a reproducible problem or outdated instruction through "
-          }
-          <Link href={"/contact"}>{"Contact"}</Link>
-          {", without sending private documents."}
-        </p>
-        <h2>{"Who to contact"}</h2>
-        <p>
-          {"Site name: MyDocPro. For support and content corrections, email "}
-          <a href={"mailto:info@mydocpro.co.in"}>{"info@mydocpro.co.in"}</a>
-          {"."}
-        </p>
-      </>
-    );
+    return <>
+      <h2>Who runs MyDocPro</h2>
+      <p>MyDocPro is run by {"{{OWNER_NAME}}"} in {"{{CITY}}"}, India. Started in {"{{YEAR_STARTED}}"}. These owner details are awaiting completion; the contact address for questions and corrections is <a href="mailto:info@mydocpro.co.in">info@mydocpro.co.in</a>.</p>
+      <h2>Why it was built</h2>
+      <p>MyDocPro brings everyday paperwork tasks into one browser workspace: preparing a readable application photo, reducing an attachment, cleaning a signature scan and arranging PDF pages. The tools are free and do not require an account. The aim is to help people understand what changed in their file, inspect the result and submit it themselves to the organisation that requested it.</p>
+      <h2>How your files are processed</h2>
+      <p>Image operations use JavaScript and browser image drawing APIs. PDF operations use client-side PDF libraries, and supported decoding and background-removal features use WebAssembly runtimes. Your browser reads the selected file into local memory and generates the download on your device. Selected document files are not uploaded to our application server for processing. The website still downloads code and models, and ordinary hosting and analytics requests are separate from document processing.</p>
+      <p>This architecture makes device resources important. Large page collections or high-resolution images can exceed available memory, especially on a phone. Keep originals and save completed downloads before closing the tab. Browser storage used for offline code is not a backup of your paperwork. The <Link href="/privacy">privacy notice</Link> explains storage, analytics and contact messages separately.</p>
+      <h2>How requirements are checked</h2>
+      <p>Exam checklists are maintained against official notices with a visible source and check date. Existing records carry their historical check month; an explicit TODO(verify) marks claims still needing a current-notice review. A correction should identify the official notice, application cycle, document field and relevant section. New checklist drafts stay out of search indexing until their requirements can be verified. Dimensions alone do not establish acceptance, and a live-camera instruction cannot be replaced by a saved-image preset.</p>
+      <h2>Built by the same team</h2>
+      <p><a href="https://myledgerpro.in/">MyLedgerPro</a> and <a href="https://greetlo.in/">Greetlo</a> are sister products built by the same team. They have their own workflows and policies. Using MyDocPro does not require signing up for either product.</p>
+      <p>Read the <Link href="/updates">dated update log</Link> for changes to these tools and guides. To report a problem, send the tool URL and a description through <Link href="/contact">Contact</Link>, without attaching private identity documents.</p>
+    </>;
+  },
+  terms: function Content() {
+    return <>
+      <p>Last updated: 4 December 2026. These terms describe use of MyDocPro’s browser tools and explanatory content.</p>
+      <h2>Using the tools</h2>
+      <p>You may use the tools to prepare files that you own or are authorised to handle. Keep an unchanged original and inspect every generated download before relying on it. Do not use the tools to misrepresent a document, impersonate another person or reproduce a signature without permission. You remain responsible for selecting the correct file and submitting it to the intended recipient.</p>
+      <h2>Results and application requirements</h2>
+      <p>Dimensions, format and byte-size checks describe technical properties. They do not authenticate a document, establish identity or guarantee acceptance by an examination body, government office or other recipient. Official instructions can differ by application cycle and document category. Follow the current notice and the actual upload field. Entries marked TODO(verify) are unfinished checks, not confirmed requirements.</p>
+      <p>A signature placed on a PDF is a visual mark; this tool does not issue a signing certificate or determine legal validity. Editing a PDF may affect existing digital signatures, form fields or other document features. Save the original and confirm the receiving organisation’s workflow before modifying a signed or official document.</p>
+      <h2>Availability and file care</h2>
+      <p>The tools depend on browser capabilities, available memory and the source file’s condition. A size target may be unattainable without losing necessary detail. An interrupted session may lose unsaved work, and an offline cache can be cleared by the browser. Download completed results and keep your own backups. The service does not promise uninterrupted availability or a particular processing outcome.</p>
+      <h2>Privacy and external websites</h2>
+      <p>Selected files are processed on your device. Support messages, hosting requests and analytics have different data flows, explained in the <Link href="/privacy">privacy notice</Link>. Links to official sources and sister products lead to independently operated services with their own terms. Check the destination before entering personal information.</p>
+      <h2>Questions and changes</h2>
+      <p>Contact <a href="mailto:info@mydocpro.co.in">info@mydocpro.co.in</a> with questions about these terms or a reported error. Include the relevant page and a non-sensitive description. Changes to these terms will carry an updated date; the <Link href="/updates">update log</Link> records significant tool and content changes. Nothing here is intended to remove rights that applicable law gives you.</p>
+    </>;
   },
   privacy: function Content() {
     return (
       <>
         <p>
           {
-            "Updated 27 November 2026. This notice describes the application included in this release."
+            "Last updated: 4 December 2026. This notice describes the application included in this release."
           }
         </p>
         <h2>{"Your selected files"}</h2>
@@ -78,7 +69,7 @@ export const pageBodies = {
         <h2>{"Advertising and analytics"}</h2>
         <p>
           {
-            "This site uses Google Analytics to measure visits and page views, and Google AdSense to display advertisements. These services may use cookies and collect browser, device and website activity information. Google and its advertising partners may also collect information such as your IP address to serve and measure ads. Selected files and their contents are not sent to Analytics by the document tools; processing stays on your device. Learn more about "
+            "This site uses Google Analytics to measure visits and page views. The AdSense loader is disabled in this release. If Google AdSense is enabled later, Google and third-party vendors may use cookies to serve and measure ads based on prior visits to this and other websites. Analytics may use cookies and collect browser, device and website activity information. Selected files and their contents are not sent to Analytics by the document tools; processing stays on your device. Learn more about "
           }
           <a
             href={"https://policies.google.com/technologies/partner-sites"}
@@ -89,21 +80,21 @@ export const pageBodies = {
           </a>
           {" and manage advertising preferences in "}
           <a
-            href={"https://myadcenter.google.com/"}
+            href={"https://www.google.com/settings/ads"}
             target={"_blank"}
             rel={"noopener noreferrer"}
           >
-            {"Google My Ad Center"}
+            {"Google Ads Settings"}
           </a>
           {
             ". Hosting-level services configured separately are outside the application code."
           }
         </p>
         <p>
-          Third-party vendors, including Google and its advertising partners,
+          When advertising is enabled, third-party vendors, including Google and its advertising partners,
           may use advertising cookies to serve personalised ads based on visits
           to MyDocPro and other websites. You can opt out of personalised Google
-          advertising through Google My Ad Center above. Some other vendors
+          advertising through Google Ads Settings above. Some other vendors
           provide opt-out choices at{" "}
           <a
             href="https://www.aboutads.info/choices/"
@@ -150,6 +141,7 @@ export const pageBodies = {
   contact: function Content() {
     return (
       <>
+        <p>Email: info@mydocpro.co.in. Use the form below or the email link to send a message.</p>
         <ContactForm />
         <p>
           {
@@ -164,6 +156,10 @@ export const pageBodies = {
             "Include the tool name, browser and device, the settings you selected, the exact error message and approximate file size or page count. Explain what you expected and what happened. A small sample containing no personal information can be useful, but do not send private documents or signatures."
           }
         </p>
+        <h2>Reporting an outdated requirement</h2>
+        <p>Send the page URL, the official notice URL, application cycle and section that appears to disagree with our guidance. Tell us which attachment field is affected: photograph, signature, declaration or another document. A screenshot is not required; the published wording and source link are usually more useful. Do not include your application password, OTP, identity number or a copy of your signature.</p>
+        <h2>Delivery and follow-up</h2>
+        <p>The contact form needs an internet connection. Wait for its confirmation before assuming the message was sent. If delivery cannot be confirmed, use the email address above and mention that you tried the form so duplicate reports can be recognised. For a follow-up, reply in the same email conversation and describe any new steps or results. Support messages are separate from on-device document processing; see the privacy notice for that data flow.</p>
         <h2>{"Before contacting support"}</h2>
         <p>
           {"Try the steps in "}
@@ -173,7 +169,7 @@ export const pageBodies = {
           }
         </p>
         <p>
-          {"Support is provided by MyDocPro. No response time is guaranteed."}
+          {"Expected response time: {{RESPONSE_TIME}} (owner to confirm). A reply is not guaranteed before an application deadline; use the receiving organisation’s official support for submission decisions."}
         </p>
       </>
     );
@@ -233,6 +229,11 @@ export const pageBodies = {
   updates: function Content() {
     return (
       <>
+        <h2>4 December 2026 — Curated guidance and verification status</h2>
+        <p>Consolidated six English photo-size pages into the custom resizer with preselected dimensions. The two retained size guides now explain their own framing and printing checks. Partial Hindi subpages remain available to readers but are excluded from search indexing until translation and editorial review are complete.</p>
+        <p>Added eight practical guides covering rejection diagnosis, small JPEG targets, signature capture, DPI conversion, PDF bundles, print sheets and white backgrounds. Each guide connects readers to the relevant tools and application checklists. Tool pages now expose missing scan/sign FAQs and describe their actual input and output limitations.</p>
+        <p>Exam checklists now distinguish historical source-check dates from outstanding verification. Eight new application checklists are explicit drafts with no invented numeric presets and no search indexing. Added terms, clearer owner placeholders and privacy disclosures. The AdSense loader is disabled; this release does not introduce ad placements.</p>
+        <p>Sitemap generation excludes redirects and noindexed pages and uses content-specific modification dates. A built-HTML audit checks metadata, canonical URLs, main-content length and internal links so future content changes can be reviewed consistently.</p>
         <h2>25 November 2026 — Photo sizing and tool guidance</h2>
         <p>
           Added a centimetre, millimetre and pixel size table with presets,

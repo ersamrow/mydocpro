@@ -109,6 +109,7 @@ export function ContentLinks() {
         ["guides", "Guides"],
         ["help", "Help"],
         ["privacy", "Privacy"],
+        ["terms", "Terms"],
         ["contact", "Contact"],
         ["updates", "Updates"],
       ].map(([id, name]) => (

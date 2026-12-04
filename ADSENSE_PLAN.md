@@ -85,3 +85,8 @@ Added eight static articles and a guide index, with original practical explanati
 
 ## Phase 4 completed
 Audited all 21 tools: each has 3–5 specific steps (resize uses its dedicated guide) and 3–5 tool FAQs. Fixed missing server-rendered FAQ sections on the dedicated scan/sign pages; added concise tool-specific input/quality limitations and related guides. Corrected the signature guide’s threshold direction against implementation and removed the unsupported legal-equivalence claim for placed PDF signatures. Image limits are 25 MB; general PDF limits are 100 MB/300 pages, not an invented universal 25 MB restriction. Existing processing code is unchanged.
+
+## Phase 5 completed
+Rewrote About with visible owner/location/start-year placeholders and technical browser-processing details. Added Terms and footer/sidebar links. Privacy now describes actual analytics, cookies, future AdSense use and Google Ads Settings, with 4 December 2026 update date. Contact keeps the working form, adds plain-text email and an honest {{RESPONSE_TIME}} placeholder instead of inventing a support commitment. Updates records this release as dated changes.
+
+Privacy advertising disclosure reference: https://support.google.com/adsense/answer/1348695?hl=en (reviewed 2026-12-04). Owner must fill {{OWNER_NAME}}, {{CITY}}, {{YEAR_STARTED}}, {{RESPONSE_TIME}} and {{PUB_ID}} before reapplying. No owner/address facts were invented; existing organisation metadata is reviewed in phase 6.

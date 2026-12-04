@@ -4,6 +4,7 @@ import { Breadcrumb, Icon } from "./Shared.js";
 import { sitePages } from "../src/site-content.js";
 import { pageBodies } from "./ContentPages.js";
 const pages = [
+  ["terms", "Terms", "files"],
   ["about", "About us", "files"],
   ["help", "Help centre", "sparkles"],
   ["privacy", "Privacy", "shield-check"],

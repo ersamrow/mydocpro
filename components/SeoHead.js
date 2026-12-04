@@ -8,7 +8,7 @@ import {
 
 export default function SeoHead({ meta, homepage = false }) {
   const basePath = stripLocale(new URL(meta.url).pathname);
-  const translated = meta.known && isHindiRoute(basePath.replace(/^\//, ""));
+  const translated = meta.known && basePath === "/" && isHindiRoute("");
   return (
     <Head>
       <meta

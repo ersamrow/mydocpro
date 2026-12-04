@@ -1,3 +1,4 @@
+import { photoSizeHref } from "../src/photo-sizes.js";
 import Link from "next/link";
 import { Button, Card, ToolLayout } from "./ui.js";
 import { Icon } from "./Shared.js";
@@ -63,7 +64,7 @@ export default function HindiHome() {
             <Link
               className="chip"
               key={size.slug}
-              href={href(`/resize-image/${size.slug}`)}
+              href={href(photoSizeHref(size))}
               prefetch={false}
             >
               {size.label} · {sizePixels(size).join(" × ")} पिक्सेल

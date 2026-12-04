@@ -67,6 +67,11 @@ export const photoSizes = [
       "This preset is landscape: width is 4.5 cm and height is 3.5 cm. It is not interchangeable with the upright 3.5 × 4.5 cm preset. Rotate an incorrectly oriented source before resizing; Stretch would distort it rather than rotate it.",
   },
 ];
+export const indexablePhotoSizes = photoSizes.slice(0, 2);
+export const removedPhotoSizes = photoSizes.slice(2);
+export function photoSizeHref(size) {
+  return indexablePhotoSizes.some(s => s.slug === size.slug) ? `/resize-image/${size.slug}` : `/resize-image?preset=${size.slug}`;
+}
 export function sizePixels(size, dpi = 300) {
   return [size.width, size.height].map((cm) => Math.round((cm / 2.54) * dpi));
 }

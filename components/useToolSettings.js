@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { defaults, fields } from "../src/tool-settings.js";
 import { resizeUnitPatch } from "../src/settings-ui.js";
 import { resizeFieldProps } from "../src/image-dimensions.js";
+import { useRouter } from "next/router";
+import { photoSizes, sizeSettings } from "../src/photo-sizes.js";
 const prefix = "mydocpro:preferences:";
 function safePreferences(id, raw) {
   const result = {};
@@ -33,6 +35,7 @@ export default function useToolSettings(
   initialSettings,
   storageId = id,
 ) {
+  const router = useRouter();
   const [values, setValuesState] = useState(() => ({
       ...defaults(id),
       ...initialSettings,
@@ -70,6 +73,11 @@ export default function useToolSettings(
     }
     setLoaded(true);
   }, [id, storageId, setValues]);
+  useEffect(() => {
+    if (!loaded || !router.isReady || id !== "resize-image") return;
+    const size = photoSizes.find(s => s.slug === router.query.preset);
+    if (size) setValues(v => ({ ...v, ...sizeSettings(size) }));
+  }, [loaded, router.isReady, router.query.preset, id, setValues]);
   useEffect(() => {
     if (!loaded) return;
     try {

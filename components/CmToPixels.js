@@ -1,3 +1,4 @@
+import { photoSizeHref } from "../src/photo-sizes.js";
 import { useState } from "react";
 import Link from "next/link";
 import { Button, Card, ToolLayout } from "./ui.js";
@@ -253,7 +254,7 @@ export default function CmToPixels() {
               {photoSizes.map((size) => (
                 <tr key={size.slug}>
                   <th scope="row">
-                    <Link href={href(`/resize-image/${size.slug}`)}>
+                    <Link href={href(photoSizeHref(size))}>
                       {size.width} × {size.height} cm
                     </Link>
                   </th>

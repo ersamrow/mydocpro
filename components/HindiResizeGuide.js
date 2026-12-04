@@ -45,7 +45,7 @@ export default function HindiResizeGuide() {
           3.5 × 4.5 cm फोटो प्रीसेट
         </Link>{" "}
         खोलें। अलग माप माँगा गया हो तो{" "}
-        <Link href={href("/resize-image/2-5x3-5-cm")}>
+        <Link href={href("/resize-image?preset=2-5x3-5-cm")}>
           2.5 × 3.5 cm प्रीसेट
         </Link>{" "}
         या <Link href={href("/cm-to-pixels")}>CM से पिक्सेल कैलकुलेटर</Link>{" "}

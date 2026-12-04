@@ -1,3 +1,4 @@
+import { photoSizeHref } from "../src/photo-sizes.js";
 import Link from "next/link";
 import { photoSizes } from "../src/photo-sizes.js";
 import { useLocale } from "./Locale.js";
@@ -14,7 +15,7 @@ export default function PhotoSizeLinks({ exclude }) {
           .filter((s) => s.slug !== exclude)
           .map((s) => (
             <li key={s.slug}>
-              <Link prefetch={false} href={href("/resize-image/" + s.slug)}>
+              <Link prefetch={false} href={href(photoSizeHref(s))}>
                 {t("{width} × {height} cm", {
                   width: s.width,
                   height: s.height,

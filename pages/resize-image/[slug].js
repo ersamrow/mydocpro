@@ -1,3 +1,4 @@
+import { sizeEditorial } from "../../src/size-editorial.js";
 import Link from "next/link";
 import Workspace from "../../components/Workspace.jsx";
 import SeoHead from "../../components/SeoHead.js";
@@ -7,6 +8,7 @@ import { ToolLayout, Card } from "../../components/ui.js";
 import { tools } from "../../src/tools.js";
 import {
   photoSizes,
+  indexablePhotoSizes,
   sizePixels,
   sizeSettings,
   sizeFaqs,
@@ -42,6 +44,7 @@ export default function PhotoSizePage({ size }) {
       />
       <ToolLayout as="section">
         <Card className="tool-guide">
+          {sizeEditorial[size.slug]?.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
           <h2>Framing a {size.label} photo</h2>
           <p>{size.framing}</p>
           <h3>Centre-crop planning example</h3>
@@ -92,7 +95,7 @@ export default function PhotoSizePage({ size }) {
 }
 export function getStaticPaths() {
   return {
-    paths: photoSizes.map(({ slug }) => ({ params: { slug } })),
+    paths: indexablePhotoSizes.map(({ slug }) => ({ params: { slug } })),
     fallback: false,
   };
 }

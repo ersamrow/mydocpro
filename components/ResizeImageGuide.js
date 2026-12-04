@@ -47,7 +47,7 @@ export default function ResizeImageGuide() {
           3.5 × 4.5 cm photo resizer (413 × 531 pixels at 300 DPI)
         </Link>{" "}
         for these dimensions, or choose the{" "}
-        <Link href="/resize-image/2-5x3-5-cm" prefetch={false}>
+        <Link href="/resize-image?preset=2-5x3-5-cm" prefetch={false}>
           2.5 × 3.5 cm preset (295 × 413 pixels)
         </Link>{" "}
         when your instructions specify that size. To calculate another size

@@ -5,7 +5,8 @@ import { routeIds, publicPageSeo } from "../src/routes.js";
 import { sitePages } from "../src/site-content.js";
 
 const output = new URL("../public/", import.meta.url);
-const pages = routeIds.map(publicPageSeo);
+const indexableIds = routeIds.filter(id => !publicPageSeo(id).robots.includes("noindex"));
+const pages = indexableIds.map(publicPageSeo);
 const links = pages
   .slice(1)
   .map((page) => `- [${page.name}](${page.url}): ${page.description}`);
@@ -65,7 +66,7 @@ const hindiDate = contentDate(
   ["src/hi-*.js", "src/localized-seo.js", "components/Hindi*.js", "pages/hi"],
   "2026-12-02",
 );
-const entries = routeIds.map((id, index) => {
+const entries = indexableIds.map((id, index) => {
   const date =
     id === "hi" || id.startsWith("hi/")
       ? hindiDate

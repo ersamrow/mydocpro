@@ -70,6 +70,8 @@ export function hindiPageSeo(id = "") {
     ...copy,
     url,
     locale: "hi",
+    // TODO: Re-index Hindi descendants after full translation and editorial review.
+    robots: id ? "noindex, follow" : base.robots,
     schema: { ...base.schema, "@graph": graph },
   };
 }

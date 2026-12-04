@@ -1,3 +1,4 @@
+import { removedPhotoSizes } from "./src/photo-sizes.js";
 import { createRequire } from "node:module";
 
 const { version: heifVersion } = createRequire(import.meta.url)(
@@ -37,6 +38,7 @@ export default {
   },
   async redirects() {
     return [
+      ...removedPhotoSizes.map(({ slug }) => ({ source: `/resize-image/${slug}`, destination: `/resize-image?preset=${slug}`, statusCode: 301 })),
       {
         source: "/api/contact.php",
         destination: "/api/contact",

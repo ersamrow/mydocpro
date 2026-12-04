@@ -19,3 +19,30 @@ Do not claim fresh verification from a pre-existing source link alone. Existing 
 
 ## Results and verification register
 To be completed in each phase, including exact redirects/noindex routes, official-source TODOs and final audit output.
+
+## Phase 1 completed
+Six English size routes use HTTP 301 and query preset selection. Two retained pages have over 250 words each of distinct guidance. Hindi descendants are noindex, follow, removed from sitemap and hreflang.
+
+### Redirect register (HTTP 301)
+- /resize-image/2x4-5-cm -> /resize-image?preset=2x4-5-cm
+- /resize-image/2-5x3-5-cm -> /resize-image?preset=2-5x3-5-cm
+- /resize-image/5x5-cm -> /resize-image?preset=5x5-cm
+- /resize-image/4x6-cm -> /resize-image?preset=4x6-cm
+- /resize-image/3x4-cm -> /resize-image?preset=3x4-cm
+- /resize-image/4-5x3-5-cm -> /resize-image?preset=4-5x3-5-cm
+
+### Noindex register (200, no redirect)
+- /hi/resize-image
+- /hi/cm-to-pixels
+- /hi/resize-image/3-5x4-5-cm
+- /hi/resize-image/2x2-5-cm
+- /hi/resize-image/2x4-5-cm
+- /hi/resize-image/2-5x3-5-cm
+- /hi/resize-image/5x5-cm
+- /hi/resize-image/4x6-cm
+- /hi/resize-image/3x4-cm
+- /hi/resize-image/4-5x3-5-cm
+
+### Size verification register
+- TODO(verify): current Passport Seva uses of 3.5 × 4.5 cm and digital KB range — https://www.passportindia.gov.in/
+- TODO(verify): current SSC forms accepting 2 × 2.5 cm and KB range — https://ssc.gov.in/

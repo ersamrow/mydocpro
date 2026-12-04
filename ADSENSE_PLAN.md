@@ -74,11 +74,14 @@ For each source below, TODO(verify): current cycle/notice, document types, forma
 Added eight static articles and a guide index, with original practical explanations, TOCs, owner/date fields, Article and breadcrumb JSON-LD, tool and exam links. Main navigation and footer now include Guides. Tool guidance links to 1–3 relevant articles. Guide publication/updated date is 2026-12-04 (this content change).
 
 ### Guide verification register
-- /guides/exam-photo-rejected: undefined
-- /guides/photo-under-20kb-50kb: undefined
-- /guides/photo-vs-signature: undefined
-- /guides/dpi-pixels-cm: undefined
-- /guides/scan-signature-phone: undefined
-- /guides/pdf-government-size-limits: undefined
-- /guides/passport-photo-india: undefined
-- /guides/white-application-background: undefined
+- /guides/exam-photo-rejected: TODO(verify): current NEET and JEE capture, framing and text-strip rules — https://neet.nta.nic.in/ and https://jeemain.nta.nic.in/ . For an unexplained rejection, use the official help channel and quote the error without sharing your credentials.
+- /guides/photo-under-20kb-50kb: TODO(verify): current SSC and IBPS document-specific upload ranges — https://ssc.gov.in/ and https://www.ibps.in/ . If the rules conflict, ask the receiving organisation rather than silently changing required dimensions.
+- /guides/photo-vs-signature: TODO(verify): current UPSC and IBPS pen-colour, handwriting, live-photo and document-specific size requirements — https://upsc.gov.in/ and https://www.ibps.in/ . Acceptance remains the receiving organisation’s decision; a local format check cannot establish that the handwriting belongs to the applicant or that a portrait satisfies every visual rule.
+- /guides/dpi-pixels-cm: TODO(verify): whether the current NEET notice specifies physical dimensions, pixels or density for each attachment — https://neet.nta.nic.in/ . Keep the original camera image and the final export separate so that a later requirement change does not force you to enlarge an already reduced copy.
+- /guides/scan-signature-phone: TODO(verify): current RRB NTPC and UPSC signature ink, handwriting, dimensions and KB rules — https://rrb.indianrailways.gov.in/ and https://upsc.gov.in/ . This workflow prepares a scanned signature image. It does not create a cryptographic digital signature or guarantee that a particular office will accept the document.
+- /guides/pdf-government-size-limits: TODO(verify): current RRB certificate attachment type and size limits — https://rrb.indianrailways.gov.in/ . Other government portals can use entirely different limits and document categories.
+- /guides/passport-photo-india: TODO(verify): current Passport Seva dimensions, background, head framing and photo capture arrangements for the relevant service and applicant category — https://www.passportindia.gov.in/ . Do not treat a printing preset as evidence of official acceptance.
+- /guides/white-application-background: TODO(verify): current NEET and JEE restrictions on background replacement and digital alteration — https://neet.nta.nic.in/ and https://jeemain.nta.nic.in/ . If the instructions require a fresh camera photo or prohibit the edit you need, retake the photograph against a suitable wall. Keep an untouched original so you can compare the result or return to the source.
+
+## Phase 4 completed
+Audited all 21 tools: each has 3–5 specific steps (resize uses its dedicated guide) and 3–5 tool FAQs. Fixed missing server-rendered FAQ sections on the dedicated scan/sign pages; added concise tool-specific input/quality limitations and related guides. Corrected the signature guide’s threshold direction against implementation and removed the unsupported legal-equivalence claim for placed PDF signatures. Image limits are 25 MB; general PDF limits are 100 MB/300 pages, not an invented universal 25 MB restriction. Existing processing code is unchanged.

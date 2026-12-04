@@ -78,7 +78,7 @@ export const guideDetails = {
   },
   "exam-photo": {
     steps: [
-      "Read the receiving form’s current requirements before choosing a generic photo preset.",
+      "Read the receiving form’s current requirements before choosing photo dimensions.",
       "Add your photo and choose 35 × 45 mm, 2 × 2 inches or 25 × 35 mm only when that matches the requested size.",
       "Set DPI and Maximum size (KB) to the permitted values, then check the centre-cropped framing.",
       "Process and download the JPG. If the target cannot be reached, adjust settings only within the form’s requirements.",

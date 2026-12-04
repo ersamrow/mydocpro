@@ -134,7 +134,7 @@ const extraFaqs = {
   "exam-photo": [
     [
       "Does a photo preset guarantee that my application will accept it?",
-      "No. These are generic size presets. Check the form’s current rules for dimensions, background, framing, file type, KB limits and whether a live photo is required. A preset alone does not certify compliance.",
+      "No. Dimension presets do not establish an application’s current requirements. Check the form’s current rules for dimensions, background, framing, file type, KB limits and whether a live photo is required. A preset alone does not certify compliance.",
     ],
     [
       "What pixel dimensions does the 35 × 45 mm preset produce?",
@@ -230,7 +230,7 @@ const extraFaqs = {
     ],
     [
       "Is the signature legally valid?",
-      "It is a visual signature, equivalent to signing a printout. It is not a certified digital signature. Confirm that the person or office receiving the document accepts it.",
+      "It places a visual signature on the PDF. It is not a certified digital signature and the tool does not determine legal validity. Confirm that the person or office receiving the document accepts it.",
     ],
     [
       "Why can't I use some characters in the text?",

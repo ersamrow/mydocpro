@@ -1,3 +1,4 @@
+import { toolLimitations } from "../src/tool-limitations.js";
 import { relatedArticles, articles } from "../src/data/guides.js";
 import Link from "next/link";
 import { Card } from "./ui.js";
@@ -153,9 +154,11 @@ export default function ToolGuide({ id }) {
           signature.
         </p>
       )}
-      {["image-editor", "pdf-toolkit"].includes(id) && (
+      {["image-editor", "pdf-toolkit", "sign-pdf", "scan-pdf"].includes(id) && (
         <ResizeFaqs faqs={toolFaqs(id)} />
       )}
+      <h3>Limits and output quality</h3>
+      <p>{toolLimitations[id]}</p>
       <h3>Related guides</h3>
       <ul>{(relatedArticles(id).length ? relatedArticles(id) : articles.filter(a => a.slug === (id.includes("pdf") ? "pdf-government-size-limits" : "dpi-pixels-cm"))).map(a => <li key={a.slug}><Link href={`/guides/${a.slug}`}>{a.title}</Link></li>)}</ul>
       <p>Preparing an application? See the <Link href="/exam-photo/neet-ug">NEET UG</Link> and <Link href="/exam-photo/upsc">UPSC</Link> checklists and confirm the current official notice.</p>

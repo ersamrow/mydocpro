@@ -120,6 +120,72 @@ export default function ToolGuide({ id }) {
           </p>
         </>
       )}
+      {id === "name-date" && (
+        <>
+          <h3>When a name and date strip is used</h3>
+          <p>
+            Some application forms ask for a photograph with the candidate’s
+            name and the date the photo was taken printed beneath it. This tool
+            adds a plain white strip below your picture and writes the text you
+            enter on it. It does not decide whether your form needs the strip,
+            so read the current instructions first and add it only if they ask.
+          </p>
+          <h3>Worked example</h3>
+          <p>
+            For a 3.5 × 4.5 cm photo, enter the name exactly as it appears on
+            your application, pick DD-MM-YYYY, and process. The strip makes the
+            image taller than the original, so the output no longer matches the
+            starting dimensions. If the portal fixes the final width and height,{" "}
+            <Link href="/resize-image">resize the complete image</Link>{" "}
+            afterwards, then{" "}
+            <Link href="/compress-image">compress it to the KB limit</Link> and
+            read the text again at actual size.
+          </p>
+          <h3>Common mistakes to avoid</h3>
+          <ul>
+            <li>
+              Using a long name that shrinks to unreadable text: shorten
+              initials only if the form allows it.
+            </li>
+            <li>
+              Compressing heavily after adding text, which blurs thin letters.
+            </li>
+            <li>
+              Using a date format the portal does not accept: check whether it
+              expects day first or year first.
+            </li>
+          </ul>
+          <p>
+            Your photo is processed in your browser and is not uploaded. For
+            exam-specific photo sizes, see the{" "}
+            <Link href="/exam-photo">exam photo resizer</Link> and the{" "}
+            <Link href="/exam-photo/upsc">UPSC checklist</Link>.
+          </p>
+        </>
+      )}
+      {id === "split-pdf" && (
+        <p>
+          Need to join the extracted pages with other files?{" "}
+          <Link href="/merge-pdf">Merge PDFs</Link> afterwards, or{" "}
+          <Link href="/compress-pdf">compress the result</Link> if the receiving
+          site sets a size limit.
+        </p>
+      )}
+      {id === "compress-pdf" && (
+        <p>
+          A scanned PDF is often large because each page is a photo. You can{" "}
+          <Link href="/split-pdf">split off only the pages you need</Link>{" "}
+          first, or <Link href="/scan-pdf">rescan at a lower quality</Link> if
+          compression cannot reach your target.
+        </p>
+      )}
+      {id === "jpg-to-pdf" && (
+        <p>
+          To put an ID front and back on one page, use{" "}
+          <Link href="/join-images">join images into a single A4 sheet</Link>{" "}
+          before converting.
+        </p>
+      )}
       {id === "crop-image" && (
         <p>
           A crop changes the frame. To set the final dimensions,{" "}

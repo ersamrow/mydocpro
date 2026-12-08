@@ -153,7 +153,7 @@ export function Footer({ examLinks }) {
               <span className="footer-product-brand">
                 <img
                   src="/brand/greetlo-logo.webp"
-                  alt="Greetlo"
+                  alt={t("Greetlo logo")}
                   width="640"
                   height="234"
                   loading="lazy"
@@ -169,7 +169,7 @@ export function Footer({ examLinks }) {
               <span className="footer-product-brand">
                 <img
                   src="/brand/myledgerpro-logo.png"
-                  alt="MyLedgerPro"
+                  alt={t("MyLedgerPro logo")}
                   width="512"
                   height="512"
                   loading="lazy"

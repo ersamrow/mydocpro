@@ -11,6 +11,8 @@ export default {
   Language: "भाषा",
   "MyDocPro home": "MyDocPro मुख्य पेज",
   "MyDocPro logo": "MyDocPro लोगो",
+  "Greetlo logo": "Greetlo लोगो",
+  "MyLedgerPro logo": "MyLedgerPro लोगो",
   About: "हमारे बारे में",
   Help: "मदद",
   Privacy: "गोपनीयता",

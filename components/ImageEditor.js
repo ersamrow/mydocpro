@@ -4,9 +4,12 @@ import { processImage } from "../src/processing.js";
 import ImageManipulator from "./ImageManipulator.js";
 import { useObjectUrl } from "./useObjectUrl.js";
 import { useLocale } from "./Locale.js";
-export function BlobImage({ blob, ...props }) {
+export function BlobImage({ blob, alt, ...props }) {
+  const { t } = useLocale();
   const url = useObjectUrl(blob);
-  return url ? <img {...props} src={url} /> : null;
+  return url ? (
+    <img {...props} src={url} alt={alt ?? t("Image preview")} />
+  ) : null;
 }
 export default function ImageEditor({
   files,

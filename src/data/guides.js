@@ -35,6 +35,10 @@ export const articles = [
     exams: ["ssc", "ibps"],
     sections: [
       [
+        "Why is a photo under 50 KB still rejected for its dimensions?",
+        "A file-size limit and a dimension requirement are separate checks. A photo can be under 50 KB but still have the wrong width, height or aspect ratio. Start from the original in Resize image, enter the required pixel dimensions and maximum KB, and choose a permitted format. The resizer keeps those dimensions and reports an error if the limit cannot be met. Check the actual downloaded file rather than relying on its filename or preview.",
+      ],
+      [
         "Understand what the target measures",
         "A KB limit measures the encoded file, not the number of pixels and not its physical printed size. Two photographs with equal dimensions can have very different file sizes: hair, foliage, shadows and sensor noise need more information than a plain background. The 20 KB and 50 KB figures here are examples of compression targets, not a claim that any particular examination uses them. Read both the minimum and maximum values in your own upload instructions before preparing the file.",
       ],

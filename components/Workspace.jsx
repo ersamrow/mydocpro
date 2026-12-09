@@ -25,6 +25,7 @@ import { settingsSummary } from "../src/settings-ui.js";
 import ToolGuide from "./ToolGuide.js";
 import ResizeFaqs from "./ResizeFaqs.js";
 import { toolFaqs } from "../src/tool-faqs.js";
+import { toolAnswers } from "../src/tool-answers.js";
 import ResizeImageSizes, { ResizePresets } from "./ResizeImageSizes.js";
 import { resizePresetValues } from "../src/resize-presets.js";
 import {
@@ -190,6 +191,7 @@ export default function Workspace({
   const { t, href } = useLocale();
   const [id, title] = tool,
     router = useRouter();
+  const directAnswer = !embedded && !metaOverride ? toolAnswers[id] : null;
   const [files, setFiles] = useState(initialFiles),
     [busy, setBusy] = useState(false),
     [validating, setValidating] = useState(false),
@@ -1173,6 +1175,19 @@ export default function Workspace({
           </div>
         </div>
       </Card>
+      {directAnswer && (
+        <Card className="tool-guide" aria-labelledby="tool-answer-heading">
+          <h2 id="tool-answer-heading">{directAnswer.question}</h2>
+          <p>{directAnswer.answer}</p>
+          <ul className="related-tools">
+            {directAnswer.links.map(([url, label]) => (
+              <li key={url}>
+                <Link href={url}>{label}</Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
       {id === "resize-image" && !embedded && (
         <>
           <ResizeImageSizes
@@ -1200,7 +1215,11 @@ export default function Workspace({
       )}
       {!embedded && id !== "resize-image" && (
         <Card className="tool-guide faq-card">
-          <ResizeFaqs faqs={toolFaqs(id)} />
+          <ResizeFaqs
+            faqs={toolFaqs(id).filter(
+              ([question]) => question !== directAnswer?.question,
+            )}
+          />
         </Card>
       )}
     </Container>

@@ -16,12 +16,12 @@ export const toolSearch = {
     "Merge, split, compress and organize PDFs free in your browser. Convert photos to PDFs or export pages as images, without uploads, sign-ups or watermarks.",
   ],
   "compress-image": [
-    "Image Compressor to 20 KB, 50 KB & 100 KB Free",
-    "Compress an image to 20 KB, 50 KB or 100 KB free. Preview JPG output and check its dimensions before submitting. No upload, account or watermark required.",
+    "Compress Photo to 20 KB or 50 KB for Online Forms",
+    "Reduce a photo to a 20 KB, 50 KB or custom maximum for online forms. Download JPG locally, then check dimensions and clarity. No upload or sign-up needed.",
   ],
   "resize-image": [
-    "Resize Image in CM, MM & Pixels Online Free",
-    "Resize image width and height in cm, mm or pixels. Choose DPI and an optional KB limit, preview the result and download free. No upload or sign-up needed.",
+    "Resize Image in CM & Pixels with a KB Limit",
+    "Set exact photo width and height in pixels, cm or mm with an optional KB limit for online forms. Choose DPI, preview and download free without uploading.",
   ],
   "convert-image": [
     "Convert JPG, PNG and WebP Images Online Free",
@@ -32,16 +32,16 @@ export const toolSearch = {
     "Crop an image online free with square, passport or custom ratios. Rotate your photo, adjust the selection and preview before downloading. No upload needed.",
   ],
   "merge-pdf": [
-    "Merge PDF Online Free – No Upload",
-    "Merge PDF online free without uploading your files. Combine PDFs and images, reorder pages and download one document. No account or watermark on downloads.",
+    "Merge PDF and JPG into One File – No Upload",
+    "Combine PDFs and JPG images into one PDF in your browser. Arrange pages and download free without uploading documents. Image pages use A4; no account needed.",
   ],
   "split-pdf": [
     "Split PDF Online Free – Separate PDF Pages",
     "Split PDF pages online free. Extract page ranges, separate each page or split every N pages. Download PDFs or a ZIP with no upload, sign-up or watermark.",
   ],
   "compress-pdf": [
-    "PDF Compressor to 100 KB, 200 KB & 500 KB Free",
-    "Try compressing PDF to 100 KB, 200 KB or 500 KB free. Reduce supported images locally and check readability. Targets depend on the file; no upload needed.",
+    "Compress Scanned PDF to 200 KB – No Upload",
+    "Try a 200 KB, 100 KB or 500 KB target for a scanned PDF without uploading it. Check text readability and final size; some files cannot reach the target.",
   ],
   "jpg-to-pdf": [
     "JPG to PDF Converter Online Free",
@@ -52,8 +52,8 @@ export const toolSearch = {
     "Resize application photos to standard sizes for free in your browser. Choose DPI and maximum KB, then check your form’s requirements before downloading.",
   ],
   signature: [
-    "Free Signature Cleaner for Online Forms",
-    "Clean a scanned signature on white paper free. Adjust the threshold, preview faint strokes and save JPG, PNG or WebP locally, without an upload or account.",
+    "Clean Scanned Signature on White Background",
+    "Clean a scanned signature on white paper for online forms. Adjust the threshold, check faint strokes and save JPG, PNG or WebP locally. Resize separately.",
   ],
   "passport-sheet": [
     "Passport Size Photo Maker Free – A4 Print Sheet",
@@ -68,12 +68,12 @@ export const toolSearch = {
     "Rearrange, rotate or remove pages from a PDF online for free. Check the new page order in the preview and download the document without an upload or account.",
   ],
   "name-date": [
-    "Add Name and Date on Photo Free for Exam Forms",
-    "Add your name and date below a photo for application forms. Preview the text strip and download the finished image for free, without uploads or an account.",
+    "Add Name and Date Below Photo for Online Forms",
+    "Add a name and date strip below your photo for an application form. Preview spelling, download locally, then resize the complete image if required.",
   ],
   "join-images": [
-    "Join Images Online Free – JPG or A4 PDF",
-    "Join 2–6 images free in a row, column or grid. Arrange Aadhaar front and back with white space for A4 printing. Download JPG or PDF without uploading.",
+    "Aadhaar Front & Back on One A4 Page – Join Images",
+    "Put Aadhaar front and back images on one A4 PDF page with white space. Or join 2–6 images as JPG. Adjust margins and download without uploading your files.",
   ],
   "scan-pdf": [
     "Scan Documents to PDF Online Free – Camera Scanner",

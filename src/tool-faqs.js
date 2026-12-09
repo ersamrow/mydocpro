@@ -1,5 +1,6 @@
 import { guides } from "./tool-guides.js";
 import { resizeFaqs } from "./photo-sizes.js";
+import { toolAnswers } from "./tool-answers.js";
 
 // Shared by the visible FAQ sections and their structured data.
 export const homeFaqs = [
@@ -268,7 +269,15 @@ const extraFaqs = {
 };
 
 export function toolFaqs(id) {
-  if (id === "resize-image") return resizeFaqs;
-  if (!Object.hasOwn(extraFaqs, id) || !Object.hasOwn(guides, id)) return [];
-  return [[guides[id][3], guides[id][4]], ...extraFaqs[id]];
+  if (
+    id !== "resize-image" &&
+    (!Object.hasOwn(extraFaqs, id) || !Object.hasOwn(guides, id))
+  )
+    return [];
+  const faqs =
+    id === "resize-image"
+      ? resizeFaqs
+      : [[guides[id][3], guides[id][4]], ...extraFaqs[id]];
+  const answer = toolAnswers[id];
+  return answer ? [[answer.question, answer.answer], ...faqs] : faqs;
 }

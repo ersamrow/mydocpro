@@ -1,14 +1,14 @@
 // Product-specific answers shared by visible content and FAQ structured data.
 export const toolAnswers = {
   "compress-image": {
-    question: "How do I compress a photo to 20 KB or 50 KB for an online form?",
+    question: "How do I compress an image to 100 KB for an online form?",
     answer:
-      "Select your photo, choose the 20 KB or 50 KB preset, and process it to download a smaller JPG. MyDocPro works in your browser without uploading the photo. Compression may reduce pixel dimensions to meet the maximum size. If your form requires exact width and height, use Resize image with a KB limit instead.",
+      "Select the original photo, choose 100 KB under Maximum size and process the image. Download the JPG and check its width and height. MyDocPro targets at most 97,000 bytes and may reduce the pixel dimensions. For a form that specifies exact dimensions, use Resize image with a 100 KB limit.",
     links: [
       ["/resize-image", "Set exact photo dimensions and a KB limit"],
       [
         "/guides/photo-under-20kb-50kb",
-        "Check photo size, dimensions and clarity",
+        "Choose a size limit and check photo clarity",
       ],
     ],
   },

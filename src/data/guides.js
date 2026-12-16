@@ -1,3 +1,5 @@
+import { settingPresets } from "../settings-ui.js";
+
 export const articles = [
   {
     slug: "exam-photo-rejected",
@@ -27,10 +29,14 @@ export const articles = [
   },
   {
     slug: "photo-under-20kb-50kb",
-    title:
-      "How to reduce a photo to under 20 KB or 50 KB without it looking blurry",
+    title: "How to reduce photo size in KB without blurry faces",
+    updated: "2026-12-15",
     description:
-      "Balance pixel dimensions and JPEG quality, and recognise when a small upload target cannot preserve enough detail.",
+      "Choose the largest file size your form allows to keep facial details clear. Open the compressor with a 20 KB, 50 KB, 100 KB or 200 KB limit below.",
+    shortcuts: settingPresets("target", "compress-image").map(([label, kb]) => [
+      `/compress-image?kb=${kb}`,
+      `Compress to ${label}`,
+    ]),
     tools: ["compress-image", "resize-image", "crop-image"],
     exams: ["ssc", "ibps"],
     sections: [
@@ -39,20 +45,20 @@ export const articles = [
         "A file-size limit and a dimension requirement are separate checks. A photo can be under 50 KB but still have the wrong width, height or aspect ratio. Start from the original in Resize image, enter the required pixel dimensions and maximum KB, and choose a permitted format. The resizer keeps those dimensions and reports an error if the limit cannot be met. Check the actual downloaded file rather than relying on its filename or preview.",
       ],
       [
-        "Understand what the target measures",
-        "A KB limit measures the encoded file, not the number of pixels and not its physical printed size. Two photographs with equal dimensions can have very different file sizes: hair, foliage, shadows and sensor noise need more information than a plain background. The 20 KB and 50 KB figures here are examples of compression targets, not a claim that any particular examination uses them. Read both the minimum and maximum values in your own upload instructions before preparing the file.",
+        "When should I use 100 KB or 200 KB?",
+        "Use the maximum printed beside the upload field. For example, if a form allows 50 to 200 KB, a clear 140 KB JPG already fits the size range. If another form caps the same photo at 100 KB, start from the original and choose 100 KB. MyDocPro leaves a 3% margin, so the 100 KB and 200 KB presets aim for at most 97,000 and 194,000 bytes respectively. Check the actual download against any minimum size too.",
       ],
       [
         "Crop and size before compression",
         "Work from the camera original. Remove irrelevant surroundings with a deliberate crop, but retain every part of the subject the application asks to see. If exact pixel dimensions are specified, use Resize image with those dimensions and an optional maximum KB. If only a maximum width is needed, the general compressor can reduce width as well as quality. This distinction matters: a smaller file is not useful when the compressor also takes it below the portal’s minimum resolution. Keep the downloaded width and height beside the byte count while checking the result.",
       ],
       [
-        "Lower quality gradually",
-        "JPEG reduces file size by discarding some image information. Stronger compression can create blocks in flat areas and ringing around high-contrast edges such as hair and glasses. Start from a clear source with a simple background and reduce quality only as far as necessary. Review the eyes, nose and mouth at actual size and at a moderate enlargement. Repeatedly saving an already compressed JPEG adds avoidable loss, so make each new attempt from the original. PNG is useful for crisp graphics but can be much larger for photographs; a PNG quality slider cannot be treated like a JPEG quality control.",
+        "How do I keep a 20 KB or 50 KB photo clear?",
+        "Start with a sharp, evenly lit portrait. Crop spare background within the form’s framing rules. Choose the 20 KB or 50 KB preset that matches the stated maximum. The compressor targets up to 19,400 or 48,500 bytes respectively. Open the downloaded JPG at actual size and look at the eyes, hair and edges of glasses. If you see blocks or blur, try again from the original. Repeatedly compressing the same download can make those defects worse.",
       ],
       [
         "Know when to stop",
-        "There is no setting that guarantees every photo will fit 20 KB without visible loss. If a target fails at required dimensions, retaking the photo in better light can reduce noise and improve compressibility. Do not blur facial features to make the number smaller. Check the final downloaded file, including its format, dimensions and any minimum size. TODO(verify): current SSC and IBPS document-specific upload ranges — https://ssc.gov.in/ and https://www.ibps.in/ . If the rules conflict, ask the receiving organisation rather than silently changing required dimensions.",
+        "Some photos cannot fit a small limit at the required dimensions while keeping the face clear. Retake the photo in better light if the original is grainy. Before submitting, check the portal preview and confirm that you selected the right file. The sizes in this guide are examples. For an SSC or IBPS application, follow the current notice for each upload field.",
       ],
     ],
   },
@@ -216,8 +222,8 @@ export const articles = [
 ].map((article) => ({
   ...article,
   published: "2026-12-04",
-  updated: "2026-12-04",
-  author: "{{OWNER_NAME}}",
+  updated: article.updated ?? "2026-12-04",
+  publisher: "MyDocPro",
 }));
 
 export function relatedArticles(toolId) {

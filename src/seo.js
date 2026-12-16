@@ -16,8 +16,8 @@ export const toolSearch = {
     "Merge, split, compress and organize PDFs free in your browser. Convert photos to PDFs or export pages as images, without uploads, sign-ups or watermarks.",
   ],
   "compress-image": [
-    "Compress Photo to 20 KB or 50 KB for Online Forms",
-    "Reduce a photo to a 20 KB, 50 KB or custom maximum for online forms. Download JPG locally, then check dimensions and clarity. No upload or sign-up needed.",
+    "Compress Image to 20 KB, 50 KB, 100 KB or 200 KB",
+    "Choose a photo size limit for an online form or enter a custom maximum in KB. Compress in your browser and download a JPG without uploading your photo.",
   ],
   "resize-image": [
     "Resize Image in CM & Pixels with a KB Limit",

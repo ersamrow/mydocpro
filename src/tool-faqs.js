@@ -60,12 +60,16 @@ const extraFaqs = {
   ],
   "compress-image": [
     [
-      "Can I compress a photo to 20 KB without changing its dimensions?",
-      "This compressor may reduce pixel dimensions to keep a small JPEG clearer within the target. If exact dimensions are mandatory, use Resize image with its optional KB limit; it reports an error when the limit cannot be met at that size.",
+      "Can I compress an image to 20 KB without changing its dimensions?",
+      "Sometimes. Use Resize image, enter the required width and height in pixels, choose JPG and set Max size to 20 KB. If the image cannot fit at that size, the resizer reports an error. The 20 KB preset in this compressor can reduce dimensions.",
     ],
     [
-      "Why is the downloaded image below my maximum KB setting?",
-      "The KB setting is an upper limit, not a request to pad the file. This tool counts 1 KB as 1,000 bytes and targets 3% below the maximum. A 50 KB setting therefore targets at most 48,500 bytes.",
+      "Should I compress my image to 200 KB if the form allows 20 to 200 KB?",
+      "Choose the 200 KB preset if your original exceeds the maximum. It leaves more room for detail than 20 KB. If your JPG already fits the range and meets the dimension rules, use it as it is. Check the minimum too, because compression cannot guarantee a file of at least 20 KB.",
+    ],
+    [
+      "Why is my JPG smaller than the 50 KB limit?",
+      "The compressor leaves a 3% margin below the maximum. At 1,000 bytes per KB, the 50 KB preset targets at most 48,500 bytes. A simple photo can be smaller because the tool adds no padding.",
     ],
   ],
   "convert-image": [

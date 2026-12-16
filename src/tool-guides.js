@@ -18,9 +18,9 @@ export const guides = {
     "merge-pdf",
   ],
   "compress-image": [
-    "Fit a photo into an upload limit",
-    "Choose a JPG, PNG, WebP or HEIC image, enter the maximum KB and set the maximum width. Quick presets cover 20, 50, 100 and 200 KB. The output is JPG. Start with the dimensions required by your form instead of immediately choosing a very small size.",
-    "This tool counts 1 KB as 1,000 bytes and leaves 3% below the maximum: a 50 KB setting targets at most 48,500 bytes. For small limits, it reduces pixel dimensions before using heavy JPEG compression. This helps avoid blocky faces and backgrounds. Check the downloaded dimensions against your form’s minimum size.",
+    "How to choose the right photo size for an upload",
+    "Read the file type, size range and pixel dimensions beside the photo field. Check the signature field separately. A form can allow a larger file for your portrait than for your signature. This tool exports JPG.",
+    "Suppose your photo is 160 KB. If the form accepts JPG up to 200 KB and the dimensions are correct, keep the original. If the maximum is 100 KB, compress the original once with that preset. A 20 KB limit would discard more detail than this form requires.",
     "Why is my photo blurry?",
     "Start from the original photo rather than an already compressed copy. A 20 KB image cannot retain every detail of a large original, and enlarging the result can make it look soft. Use a larger KB limit if allowed. For exact dimensions, use Resize image with its optional KB limit or Photo presets; those tools report an error instead of shrinking required dimensions.",
     "exam-photo",

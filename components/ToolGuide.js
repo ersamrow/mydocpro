@@ -10,7 +10,7 @@ import ResizeFaqs from "./ResizeFaqs.js";
 import { toolFaqs } from "../src/tool-faqs.js";
 const relatedLabels = {
   "resize-image": "Resize photo width and height in cm or pixels",
-  "compress-image": "Compress an image to 20 KB or 50 KB",
+  "compress-image": "Compress a photo to fit a KB limit",
   "compress-pdf": "Reduce PDF size with a 100 KB or 200 KB target",
   "jpg-to-pdf": "Convert JPG photos into one PDF",
   "pdf-to-image": "Convert PDF pages to JPG images",

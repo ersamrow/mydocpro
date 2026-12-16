@@ -45,9 +45,8 @@ export function guideSeo(slug) {
                 description,
                 datePublished: article.published,
                 dateModified: article.updated,
-                author: { "@type": "Person", name: article.author },
                 mainEntityOfPage: url,
-                publisher: { "@type": "Organization", name: "MyDocPro" },
+                publisher: { "@type": "Organization", name: article.publisher },
               },
             ]
           : []),

@@ -16,10 +16,19 @@ export default function GuidePage({ article }) {
           <h1>{article.title}</h1>
           <p>{article.description}</p>
           <p>
-            By {article.author} · Published{" "}
+            Published by {article.publisher} on{" "}
             <time dateTime={article.published}>{article.published}</time> ·
             Updated <time dateTime={article.updated}>{article.updated}</time>
           </p>
+          {article.shortcuts && (
+            <ul className="related-tools">
+              {article.shortcuts.map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          )}
           <nav className={styles.navigation} aria-label="Table of contents">
             <h2>On this page</h2>
             <ol>

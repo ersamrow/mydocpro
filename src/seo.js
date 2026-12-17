@@ -76,8 +76,8 @@ export const toolSearch = {
     "Put Aadhaar front and back images on one A4 PDF page with white space. Or join 2–6 images as JPG. Adjust margins and download without uploading your files.",
   ],
   "scan-pdf": [
-    "Free Online Document Scanner – Scan to PDF",
-    "Scan up to 20 pages with your phone camera or choose existing photos. Adjust corners, clean up shadows and save one PDF without uploading your documents.",
+    "Free Online Document Scanner – Scan to PDF or JPG",
+    "Use your phone camera or choose photos. Straighten the edges and save up to 20 pages in one PDF or one page as a JPG. Your files stay on your device.",
   ],
   "sign-pdf": [
     "Sign PDF Online Free – Add Signature, Text & Date",
@@ -99,7 +99,7 @@ export function pageSeo(id = "") {
       ? {
           title: "CM to Pixels Converter – Width, Height & DPI",
           description:
-            "Convert cm to px for one measurement or a photo’s width and height together. Choose a DPI, check common photo sizes or convert pixels back to centimetres.",
+            "Convert cm to pixels or pixels to cm. Check 10 × 15 and 13 × 18 cm photos at 150, 200 or 300 DPI, or enter your own width, height and DPI.",
         }
       : Object.hasOwn(sitePages, id)
         ? sitePages[id]

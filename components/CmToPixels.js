@@ -1,10 +1,10 @@
-import { photoSizeHref } from "../src/photo-sizes.js";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { Button, Card, ToolLayout } from "./ui.js";
 import { Icon } from "./Shared.js";
 import TrustBadges from "./TrustBadges.js";
-import { photoSizes, sizePixels } from "../src/photo-sizes.js";
+import { photoSizeHref, photoSizes, sizePixels } from "../src/photo-sizes.js";
 import styles from "./CmToPixels.module.css";
 import ResizeFaqs from "./ResizeFaqs.js";
 import { calculatorFaqs } from "../src/tool-faqs.js";
@@ -16,6 +16,15 @@ const units = {
   mm: { label: "Millimetres (mm)", perInch: 25.4 },
   inch: { label: "Inches", perInch: 1 },
 };
+const printSizes = [
+  { id: "10x15", width: 10, height: 15 },
+  { id: "13x18", width: 13, height: 18 },
+];
+const quickSizes = [{ width: 1 }, { width: 3.5, height: 4.5 }, ...printSizes];
+const printDpis = ["150", "200", "300"];
+const quickDpis = ["96", ...printDpis];
+const sizeLabel = ({ width, height }) =>
+  height ? `${width} × ${height} cm` : `${width} cm`;
 const concise = (value) =>
   Number(value.toFixed(4)).toLocaleString("en-IN", {
     maximumFractionDigits: 4,
@@ -23,6 +32,7 @@ const concise = (value) =>
 const isPositive = (value) => Number.isFinite(value) && value > 0;
 
 export default function CmToPixels() {
+  const { isReady, query } = useRouter();
   const { locale, href } = useLocale();
   const hi = locale === "hi";
   const copy = (english, hindi) => (hi ? hindi : english);
@@ -36,6 +46,22 @@ export default function CmToPixels() {
   const [width, setWidth] = useState("3.5");
   const [height, setHeight] = useState("");
   const [dpi, setDpi] = useState("300");
+  const applySize = useCallback(({ width, height = "" }) => {
+    setDirection("to-pixels");
+    setUnit("cm");
+    setWidth(String(width));
+    setHeight(String(height));
+  }, []);
+
+  const linkedSize = printSizes.find(({ id }) => id === query.size);
+  const linkedDpi =
+    linkedSize && quickDpis.includes(query.dpi) ? query.dpi : "300";
+  useEffect(() => {
+    if (!isReady) return;
+    applySize(linkedSize ?? { width: 3.5 });
+    setDpi(linkedDpi);
+  }, [isReady, linkedSize, linkedDpi, applySize]);
+
   const toPixels = direction === "to-pixels";
   const physicalUnit = unit === "inch" ? copy("inches", "इंच") : unit;
   const inputUnit = toPixels ? physicalUnit : copy("pixels", "पिक्सेल");
@@ -64,20 +90,93 @@ export default function CmToPixels() {
         </h1>
         <p className="intro">
           {copy(
-            "Convert cm, mm or inches to pixels, or calculate physical size from pixels at your chosen DPI. All calculations run in your browser.",
-            "चुने हुए DPI पर cm, mm या इंच को पिक्सेल में बदलें, या पिक्सेल से छपाई का माप निकालें। सभी गणनाएँ आपके ब्राउज़र में होती हैं।",
+            "Convert cm, mm or inches to pixels and back. Choose a photo size or enter your own measurements.",
+            "cm, mm या इंच को पिक्सेल में बदलें या पिक्सेल से माप निकालें। फोटो का आकार चुनें या अपना माप भरें।",
           )}
         </p>
         <TrustBadges />
       </div>
       <Card aria-labelledby="conversion-heading">
         <h2 id="conversion-heading">
-          {copy("Convert dimensions", "माप बदलें")}
+          {copy("Choose a size and DPI", "आकार और DPI चुनें")}
         </h2>
+        <div className={styles.presets}>
+          <div
+            role="group"
+            aria-label={copy("Common sizes in cm", "आम माप सेंटीमीटर में")}
+          >
+            {quickSizes.map((size) => (
+              <Button
+                key={sizeLabel(size)}
+                aria-pressed={
+                  toPixels &&
+                  unit === "cm" &&
+                  Number(width) === size.width &&
+                  (size.height ? Number(height) === size.height : height === "")
+                }
+                onClick={() => applySize(size)}
+              >
+                {sizeLabel(size)}
+              </Button>
+            ))}
+          </div>
+          <div
+            role="group"
+            aria-label={copy("Common DPI settings", "आम DPI सेटिंग")}
+          >
+            {quickDpis.map((choice) => (
+              <Button
+                key={choice}
+                aria-pressed={density === Number(choice)}
+                onClick={() => setDpi(choice)}
+              >
+                {choice} DPI
+              </Button>
+            ))}
+          </div>
+        </div>
+        <div
+          id="conversion-result"
+          className={styles.result}
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {valid ? (
+            <>
+              <strong>
+                {results.map(concise).join(" × ")}{" "}
+                {toPixels ? copy("px", "पिक्सेल") : physicalUnit}
+              </strong>
+              <span>
+                {dimensions.join(" × ")} {inputUnit}{" "}
+                {hi
+                  ? `${concise(density)} DPI पर`
+                  : `at ${concise(density)} DPI`}
+                {toPixels
+                  ? copy(
+                      " · rounded to the nearest pixel",
+                      " · निकटतम पूरे पिक्सेल तक",
+                    )
+                  : copy(
+                      " · rounded to 4 decimal places",
+                      " · दशमलव के 4 अंकों तक",
+                    )}
+              </span>
+            </>
+          ) : (
+            <span>
+              {copy(
+                "Enter a width and DPI greater than zero. Leave height blank or enter a positive value.",
+                "चौड़ाई और DPI शून्य से अधिक रखें। ऊँचाई खाली छोड़ें या शून्य से बड़ा माप भरें।",
+              )}
+            </span>
+          )}
+        </div>
         <p id="conversion-help">
           {copy(
-            "For one measurement, enter a width and leave the height blank. For a photo, enter both dimensions and choose the DPI you need.",
-            "एक माप के लिए केवल चौड़ाई भरें और ऊँचाई खाली छोड़ दें। फोटो के लिए चौड़ाई और ऊँचाई दोनों भरें और ज़रूरी DPI चुनें।",
+            "For a single measurement, enter only the width. For a photo, add the height too.",
+            "एक माप के लिए केवल चौड़ाई भरें। फोटो के लिए ऊँचाई भी भरें।",
           )}
         </p>
         <div className={styles.fields}>
@@ -157,44 +256,6 @@ export default function CmToPixels() {
               aria-invalid={!validDpi}
             />
           </label>
-        </div>
-        <div
-          id="conversion-result"
-          className={styles.result}
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          {valid ? (
-            <>
-              <strong>
-                {results.map(concise).join(" × ")}{" "}
-                {toPixels ? copy("px", "पिक्सेल") : physicalUnit}
-              </strong>
-              <span>
-                {" "}
-                {hi
-                  ? `${concise(density)} DPI पर`
-                  : `at ${concise(density)} DPI`}
-                {toPixels
-                  ? copy(
-                      " · rounded to the nearest pixel",
-                      " · निकटतम पूरे पिक्सेल तक",
-                    )
-                  : copy(
-                      " · rounded to 4 decimal places",
-                      " · दशमलव के 4 अंकों तक",
-                    )}
-              </span>
-            </>
-          ) : (
-            <span>
-              {copy(
-                "Enter a width and DPI greater than zero. Leave height blank or enter a positive value.",
-                "चौड़ाई और DPI शून्य से अधिक रखें। ऊँचाई खाली छोड़ें या शून्य से बड़ा माप भरें।",
-              )}
-            </span>
-          )}
         </div>
         <p>
           {copy(
@@ -289,23 +350,70 @@ export default function CmToPixels() {
             </tbody>
           </table>
         </div>
-        <h3>
+        <h3 id="print-sizes-heading">
           {copy(
             "10 × 15 cm and 13 × 18 cm in pixels",
             "10 × 15 cm और 13 × 18 cm का माप पिक्सेल में",
           )}
         </h3>
-        <p>
-          {copy(
-            "A 10 × 15 cm photo is 1,181 × 1,772 pixels at 300 DPI or 591 × 886 at 150 DPI. A 13 × 18 cm print needs 1,535 × 2,126 pixels at 300 DPI or 768 × 1,063 at 150 DPI. For a landscape print, swap the width and height.",
-            "10 × 15 cm की फोटो 300 DPI पर 1,181 × 1,772 और 150 DPI पर 591 × 886 पिक्सेल की होती है। 13 × 18 cm के प्रिंट के लिए 300 DPI पर 1,535 × 2,126 और 150 DPI पर 768 × 1,063 पिक्सेल चाहिए। आड़े प्रिंट के लिए चौड़ाई और ऊँचाई आपस में बदलें।",
-          )}
-        </p>
+        <div
+          className={styles.scroll}
+          tabIndex={0}
+          role="region"
+          aria-labelledby="print-sizes-heading"
+        >
+          <table className={styles.printTable}>
+            <caption>
+              {copy(
+                "Select a pixel size to load its measurements and DPI, or copy the link to share them. For a landscape print, swap the width and height.",
+                "माप और DPI भरने के लिए पिक्सेल का आकार चुनें। इन्हें साझा करने के लिए लिंक कॉपी करें। आड़े प्रिंट के लिए चौड़ाई और ऊँचाई आपस में बदलें।",
+              )}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">DPI</th>
+                {printSizes.map((size) => (
+                  <th key={size.id} scope="col">
+                    {sizeLabel(size)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {printDpis.map((choice) => (
+                <tr key={choice}>
+                  <th scope="row">{choice} DPI</th>
+                  {printSizes.map((size) => {
+                    const pixels = sizePixels(size, Number(choice))
+                      .map(concise)
+                      .join(" × ");
+                    const preset = `/cm-to-pixels?size=${size.id}${choice === "300" ? "" : `&dpi=${choice}`}`;
+                    return (
+                      <td key={size.id}>
+                        <Link
+                          href={href(`${preset}#conversion-heading`)}
+                          prefetch={false}
+                          shallow
+                          onNavigate={() => {
+                            applySize(size);
+                            setDpi(choice);
+                          }}
+                        >
+                          {pixels} {copy("px", "पिक्सेल")}
+                        </Link>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <h3>{copy("How the conversion works", "गणना कैसे होती है")}</h3>
         <p>
           {copy(
-            "Pixels = cm ÷ 2.54 × DPI. For millimetres, divide by 25.4 instead; for inches, multiply by DPI. To reverse the calculation, divide pixels by DPI to obtain inches, then multiply by 2.54 for cm or 25.4 for mm.",
-            "पिक्सेल = cm ÷ 2.54 × DPI। मिलीमीटर के लिए 25.4 से भाग दें और इंच के लिए DPI से गुणा करें। उलटी गणना में पिक्सेल को DPI से भाग देने पर इंच मिलते हैं; cm के लिए इसे 2.54 से और mm के लिए 25.4 से गुणा करें।",
+            "Pixels = cm ÷ 2.54 × DPI. Enter the image density in pixels per inch (PPI) in the DPI field. A printer’s ink dot setting is a separate value. For millimetres, divide by 25.4 instead of 2.54. For inches, multiply directly by DPI. To convert back, divide pixels by DPI to get inches, then multiply by 2.54 for cm or 25.4 for mm.",
+            "पिक्सेल = cm ÷ 2.54 × DPI। DPI में फोटो के प्रति इंच पिक्सेल (PPI) भरें। प्रिंटर के स्याही के बिंदुओं की सेटिंग अलग होती है। मिलीमीटर के लिए 2.54 की जगह 25.4 से भाग दें। इंच के लिए सीधे DPI से गुणा करें। पिक्सेल को DPI से भाग देने पर इंच मिलते हैं। cm के लिए इसे 2.54 से और mm के लिए 25.4 से गुणा करें।",
           )}
         </p>
         <p>
@@ -320,6 +428,13 @@ export default function CmToPixels() {
             "छपाई के लिए ज़रूरी DPI चुनें और Actual size (100%) पर प्रिंट करें। एक नमूने का माप लें, क्योंकि प्रिंटर की सेटिंग माँगे गए आकार को बदल सकती है।",
           )}
         </p>
+        {!hi && (
+          <p>
+            <Link href="/guides/dpi-pixels-cm">
+              How DPI, pixels and centimetres affect print size
+            </Link>
+          </p>
+        )}
       </Card>
       <Card className="tool-guide">
         <ResizeFaqs faqs={hi ? hindiCalculatorFaqs : calculatorFaqs} />

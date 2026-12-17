@@ -202,8 +202,9 @@ export default function ScanPdf({ heading }) {
   const [busy, setBusy] = useState(false),
     [status, setStatus] = useState("Take a photo or choose pictures of your pages."),
     [error, setError] = useState(false);
-  const [pdf, setPdf] = useState(null),
-    pdfUrl = useObjectUrl(pdf);
+  const [format, setFormat] = useState("PDF"),
+    [output, setOutput] = useState(null),
+    outputUrl = useObjectUrl(output);
   const camera = useRef(null),
     alive = useRef(true),
     timers = useRef(new Map()),
@@ -221,22 +222,28 @@ export default function ScanPdf({ heading }) {
     setStatus(message);
     setError(isError);
   };
-  const patch = useCallback((id, changes, rerender = true) => {
-    setPdf(null);
-    setPages((all) => all.map((p) => (p.id === id ? { ...p, ...changes } : p)));
-    if (!rerender) return;
+  const patch = useCallback((id, changes) => {
+    setOutput(null);
+    // Keep the preview in place during a drag, but never export an old render.
+    setPages((all) =>
+      all.map((p) => (p.id === id ? { ...p, ...changes, pending: true } : p)),
+    );
     clearTimeout(timers.current.get(id));
     timers.current.set(
       id,
       setTimeout(async () => {
+        timers.current.delete(id);
         const page = pagesRef.current.find((p) => p.id === id);
         if (!page || !isConvex(page.quad)) return;
         try {
           const result = await render(page);
-          if (alive.current)
-            setPages((all) => all.map((p) => (p.id === id ? { ...p, result } : p)));
+          if (alive.current && pagesRef.current.includes(page)) {
+            setPages((all) =>
+              all.map((p) => (p === page ? { ...p, result, pending: false } : p)),
+            );
+          }
         } catch (e) {
-          if (alive.current) report(e.message, true);
+          if (alive.current && pagesRef.current.includes(page)) report(e.message, true);
         }
       }, 180),
     );
@@ -256,7 +263,7 @@ export default function ScanPdf({ heading }) {
         page.result = await render(page);
         if (!alive.current) return;
         first = first ?? page.id;
-        setPdf(null);
+        setOutput(null);
         setPages((all) => all.concat(page));
         added++;
       } catch (e) {
@@ -272,11 +279,11 @@ export default function ScanPdf({ heading }) {
         `${added} ${added === 1 ? "page" : "pages"} added.` +
           (files.length > room ? ` Only the first ${room} fit.` : "") +
           (skipped ? ` ${skipped} could not be used.` : "") +
-          " Check each page's corners, then create your PDF.",
+          " Check each page’s corners before saving.",
       );
   }
   function move(index, delta) {
-    setPdf(null);
+    setOutput(null);
     setPages((all) => {
       const next = all.slice();
       [next[index], next[index + delta]] = [next[index + delta], next[index]];
@@ -284,30 +291,41 @@ export default function ScanPdf({ heading }) {
     });
   }
   function remove(id) {
-    setPdf(null);
+    setOutput(null);
+    clearTimeout(timers.current.get(id));
+    timers.current.delete(id);
     setPages((all) => all.filter((p) => p.id !== id));
-    setSelected((current) => (current === id ? null : current));
+    if (selected === id) setSelected(pages.find((p) => p.id !== id)?.id ?? null);
+    report(
+      pages.length === 1
+        ? "Take a photo or choose pictures of your pages."
+        : "Page removed. Check the order before saving.",
+    );
   }
+  const index = pages.findIndex((p) => p.id === selected);
+  const current = pages[index];
+  const single = format === "JPG";
+  const pendingIndex = pages.findIndex(
+    (page) => page.pending && (!single || page.id === selected),
+  );
+  const ready = (single ? Boolean(current) : pages.length > 0) && pendingIndex === -1;
+  const outName = downloadName("", single ? `scan-page-${index + 1}.jpg` : "scan.pdf");
   async function create() {
+    if (!ready || busy) return;
     setBusy(true);
     try {
-      const out = await buildScanPdf(
-        pages.map((p) => ({ ...p.result })),
-        { pageSize },
-      );
-      if (!alive.current) return;
-      setPdf(out);
+      const out = single
+        ? current.result.blob
+        : await buildScanPdf(pages.map((p) => p.result), { pageSize });
+      if (!alive.current || pagesRef.current !== pages) return;
+      setOutput(out);
       if (out.size) trackToolComplete("scan-pdf");
-      report("Your PDF is ready. Download it and check every page.");
     } catch (e) {
       report(e.message, true);
     } finally {
       if (alive.current) setBusy(false);
     }
   }
-  const current = pages.find((p) => p.id === selected);
-  const index = pages.findIndex((p) => p.id === selected);
-  const outName = downloadName("", "scan.pdf");
   return (
     <ToolLayout className="workspace tool-workspace scan-pdf">
       <div className="tool-heading">
@@ -317,8 +335,8 @@ export default function ScanPdf({ heading }) {
         </Button>
         <h1>{heading}</h1>
         <p className="intro">
-          Use your camera or choose existing photos. Straighten each page,
-          adjust shadows and save up to {MAX_SCAN_PAGES} pages in one PDF.
+          Scan with your phone camera or choose existing photos. Straighten the
+          edges and save one page as a JPG or up to {MAX_SCAN_PAGES} pages in one PDF.
           Your photos stay on your device.
         </p>
         <TrustBadges toolId="scan-pdf" />
@@ -355,8 +373,8 @@ export default function ScanPdf({ heading }) {
             hint="JPG, PNG, WebP or HEIC. Up to 20 pages."
           />
         </div>
-        <p className={error ? "scan-status scan-warning" : "scan-status"} role="status">
-          {busy ? "Working…" : status}
+        <p className={error && !output ? "scan-status scan-warning" : "scan-status"} role="status">
+          {busy ? "Working…" : output ? `Your ${format} is ready to download.` : status}
         </p>
       </Card>
       {current && (
@@ -433,45 +451,74 @@ export default function ScanPdf({ heading }) {
                 index={i}
                 count={pages.length}
                 selected={page.id === selected}
-                onSelect={() => setSelected(page.id)}
+                onSelect={() => {
+                  if (single && page.id !== selected) setOutput(null);
+                  setSelected(page.id);
+                }}
                 onMove={(d) => move(i, d)}
                 onRemove={() => remove(page.id)}
               />
             ))}
           </ul>
-          <label className="scan-size">
-            Page size
-            <select
-              value={pageSize}
-              onChange={(e) => {
-                setPageSize(e.target.value);
-                setPdf(null);
-              }}
-            >
-              <option value="a4">A4 with a small margin</option>
-              <option value="fit">Same size as the scan</option>
-            </select>
-          </label>
+          <div className="scan-options">
+            <label className="scan-size">
+              Save as
+              <select
+                disabled={busy}
+                value={format}
+                onChange={(e) => {
+                  setFormat(e.target.value);
+                  setOutput(null);
+                }}
+              >
+                <option value="PDF">PDF (all pages)</option>
+                <option value="JPG">JPG (selected page)</option>
+              </select>
+            </label>
+            {!single && (
+              <label className="scan-size">
+                Page size
+                <select
+                  disabled={busy}
+                  value={pageSize}
+                  onChange={(e) => {
+                    setPageSize(e.target.value);
+                    setOutput(null);
+                  }}
+                >
+                  <option value="a4">A4 with a small margin</option>
+                  <option value="fit">Same size as the scan</option>
+                </select>
+              </label>
+            )}
+          </div>
+          {pendingIndex >= 0 && !isConvex(pages[pendingIndex].quad) && (
+            <p className="scan-warning">
+              Select page {pendingIndex + 1} and adjust its corners before saving.
+            </p>
+          )}
         </Card>
       )}
       {pages.length > 0 && (
         <ActionBar>
           <span>
-            {pages.length} {pages.length === 1 ? "page" : "pages"}
+            {single
+              ? `Page ${index + 1} of ${pages.length}`
+              : `${pages.length} ${pages.length === 1 ? "page" : "pages"}`}
           </span>
-          {pdf && pdfUrl ? (
+          {output && outputUrl ? (
             <Button
               as="a"
               variant="primary"
-              href={pdfUrl}
+              href={outputUrl}
               download={outName}
               onClick={(event) => trackToolDownload(event, "scan-pdf")}
             >
-              Download PDF ({size(pdf.size)})
+              Download {format} ({size(output.size)})
             </Button>
           ) : (
-            <Button variant="primary" disabled={busy} onClick={create}>
-              {busy ? "Working…" : "Create PDF"}
+            <Button variant="primary" disabled={busy || !ready || !!output} onClick={create}>
+              {busy ? "Working…" : `Create ${format}`}
             </Button>
           )}
         </ActionBar>

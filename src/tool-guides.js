@@ -138,9 +138,9 @@ export const guides = {
     "signature",
   ],
   "scan-pdf": [
-    "How to scan documents to PDF with your phone",
-    "Take a photo of each page or choose pictures you already have. The tool looks for the page edges, straightens the photo and removes shadows, then you can drag the four corner dots if the edges were missed. Pick a filter, rotate if needed, arrange the pages and download a single PDF. Everything happens in your browser.",
-    "For the cleanest scan, place the page on a darker, plain surface in good light, hold the phone directly above it and keep all four corners in view. Use Enhanced for coloured documents, Black and white for printed text, and Original for photos or stamps. Check the corners of every page before creating the PDF.",
+    "How to scan documents to PDF or JPG with your phone",
+    "Place the paper on a plain, darker surface in even light. Hold your phone directly above it and keep all four corners in view. If you already have a photo, you can straighten it and adjust the contrast here.",
+    "For a two-sided form, photograph the front and back separately. Move the front to page 1 and select PDF (all pages) for one attachment. If the form asks for only the signed side as an image, select that thumbnail and choose JPG (selected page).",
     "Why are the page edges not found automatically?",
     "Automatic detection needs the page to be clearly lighter than what is behind it. On a white desk, with a dark page, or when a corner is out of frame, drag the dots by hand or choose Whole photo.",
     "compress-pdf",

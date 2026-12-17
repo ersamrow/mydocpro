@@ -157,11 +157,11 @@ export const guideDetails = {
     steps: [
       "Take a photo of a page, or choose pictures you already have. Add all the pages you need.",
       "Check the corner dots on each page and drag them onto the page corners if needed.",
-      "Choose Enhanced, Black and white or Original, and rotate the page if it is sideways.",
-      "Put the pages in order, choose a page size and download the PDF.",
+      "Try Enhanced for text, Black & white for high contrast or Original for faint stamps. Rotate sideways pages.",
+      "Under Save as, choose PDF for all pages in order or JPG for the selected page. Create and download the file.",
     ],
     checks:
-      "Open the PDF and zoom in on each page. Confirm no edges are cut off, the text is sharp, and the pages are in the right order and the right way up. Compress it afterwards if the receiving form has a size limit.",
+      "Open the downloaded file. Zoom in to check for clipped edges, blurred dates and faint handwriting. For a PDF, check the page order too.",
     related: ["compress-pdf", "organize-pdf", "sign-pdf"],
   },
   "sign-pdf": {

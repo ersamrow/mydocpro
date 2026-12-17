@@ -97,24 +97,24 @@ export const articles = [
   },
   {
     slug: "dpi-pixels-cm",
-    title: "DPI, pixels and cm explained for online form uploads",
+    title: "How to convert cm to pixels for prints and online forms",
     updated: "2026-12-17",
     description:
-      "Convert physical dimensions into pixels and distinguish image resolution, print density and encoded file size.",
+      "Work out the pixels for a 13 × 18 cm print, a 10 × 15 cm photo or a form upload. Learn when to change DPI, crop the image or reduce its file size.",
     shortcuts: [
-      ["/cm-to-pixels", "Convert cm to pixels at your DPI"],
-      ["/resize-image", "Resize an image in cm and KB"],
+      ["/cm-to-pixels?size=13x18", "Calculate 13 × 18 cm at 300 DPI"],
+      ["/cm-to-pixels?size=10x15", "Calculate 10 × 15 cm at 300 DPI"],
     ],
     tools: ["cm-to-pixels", "resize-image", "passport-sheet"],
     exams: ["neet-ug"],
     sections: [
       [
-        "Three measurements answer different questions",
-        "Pixels describe the grid of coloured samples in an image. Centimetres describe a physical length on paper. DPI describes a density used when mapping an image to that physical length. A file-size limit in KB describes the encoded data stored on disk. None of these measurements alone specifies the others. A photograph can have the right printed dimensions yet too few pixels for a clear print, or the right pixels while its encoded file remains too large for an upload.",
+        "How many pixels for a 13 × 18 cm or 10 × 15 cm print?",
+        "At 300 DPI, use 1,535 × 2,126 pixels for 13 × 18 cm or 1,181 × 1,772 pixels for 10 × 15 cm. Swap the two numbers for a landscape photo. For a different density, divide each length in centimetres by 2.54 to get inches, multiply by the requested pixels per inch and round once at the end. For example, at 200 DPI the long edge of an 18 cm print is 18 ÷ 2.54 × 200, or 1,417 pixels.",
       ],
       [
-        "Use the conversion deliberately",
-        "The conversion is pixels = centimetres ÷ 2.54 × DPI, rounded to a whole pixel. For example, 3.5 cm at 300 DPI becomes about 413 pixels, and 4.5 cm becomes about 531 pixels. These are arithmetic examples rather than application requirements. If a form gives width and height in pixels, enter those values directly. If it gives physical dimensions and density, calculate both sides using the same density. Reversing width and height changes the orientation even though the same two numbers appear in the settings.",
+        "Choose the right shape before resizing",
+        "A 1,200 × 1,800 pixel photo has a 2-to-3 shape, the same as 10 × 15 cm. To fill a 13 × 18 cm frame with that photo, you would keep the full width and crop the height to about 1,662 pixels. Check both ends for faces or text before cropping. If the whole image must stay visible, choose a border. For an online form, follow its specified pixel dimensions. If it gives a size of 3.5 × 4.5 cm at 300 DPI, for example, that works out to 413 × 531 pixels. Check the separate file size limit in KB after exporting.",
       ],
       [
         "Metadata is not new image detail",
@@ -123,6 +123,39 @@ export const articles = [
       [
         "Test print and upload separately",
         "For paper, print at Actual size or 100% and measure one photograph with a ruler. Fit-to-page can enlarge a small image across the sheet. For an online upload, check the width, height, format and byte size of the exported file. A screenshot of the preview can change the pixel dimensions. For NEET UG, check the upload checklist in the current NTA bulletin before applying any print dimensions to a digital file. Keep the original camera image so you can make a fresh export if needed.",
+      ],
+    ],
+  },
+  {
+    slug: "scan-documents-on-phone",
+    title: "How to scan multiple pages into one PDF on your phone",
+    published: "2026-12-17",
+    updated: "2026-12-17",
+    description:
+      "Scan both sides of a form, fix crooked edges and check faint handwriting. Save the pages as one PDF or download just the signed page as a JPG.",
+    shortcuts: [["/scan-pdf", "Open the online document scanner"]],
+    tools: ["scan-pdf", "jpg-to-pdf", "compress-pdf", "organize-pdf"],
+    exams: [],
+    sections: [
+      [
+        "Plan the page order before taking photos",
+        "Suppose you need to submit a two-sided form and a receipt in one PDF. Lay them out in reading order and count the sides with information. You need three photos, even though you have only two pieces of paper. If the form has a separate upload field for the receipt, leave it out of the main file. Check whether the recipient accepts a photo-based PDF. This scanner saves pictures of the pages, so the text won’t be searchable.",
+      ],
+      [
+        "Photograph each side without glare or shadows",
+        "Open the scanner on your phone and tap Take a photo. Place a light sheet on a darker, plain surface near a window. Hold the camera parallel to the page, leaving a narrow strip of background around every edge. Tap a line of small text to focus if your camera allows it. For a glossy receipt, move the light source or turn off the flash if a bright patch hides the amount. Repeat for the remaining sides. You can also use Choose pictures to select photos already on your phone.",
+      ],
+      [
+        "Fix a crooked edge or a missing signature",
+        "Tap the first thumbnail under Your pages. Look at the four dots on the original photo and the corrected preview. If you see a strip of desk, drag the nearest dots to the paper corners. If a date is missing, choose Whole photo and check whether it was captured. Retake the picture if the date is outside the frame. Try Enhanced for a grey page, then switch to Original if a pale signature or stamp fades. Compare the last digit of the receipt total with the paper copy.",
+      ],
+      [
+        "Save all three pages or just one image",
+        "Use the arrows under each thumbnail to put the front first, the signed back second and the receipt third. Choose PDF (all pages) under Save as. A4 with a small margin gives each page a consistent paper size. Same size as the scan follows the shape of each crop, which can suit a narrow receipt. Tap Create PDF and then Download PDF. If someone also needs the signed back as a JPG, select page 2, choose JPG (selected page), then tap Create JPG and Download JPG.",
+      ],
+      [
+        "Check the saved file before closing the scanner",
+        "Open the file from your downloads and count the pages. Zoom in on the signature, dates and receipt total. If the file is too large for the upload field, keep the first copy and try Compress PDF on a second copy. Compare the smallest text again. If compression makes a digit hard to read, check for duplicate pages or excess background before reducing the quality further. Keep the original photos until you have checked the submitted copy.",
       ],
     ],
   },
@@ -251,7 +284,7 @@ export const articles = [
   },
 ].map((article) => ({
   ...article,
-  published: "2026-12-04",
+  published: article.published ?? "2026-12-04",
   updated: article.updated ?? "2026-12-04",
   publisher: "MyDocPro",
 }));

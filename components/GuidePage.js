@@ -54,16 +54,20 @@ export default function GuidePage({ article }) {
                 </li>
               ))}
             </ul>
-            <h2>Application checklists</h2>
-            <ul>
-              {article.exams.map((id) => (
-                <li key={id}>
-                  <Link href={`/exam-photo/${id}`}>
-                    {id.replaceAll("-", " ")}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {article.exams.length > 0 && (
+              <>
+                <h2>Application checklists</h2>
+                <ul>
+                  {article.exams.map((id) => (
+                    <li key={id}>
+                      <Link href={`/exam-photo/${id}`}>
+                        {id.replaceAll("-", " ")}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </aside>
         </Card>
       </ToolLayout>

@@ -36,6 +36,10 @@ export const calculatorFaqs = [
     "Pixels alone do not specify a physical print size. Centimetres = pixels ÷ DPI × 2.54. For example, 600 pixels at 300 DPI is 5.08 cm, while the same 600 pixels at 200 DPI is 7.62 cm.",
   ],
   [
+    "Is a 13 × 18 cm print the same as 5 × 7 inches?",
+    "A 13 × 18 cm print is slightly larger. At 300 DPI it measures 1,535 × 2,126 pixels. A 5 × 7 inch print measures 12.7 × 17.78 cm, or 1,500 × 2,100 pixels at 300 DPI. Check the lab’s actual paper size and preview the crop before ordering.",
+  ],
+  [
     "Is a 5 × 5 cm photo the same as 2 × 2 inches?",
     "No. Two inches equals 5.08 cm. At 300 DPI, a 5 × 5 cm photo rounds to 591 × 591 pixels, while a 2 × 2 inch photo is 600 × 600 pixels. Use the exact size requested by your destination.",
   ],
@@ -212,12 +216,16 @@ const extraFaqs = {
   ],
   "scan-pdf": [
     [
+      "Can I save a scanned document as a JPG?",
+      "Yes. Select the page you want under Your pages. Under Save as, choose JPG (selected page), then select Create JPG and Download JPG. The image includes your corner adjustments, filter and rotation. Choose PDF (all pages) to keep several pages together.",
+    ],
+    [
       "How do I turn a JPG into a scanned PDF?",
       "Select Choose pictures and open the JPG. Drag the four corners onto the edges of the paper to straighten it. Try Enhanced for text, or Original if a faint stamp disappears. Select Create PDF, then Download PDF. The result is an image of the page, so the text cannot be selected.",
     ],
     [
       "Are my document photos uploaded?",
-      "No. Page detection, straightening, cleanup and PDF creation all run in your browser, so your photos stay on your device.",
+      "No. Page detection, straightening, cleanup and PDF or JPG creation all run in your browser, so your photos stay on your device.",
     ],
     [
       "How many pages can I scan at once?",
@@ -225,7 +233,7 @@ const extraFaqs = {
     ],
     [
       "Can I make the PDF smaller?",
-      "Yes. After downloading, use Compress PDF to reduce the file size for an upload limit. Choosing Black and white also gives smaller files for text pages.",
+      "After downloading, try Compress PDF to meet an upload limit. Compare the saved file size and zoom in on fine print and signatures before submitting it.",
     ],
     [
       "Is the scan text-searchable?",

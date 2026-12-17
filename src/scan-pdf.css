@@ -23,7 +23,7 @@
 }
 .scan-panels {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 20px;
   align-items: start;
 }
@@ -127,9 +127,19 @@
   opacity: 0.4;
   cursor: default;
 }
+.scan-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 .scan-size {
   display: grid;
+  flex: 1 1 220px;
+  min-width: 0;
   gap: 6px;
   max-width: 280px;
   font-size: 14px;
+}
+.scan-size select {
+  min-width: 0;
 }

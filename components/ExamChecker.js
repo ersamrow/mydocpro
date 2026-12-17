@@ -56,6 +56,7 @@ function Row({ doc, result, onResult }) {
         <div>
           <h3>{doc.label}</h3>
           <p className="ec-spec">{spec}</p>
+          {doc.rangeNote && <p className="ec-spec">{doc.rangeNote}</p>}
         </div>
         <span className="ec-state">
           {result ? words[result.verdict] : "Not checked"}
@@ -105,7 +106,7 @@ export default function ExamChecker({ exam }) {
   const onResult = (type, value) =>
     setResults((all) => ({ ...all, [type]: value }));
   const checked = exam.documents.filter((doc) => results[doc.type]);
-  const ready = checked.filter((doc) => results[doc.type].verdict !== "fail");
+  const ready = checked.filter((doc) => results[doc.type].verdict === "pass");
   return (
     <Card as="section" className="ec-card" aria-labelledby="ec-title">
       <h2 id="ec-title">Check your {exam.shortName} files</h2>

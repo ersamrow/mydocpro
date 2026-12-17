@@ -30,6 +30,7 @@ export default {
     "ग्राहकों के बकाये, उधार और भुगतान का हिसाब रखें।",
   "MyDocPro information": "MyDocPro की जानकारी",
   "Common photo sizes": "फ़ोटो के आम आकार",
+  "Resize a photo in cm": "सेमी में फ़ोटो का आकार बदलें",
   "{width} × {height} cm": "{width} × {height} सेमी",
   "CM to pixels calculator": "सेमी से पिक्सेल कैलकुलेटर",
   "Frequently asked questions": "अक्सर पूछे जाने वाले सवाल",

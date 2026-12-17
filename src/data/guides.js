@@ -4,6 +4,7 @@ export const articles = [
   {
     slug: "exam-photo-rejected",
     title: "Why was my exam photo rejected? 10 common reasons and fixes",
+    updated: "2026-12-17",
     description:
       "Diagnose upload errors separately from photo-content problems, with ten checks you can perform on your downloaded file.",
     tools: ["exam-photo", "resize-image", "compress-image"],
@@ -23,7 +24,7 @@ export const articles = [
       ],
       [
         "Retest one change at a time",
-        "Record which setting you changed and compare the new export with the previous file. If dimensions were wrong, correct those before judging file size. If the face is unclear, improve the original rather than repeatedly recompressing the damaged result. After a successful upload, check the portal preview and any confirmation screen. Do not assume an accepted file picker means final approval. TODO(verify): current NEET and JEE capture, framing and text-strip rules — https://neet.nta.nic.in/ and https://jeemain.nta.nic.in/ . For an unexplained rejection, use the official help channel and quote the error without sharing your credentials.",
+        "Record which setting you changed and compare the new export with the previous file. Correct the dimensions before judging file size. If the face is unclear, start again with a sharper original. For NEET UG or JEE Main, check the current NTA bulletin for framing instructions and follow the separate live photo prompt in the application. After uploading, check the portal preview and confirmation screen. If the rejection is still unexplained, quote the error to the official help desk without sharing your credentials.",
       ],
     ],
   },
@@ -65,6 +66,7 @@ export const articles = [
   {
     slug: "photo-vs-signature",
     title: "Photo vs signature upload rules: what is usually different",
+    updated: "2026-12-17",
     description:
       "Prepare portraits and handwritten signatures as separate documents, preserving facial detail and complete pen strokes.",
     tools: ["signature", "resize-image", "exam-photo"],
@@ -84,13 +86,14 @@ export const articles = [
       ],
       [
         "Check the finished pair",
-        "Open both exports side by side and match each to its own checklist. Check the actual format as well as the filename extension, and inspect the signature at the size that will be submitted. Keep photographs, signatures and declarations separate unless the official instructions explicitly ask for a combined sheet. TODO(verify): current UPSC and IBPS pen-colour, handwriting, live-photo and document-specific size requirements — https://upsc.gov.in/ and https://www.ibps.in/ . Acceptance remains the receiving organisation’s decision; a local format check cannot establish that the handwriting belongs to the applicant or that a portrait satisfies every visual rule.",
+        "Open both exports side by side and match each to its own checklist. Check the actual format as well as the filename extension, and inspect the signature at the size you will submit. Keep photographs, signatures and declarations separate unless the instructions ask for a combined sheet. For UPSC or IBPS, check the notice for your specific recruitment. Confirm the ink colour, how many signatures belong in one image and whether you also need to take a live photo.",
       ],
     ],
   },
   {
     slug: "dpi-pixels-cm",
     title: "DPI, pixels and cm explained for online form uploads",
+    updated: "2026-12-17",
     description:
       "Convert physical dimensions into pixels and distinguish image resolution, print density and encoded file size.",
     tools: ["cm-to-pixels", "resize-image", "passport-sheet"],
@@ -110,13 +113,14 @@ export const articles = [
       ],
       [
         "Test print and upload separately",
-        "For paper, print at Actual size or 100% and measure one photograph with a ruler. Fit-to-page can enlarge a small image across the sheet. For an online upload, check actual width, height, format and byte size in the exported file. Do not use a screenshot of the preview because screen scaling can change the pixel dimensions. TODO(verify): whether the current NEET notice specifies physical dimensions, pixels or density for each attachment — https://neet.nta.nic.in/ . Keep the original camera image and the final export separate so that a later requirement change does not force you to enlarge an already reduced copy.",
+        "For paper, print at Actual size or 100% and measure one photograph with a ruler. Fit-to-page can enlarge a small image across the sheet. For an online upload, check the width, height, format and byte size of the exported file. A screenshot of the preview can change the pixel dimensions. For NEET UG, check the upload checklist in the current NTA bulletin before applying any print dimensions to a digital file. Keep the original camera image so you can make a fresh export if needed.",
       ],
     ],
   },
   {
     slug: "scan-signature-phone",
     title: "How to scan a signature on your phone so it stays readable",
+    updated: "2026-12-17",
     description:
       "Capture a flat, evenly lit signature, clean the paper carefully and export without losing thin pen strokes.",
     tools: ["signature", "crop-image", "resize-image"],
@@ -136,13 +140,14 @@ export const articles = [
       ],
       [
         "Export for the correct field",
-        "The cleaner changes the paper appearance; use Resize image separately when a form specifies width, height or a file-size range. Choose the actual accepted format and download the result instead of taking a screenshot. Open the download and confirm that it still contains the entire signature and meets both minimum and maximum limits. TODO(verify): current RRB NTPC and UPSC signature ink, handwriting, dimensions and KB rules — https://rrb.indianrailways.gov.in/ and https://upsc.gov.in/ . This workflow prepares a scanned signature image. It does not create a cryptographic digital signature or guarantee that a particular office will accept the document.",
+        "The cleaner adjusts the paper background. For RRB NTPC or UPSC, check your recruitment notice for the required signature layout, image dimensions and file size. Enter any dimensions and maximum KB in Resize image, choose an accepted format and download the result. Open the file and confirm that the crop includes every stroke and the file meets any minimum size too. If a form asks for a cryptographic digital signature, follow its signing instructions separately.",
       ],
     ],
   },
   {
     slug: "pdf-government-size-limits",
     title: "How to merge or compress PDFs for portals with size limits",
+    updated: "2026-12-17",
     description:
       "Build an ordered document bundle, reduce unnecessary image data and check pages, text and file size before uploading.",
     tools: ["merge-pdf", "compress-pdf", "split-pdf"],
@@ -150,7 +155,7 @@ export const articles = [
     sections: [
       [
         "Plan the bundle before merging",
-        "Read whether the portal expects one combined document or separate attachments. A single upload field does not necessarily mean every supporting document belongs in it. List the required pages in reading order and remove accidental duplicate scans. Keep source documents unchanged in a separate folder. If the instructions prescribe a naming convention, apply it to the finished export. TODO(verify): current RRB certificate attachment type and size limits — https://rrb.indianrailways.gov.in/ . Other government portals can use entirely different limits and document categories.",
+        "Check whether the portal expects one combined document or separate attachments. For example, before merging an RRB certificate with other records, check the recruitment notice for a dedicated certificate field, accepted file type and size limit. List the required pages in reading order and remove accidental duplicate scans. Keep source documents unchanged in a separate folder. If the instructions prescribe a naming convention, apply it to the finished export.",
       ],
       [
         "Arrange and inspect the pages",
@@ -170,6 +175,7 @@ export const articles = [
     slug: "passport-photo-india",
     title:
       "Passport-size photo in India: dimensions, background and printing at home",
+    updated: "2026-12-17",
     description:
       "Choose dimensions from the receiving instructions, prepare a clean portrait and test a photo sheet at actual print size.",
     tools: ["passport-sheet", "resize-image", "white-background"],
@@ -177,7 +183,7 @@ export const articles = [
     sections: [
       [
         "Start with the destination",
-        "Passport-size is an everyday description, not a complete specification. A passport application, exam registration, school record and printed identity card need not use the same photograph. Identify whether you are preparing a digital upload, a physical print or a sheet of repeated copies. Read the current instructions for that destination before cropping. TODO(verify): current Passport Seva dimensions, background, head framing and photo capture arrangements for the relevant service and applicant category — https://www.passportindia.gov.in/ . Do not treat a printing preset as evidence of official acceptance.",
+        "The term ‘passport-size’ can mean different things on a school form, an exam application and a passport application. For Passport Seva, check the current instructions for your service and applicant category to see whether staff take the photo at your appointment or you need to supply one. If you need a print or a digital file, confirm its dimensions, background and head framing before cropping. Choose a preset only when it matches those instructions.",
       ],
       [
         "Get the portrait right first",
@@ -196,6 +202,7 @@ export const articles = [
   {
     slug: "white-application-background",
     title: "How to make a white background for an application photo",
+    updated: "2026-12-17",
     description:
       "Choose between light-background cleanup and person segmentation, then inspect the edges for lost hair or altered features.",
     tools: ["white-background", "remove-background", "crop-image"],
@@ -203,7 +210,7 @@ export const articles = [
     sections: [
       [
         "Check whether editing is allowed",
-        "A technically white background does not establish compliance with an application’s photo rules. Read the receiving instructions before replacing anything, especially when the photograph is used for identity checks. TODO(verify): current NEET and JEE restrictions on background replacement and digital alteration — https://neet.nta.nic.in/ and https://jeemain.nta.nic.in/ . If the instructions require a fresh camera photo or prohibit the edit you need, retake the photograph against a suitable wall. Keep an untouched original so you can compare the result or return to the source.",
+        "Check the application’s photo rules before replacing a background, especially for identity checks. For NEET UG and JEE Main, read the current NTA bulletin for restrictions on digital editing. If the instructions are unclear or require a fresh photograph, retake the photo against a plain wall in the specified colour. For a live photo, use the camera prompt in the application. Keep an untouched original of any photo you edit.",
       ],
       [
         "Use light-background cleanup for a simple scene",

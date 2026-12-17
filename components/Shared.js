@@ -131,7 +131,7 @@ export function Breadcrumb({ title }) {
     </nav>
   );
 }
-export function Footer({ examLinks }) {
+export function Footer({ examLinks, pageId }) {
   const { t } = useLocale();
   return (
     <footer className="site-footer">
@@ -184,7 +184,7 @@ export function Footer({ examLinks }) {
         </div>
       </nav>
       <ExamLinks exams={examLinks} footer />
-      <PhotoSizeLinks />
+      <PhotoSizeLinks compact={pageId !== "resize-image"} />
       <div className="footer-bottom">
         <nav className="foot-links" aria-label={t("MyDocPro information")}>
           <ContentLinks />

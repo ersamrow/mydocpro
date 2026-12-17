@@ -10,7 +10,7 @@ export const examScaffolds = [
     "gate",
     "GATE",
     "Organising institute for the relevant GATE cycle",
-    "https://gate2026.iitg.ac.in/",
+    "https://gate2027.iitm.ac.in/",
   ],
   [
     "nda",
@@ -44,7 +44,6 @@ export const examScaffolds = [
     "https://mpsc.gov.in/",
   ],
 ].map(([slug, shortName, conductingBody, officialSite]) => {
-  const pending = `TODO(verify): current ${shortName} notice, document types, formats, minimum/maximum KB, dimensions, background, capture and signature rules — ${officialSite}`;
   return {
     slug,
     shortName,
@@ -53,25 +52,15 @@ export const examScaffolds = [
     officialSite,
     scaffold: true,
     lastVerified: null,
-    updated: "2026-12-04",
-    title: `${shortName} upload requirements — verification draft | MyDocPro`,
-    metaDescription: `Unverified editorial checklist for ${shortName}. Find the official source and the requirements still to check before preparing application documents.`,
-    h1: `${shortName}: upload requirements to verify`,
-    intro: `This ${shortName} checklist is an unpublished-requirements scaffold. It does not provide an official preset. ${pending}`,
-    documents: [
-      {
-        type: "photo",
-        label: "Document types awaiting confirmation",
-        format: "TODO(verify)",
-        minKB: null,
-        maxKB: null,
-        dimensions: null,
-        rules: [pending],
-      },
-    ],
+    updated: "2026-12-17",
+    title: `${shortName} document upload checklist | MyDocPro`,
+    metaDescription: `Find the official ${shortName} website and learn how to check file formats, dimensions and size limits before preparing your documents.`,
+    h1: `${shortName} document upload checklist`,
+    intro: `Keep the ${shortName} application open while you prepare your files. Enter the dimensions and file size from each upload field in the custom resizer.`,
+    documents: [],
     livePhoto: {
-      required: false,
-      note: `TODO(verify): whether ${shortName} requires live capture or a saved upload — ${officialSite}`,
+      required: null,
+      note: "Check whether the form asks you to open a camera, select an image file or do both. A saved photo cannot replace a live capture.",
     },
     steps: [
       "Open the current official application instructions and identify your application route.",
@@ -87,7 +76,8 @@ export const examScaffolds = [
     faqs: [
       {
         question: `What file size does ${shortName} require?`,
-        answer: pending,
+        answer:
+          "Check each upload field for its minimum and maximum size. Confirm whether the limit is in KB or MB, then compare the downloaded file with both limits.",
       },
       {
         question: "Can I use the dimensions from another application?",
@@ -96,12 +86,13 @@ export const examScaffolds = [
       },
       {
         question: "Should I prepare a saved photo or use a camera?",
-        answer: `TODO(verify): current live capture instructions — ${officialSite}`,
+        answer:
+          "Use the camera when the application asks for live capture. If it also requests an upload, prepare a separate image in the listed format.",
       },
       {
-        question: "Can I edit my files while this checklist is unfinished?",
+        question: "How do I set a custom size?",
         answer:
-          "Yes. Use the custom resize tool with values you read directly from the official form. This draft intentionally does not supply numeric defaults for the application.",
+          "Open the resizer and select the same units as the form. Enter the width and height, then set a maximum KB limit if the form gives one.",
       },
       {
         question: "How can I report a missing instruction?",
@@ -110,6 +101,5 @@ export const examScaffolds = [
       },
     ],
     sources: [{ label: `${shortName} official website`, url: officialSite }],
-    verificationTodo: pending,
   };
 });

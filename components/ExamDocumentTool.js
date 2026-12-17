@@ -122,9 +122,6 @@ function ImagePreset({
               )
               .join(" · ")}
           </p>
-          {doc.verificationTodo && (
-            <p className={styles.hint}>{doc.verificationTodo}</p>
-          )}
           {doc.rangeNote && <p className={styles.hint}>{doc.rangeNote}</p>}
           {!hasFrame && (
             <p className={styles.hint}>

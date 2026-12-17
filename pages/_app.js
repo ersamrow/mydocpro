@@ -35,6 +35,8 @@ import "../src/localization.css";
 
 export default function App({ Component, pageProps }) {
   const locale = pageProps.locale || "en";
+  const pageId =
+    locale === "hi" ? stripLocale("/" + pageProps.id).slice(1) : pageProps.id;
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
@@ -59,17 +61,9 @@ export default function App({ Component, pageProps }) {
     <LocaleProvider locale={locale}>
       <div id="app" data-clarity-mask="true">
         {!pageProps.exam && <SiteScripts />}
-        <Header
-          id={
-            pageProps.exam
-              ? "exam-photo"
-              : locale === "hi"
-                ? stripLocale("/" + pageProps.id).slice(1)
-                : pageProps.id
-          }
-        />
+        <Header id={pageProps.exam ? "exam-photo" : pageId} />
         <Component {...pageProps} />
-        <Footer examLinks={pageProps.examLinks} />
+        <Footer examLinks={pageProps.examLinks} pageId={pageId} />
       </div>
     </LocaleProvider>
   );

@@ -51,7 +51,6 @@ function Requirements({ exam }) {
                     Format
                   </span>
                   {doc.format}
-                  {doc.verificationTodo && <p>{doc.verificationTodo}</p>}
                 </td>
                 <td>
                   <span className={styles.cellLabel} aria-hidden="true">
@@ -97,6 +96,8 @@ function Requirements({ exam }) {
 export default function ExamLanding({ exam, relatedExams }) {
   const meta = examSeo(exam);
   const { shortName, livePhoto } = exam;
+  const checked = exam.lastVerified;
+  const hasDay = checked?.length === 10;
   return (
     <>
       <SeoHead meta={meta} />
@@ -136,21 +137,28 @@ export default function ExamLanding({ exam, relatedExams }) {
         )}
 
         <Card as="article" className={styles.guide}>
-          <p>
-            Requirements checked against{" "}
-            <a href={exam.sources[0].url}>{exam.sources[0].label}</a> on{" "}
-            {exam.lastVerified ||
-              `TODO(verify): verification date pending — ${exam.officialSite}`}
-            . Always confirm on the official site before submitting.
-          </p>
-          <p>
-            Last verified:{" "}
-            {exam.lastVerified
-              ? `${exam.lastVerified} (historical repository record; current notice recheck pending)`
-              : "Not yet verified"}
-            .
-          </p>
-          <p>{exam.verificationTodo}</p>
+          {checked ? (
+            <p>
+              Requirements checked against{" "}
+              <a href={exam.sources[0].url}>{exam.sources[0].label}</a>{" "}
+              {hasDay ? "on" : "in"}{" "}
+              <time dateTime={checked}>
+                {new Date(checked).toLocaleDateString("en-GB", {
+                  day: hasDay ? "numeric" : undefined,
+                  month: "long",
+                  year: "numeric",
+                  timeZone: "UTC",
+                })}
+              </time>
+              . Confirm the rules for your application before submitting.
+            </p>
+          ) : (
+            <p>
+              Check the <a href={exam.officialSite}>{shortName} website</a> for
+              the current instructions. This checklist has no verified size
+              preset.
+            </p>
+          )}
           <p>Conducting body: {exam.conductingBody}.</p>
 
           <section className={styles.live} aria-labelledby="live-photo-title">
@@ -169,7 +177,7 @@ export default function ExamLanding({ exam, relatedExams }) {
             )}
           </section>
 
-          <Requirements exam={exam} />
+          {!exam.scaffold && <Requirements exam={exam} />}
           <WhatsAppChannel />
 
           <section>
@@ -201,7 +209,7 @@ export default function ExamLanding({ exam, relatedExams }) {
           </section>
           <Disclosure
             title="Official requirements"
-            hint="Sources and last-checked date"
+            hint="View source documents"
             className={styles.sources}
           >
             {exam.sources?.length > 0 && (

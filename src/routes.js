@@ -26,9 +26,11 @@ const documentLabels = {
 export const examLinks = exams.map(({ slug, shortName, documents }) => ({
   slug,
   shortName,
-  description: documents
-    .map(({ type, label }) => documentLabels[type] || label)
-    .join(" · "),
+  description: documents.length
+    ? documents
+        .map(({ type, label }) => documentLabels[type] || label)
+        .join(" · ")
+    : "Upload checklist",
 }));
 export const routeIds = [
   ...standardRouteIds,

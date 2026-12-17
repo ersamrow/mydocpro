@@ -1,9 +1,13 @@
-import { photoSizeHref } from "../src/photo-sizes.js";
 import Link from "next/link";
-import { photoSizes } from "../src/photo-sizes.js";
+import {
+  indexablePhotoSizes,
+  photoSizeHref,
+  photoSizes,
+} from "../src/photo-sizes.js";
 import { useLocale } from "./Locale.js";
-export default function PhotoSizeLinks({ exclude }) {
+export default function PhotoSizeLinks({ exclude, compact = false }) {
   const { t, href } = useLocale();
+  const sizes = compact ? indexablePhotoSizes : photoSizes;
   return (
     <nav
       className="exam-links exam-links-footer"
@@ -11,7 +15,14 @@ export default function PhotoSizeLinks({ exclude }) {
     >
       <h2>{t("Common photo sizes")}</h2>
       <ul>
-        {photoSizes
+        {compact && (
+          <li>
+            <Link prefetch={false} href={href("/resize-image")}>
+              {t("Resize a photo in cm")}
+            </Link>
+          </li>
+        )}
+        {sizes
           .filter((s) => s.slug !== exclude)
           .map((s) => (
             <li key={s.slug}>

@@ -90,31 +90,55 @@ export function checkDocument(doc, info) {
           `This file is ${actual === "unknown type" ? "not a supported file" : "a " + actual}. This field needs a ${wantedName}.`,
         ),
   );
-  const kb = info.size / 1024;
+  // The exporter displays decimal KB. Warn at boundaries where a portal
+  // counting 1,024 bytes per KB could give a different result.
+  const kb = info.size / 1000;
+  const binaryKB = info.size / 1024;
   const { minKB, maxKB, maxExclusive } = doc;
   const expected = formatExamFileRange(doc);
   const shown = `${kb.toFixed(kb < 10 ? 1 : 0)} KB`;
   if (minKB != null || maxKB != null) {
     const tooSmall = minKB != null && kb < minKB,
       tooBig =
-        maxKB != null && (maxExclusive ? kb >= maxKB : kb > maxKB);
+        maxKB != null && (maxExclusive ? binaryKB >= maxKB : binaryKB > maxKB);
     const close =
-      (minKB != null && kb < minKB * (1 + NEAR)) ||
+      (minKB != null && binaryKB < minKB * (1 + NEAR)) ||
       (maxKB != null && kb > maxKB * (1 - NEAR));
-    checks.push(
-      tooSmall
-        ? item("size", "fail", "File size", `${shown} is too small. Allowed: ${expected}.`)
-        : tooBig
-          ? item("size", "fail", "File size", `${shown} is too large. Allowed: ${expected}.`)
-          : close
-            ? item(
-                "size",
-                "warn",
-                "File size",
-                `${shown} is very close to the limit (${expected}). Portals may count KB differently; leave some margin.`,
-              )
-            : item("size", "pass", "File size", `${shown} is within ${expected}.`),
-    );
+    if (doc.publishedRanges && (tooSmall || tooBig)) {
+      const matches = doc.publishedRanges.some(
+        (range) => kb >= range.minKB && binaryKB <= range.maxKB,
+      );
+      checks.push(
+        item(
+          "size",
+          matches ? "warn" : "fail",
+          "File size",
+          matches
+            ? `${shown} fits only one published range. ${doc.rangeNote}`
+            : `${shown} is outside both published ranges. ${doc.rangeNote}`,
+        ),
+      );
+    } else if (tooSmall || tooBig) {
+      checks.push(
+        item(
+          "size",
+          "fail",
+          "File size",
+          `${shown} is too ${tooSmall ? "small" : "large"}. Allowed: ${expected}.`,
+        ),
+      );
+    } else if (close) {
+      checks.push(
+        item(
+          "size",
+          "warn",
+          "File size",
+          `${shown} is very close to the limit (${expected}). Portals may count KB differently, so leave some margin.`,
+        ),
+      );
+    } else {
+      checks.push(item("size", "pass", "File size", `${shown} is within ${expected}.`));
+    }
   }
   if (info.width) {
     const { width: w, height: h } = info;
@@ -144,7 +168,7 @@ export function checkDocument(doc, info) {
               "dimensions",
               miss,
               "Dimensions",
-              `${w} × ${h} px: ${problems.join("; ")}.${advisory ? " The notice gives this as a preferred size." : ""}`,
+              `${w} × ${h} px: ${problems.join("; ")}.${advisory ? " " + doc.dimensionsNote : ""}`,
             )
           : item("dimensions", "pass", "Dimensions", `${w} × ${h} px meets the stated size.`),
       );

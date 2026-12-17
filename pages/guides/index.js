@@ -39,12 +39,10 @@ export default function Guides() {
           </ul>
           <h2>Use requirements from the receiving organisation</h2>
           <p>
-            A preset is a convenient starting point, not an approval
-            certificate. Check the attachment field for its format, width,
-            height, minimum bytes and maximum bytes. Live capture instructions
-            are separate from saved-photo instructions. Our exam checklists link
-            to official sources and show their verification status; a TODO means
-            that claim still needs a source check.
+            Check the attachment field for its format, dimensions and file size
+            limits. Complete any live capture separately from saved photo
+            uploads. Follow the official sources on each exam checklist and make
+            sure the notice covers your application cycle.
           </p>
           <p>
             If an article is unclear, send its URL and the sentence you want

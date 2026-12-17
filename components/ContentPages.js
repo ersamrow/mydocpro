@@ -43,14 +43,12 @@ export const pageBodies = {
         </p>
         <h2>How requirements are checked</h2>
         <p>
-          Exam checklists are maintained against official notices with a visible
-          source and check date. Existing records carry their historical check
-          month; an explicit TODO(verify) marks claims still needing a
-          current-notice review. A correction should identify the official
-          notice, application cycle, document field and relevant section. New
-          checklist drafts stay out of search indexing until their requirements
-          can be verified. Dimensions alone do not establish acceptance, and a
-          live-camera instruction cannot be replaced by a saved-image preset.
+          Each exam preset lists its source and review date. Compare the year
+          and recruitment process with your application. Where two instructions
+          differ, the checklist explains the export target. For applications
+          without a verified preset, use the values in your own form. To report
+          a correction, include the notice, application cycle, document field
+          and relevant section.
         </p>
         <h2>Built by the same team</h2>
         <p>
@@ -72,7 +70,7 @@ export const pageBodies = {
     return (
       <>
         <p>
-          Last updated: 4 December 2026. These terms describe use of MyDocPro’s
+          Last updated: 17 December 2026. These terms describe use of MyDocPro’s
           browser tools and explanatory content.
         </p>
         <h2>Using the tools</h2>
@@ -91,8 +89,7 @@ export const pageBodies = {
           acceptance by an examination body, government office or other
           recipient. Official instructions can differ by application cycle and
           document category. Follow the current notice and the actual upload
-          field. Entries marked TODO(verify) are unfinished checks, not
-          confirmed requirements.
+          field. Complete any required live capture in the application portal.
         </p>
         <p>
           A signature placed on a PDF is a visual mark; this tool does not issue
@@ -347,6 +344,14 @@ export const pageBodies = {
   updates: function Content() {
     return (
       <>
+        <h2>17 December 2026 — Exam photo and signature requirements</h2>
+        <p>
+          Reviewed the JEE Main 2027, NEET UG 2026, UPSC Civil Services 2026 and
+          IBPS PO/MT XVI upload instructions. The NEET hand impression checker
+          now explains when a file meets only one of the two ranges in the
+          bulletin. Checklists without a verified preset link to the relevant
+          authority and the custom resizer.
+        </p>
         <h2>4 December 2026 — Curated guidance and verification status</h2>
         <p>
           Consolidated six English photo-size pages into the custom resizer with

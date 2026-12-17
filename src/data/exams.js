@@ -1,7 +1,7 @@
 import { examScaffolds } from "./exam-scaffolds.js";
 // These records describe the named application cycles. Recheck the linked notice
 // before reusing a preset for a later cycle, especially its live-capture rules.
-const lastVerified = "2026-11";
+const lastVerified = "2026-12-17";
 const jpg = (type, label, minKB, maxKB, rules, options = {}) => ({
   type,
   label,
@@ -34,40 +34,41 @@ const existingExams = [
       "Prepare photo, signature and hand impression JPGs for NEET UG 2026. Check file size guidance and preview your images locally before submitting the form.",
     h1: "NEET UG Photo, Signature & Thumb Resizer",
     intro:
-      "Prepare the three scanned images for the 2026 form. NTA also takes a separate live photograph during registration.",
+      "These presets follow the NEET UG 2026 bulletin. Prepare the three scans separately from the live photo. For a later cycle, check the new NTA bulletin before using these limits.",
     documents: [
       jpg("photo", "Passport photo", 10, 200, [
-        "Use your own recent photo taken on or after 1 January 2026, against white.",
-        "Your face should fill about 80% of the frame, with both ears visible and your mask removed.",
-        "Wear spectacles only if you regularly use them. Use a camera photograph without digital reconstruction or Polaroid processing.",
+        "Use a passport photo taken after 1 January 2026. NTA accepts colour or black and white against a white background.",
+        "Your face should fill 80% of the image. Show both ears and remove your mask.",
+        "Wear spectacles only if you normally use them. NTA excludes Polaroids and computer-generated portraits.",
       ]),
       jpg("signature", "Signature", 10, 100, [
-        "Sign in your own handwriting on white paper with a dark pen.",
-        "Use your usual signature and keep every stroke clearly readable.",
+        "Scan your own signature as a clear JPG or JPEG. Dark ink on white paper helps preserve thin strokes.",
       ]),
-      // TODO: Check for a later NTA clarification. pp. 16 and 17 give
-      // different limits; the export preset uses their intersection.
       jpg(
         "impressions",
         "Fingers and thumbs of both hands",
         50,
         200,
         [
-          "Include the required fingers and thumb impressions from both hands in the prescribed layout.",
+          "Include finger and thumb impressions from both hands.",
           "Keep the ridges visible. Confirm the size limit beside the upload field.",
         ],
         {
+          publishedRanges: [
+            { minKB: 10, maxKB: 200 },
+            { minKB: 50, maxKB: 300 },
+          ],
           rangeNote:
-            "Safe export range. The general checklist gives 10–200 KB and the detailed impression instructions give 50–300 KB.",
+            "NTA lists 10–200 KB on page 16 and 50–300 KB on page 17. MyDocPro targets the overlap of 50–200 KB. Follow the limit shown in your form.",
         },
       ),
     ],
     livePhoto: {
       required: true,
-      note: "NTA compares the live image with the photograph in the Aadhaar database. Prepare the separate passport JPG above as well.",
+      note: "NTA compares the live image with your Aadhaar photo. If they differ or you use another identity method, check the certificate instructions in Annexure VI.",
       tips: [
-        "Use the portal webcam or its mobile capture option in even light against a white background.",
-        "Look straight ahead, keep both ears visible, and remove anything covering your face.",
+        "Use the application camera or scan the portal QR code with a phone or tablet if you have no webcam.",
+        "Choose a well-lit, light-coloured background. Show your face at 80% of the frame with both ears visible and no mask.",
       ],
     },
     steps: [
@@ -95,8 +96,8 @@ const existingExams = [
         "The upload checklist and the detailed impression instructions in the 2026 bulletin give different ranges. A 50–200 KB JPG fits both. Check the limits shown beside your upload field.",
       ),
       faq(
-        "Can I prepare all the impressions in a single scan?",
-        "Follow the NTA impression-sheet layout for both hands. Scan the completed sheet with the finger and thumb ridges visible and inspect it again after compression.",
+        "Which impressions do I need?",
+        "Include the fingers and thumbs of both hands. Follow the layout in the application and check that you can still see each print after compression.",
       ),
       faq(
         "Which photos should I keep for later?",
@@ -106,9 +107,10 @@ const existingExams = [
     ],
     sources: [
       source(
-        "NTA 2026 information bulletin, application instructions",
-        "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602231394640855.pdf#page=21",
+        "NTA NEET UG 2026 bulletin, step 2, pages 14–17",
+        "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602231394640855.pdf#page=19",
       ),
+      source("NEET UG bulletins and notices", "https://neet.nta.nic.in/"),
     ],
   },
   {
@@ -125,10 +127,9 @@ const existingExams = [
     intro:
       "Prepare your scanned passport photo and signature for JEE Main 2027, then complete the live camera step in the NTA form.",
     documents: [
-      // TODO: The 2027 upload checklist does not specify a 3.5 × 4.5 cm size.
       jpg("photo", "Passport photo", 10, 200, [
         "Choose a recent colour passport portrait with a white background.",
-        "Show about 80% face, including the ears. Keep your face uncovered and retain its natural appearance.",
+        "Frame your face to fill 80% of the photo, with both ears visible and no mask.",
       ]),
       jpg("signature", "Signature", 10, 100, [
         "Scan your own handwritten signature clearly. Plain white paper and dark ink help the strokes remain readable.",
@@ -139,7 +140,8 @@ const existingExams = [
       note: "The JEE Main 2027 bulletin asks for a live image during registration as well as a saved passport JPG.",
       tips: [
         "Use the webcam on the device filling out the form, or scan NTA’s QR code with a phone or tablet.",
-        "Use a white background and even light. Centre your face with ears visible and remove your mask.",
+        "Use a white background and even light. Fill 80% of the frame with your face, show your ears and remove your mask.",
+        "If the live photo is rejected, you can retake it in the application.",
       ],
     },
     steps: [
@@ -160,7 +162,7 @@ const existingExams = [
       ),
       faq(
         "Does the 2027 bulletin specify an exact photo width?",
-        "Its upload checklist specifies the file size and facial framing. The preset preserves the crop you choose without imposing an unverified print size.",
+        "No. The upload checklist gives a file size and facial framing, with no fixed pixel dimensions or print size. Use a JPG or JPEG.",
       ),
       faq(
         "What is the signature size?",
@@ -176,6 +178,10 @@ const existingExams = [
       source(
         "NTA JEE Main 2027 information bulletin, pages 8–9",
         "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf#page=9",
+      ),
+      source(
+        "NTA JEE Main 2027 FAQs, question 48 on live photo retakes",
+        "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/202611201718701424.pdf#page=8",
       ),
     ],
   },
@@ -199,8 +205,8 @@ const existingExams = [
         20,
         200,
         [
-          "Take a front-facing colour photo against plain white. Keep both ears visible and fill about three quarters of the frame with your face.",
-          "Avoid shadows and glare. Keep the face clear of writing or digital alterations.",
+          "Use a recent front-facing colour photo against plain white. Keep your eyes open and both ears visible. Your face must cover at least 75% of the photo.",
+          "Centre your head and use a natural expression. Avoid uniforms, tinted glasses, shadows and glare. Leave the photo unsigned.",
           "Save the file as photo.jpg for the common application.",
         ],
         { filename: "photo.jpg" },
@@ -222,14 +228,15 @@ const existingExams = [
           maxWidthPx: 500,
           maxHeightPx: 500,
           dimensionsNote:
-            "The upload guide specifies 350–500 pixels. The preset keeps both sides within that range.",
+            "UPSC gives a 350–500 pixel range without naming an axis. MyDocPro keeps both sides in that range.",
         },
       ),
     ],
     livePhoto: {
       required: true,
-      note: "The Civil Services Common Application Form asks for both the saved photo and a live image. Use the same appearance in both.",
+      note: "The Common Application Form checks your uploaded portrait against a live photo. You must resolve a mismatch before continuing.",
       tips: [
+        "Use the webcam or scan the portal QR code to take the live photo on your phone.",
         "Sit facing the camera with a plain white background and light falling on your face.",
         "Keep your eyes and ears visible. Check for glare before capturing the photo.",
       ],
@@ -248,7 +255,7 @@ const existingExams = [
     faqs: [
       faq(
         "How many signatures does UPSC CSE 2026 ask for?",
-        "Sign your name three times by hand on a single white sheet, in a vertical column. Photograph or scan the group together.",
+        "Sign three times in black ink, one below the next on plain white paper. Scan all three signatures together as a single JPG.",
       ),
       faq(
         "Can I copy one signature three times?",
@@ -270,12 +277,12 @@ const existingExams = [
     ],
     sources: [
       source(
-        "UPSC CSE 2026 notification, photography and signature notes",
-        "https://www.upsc.gov.in/sites/default/files/Notif-CSP-2026-Engl-060226Rev.pdf",
+        "UPSC Civil Services 2026 notice, notes 2 and 3",
+        "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf#page=2",
       ),
       source(
-        "UPSC instructions for photo and signature uploads",
-        "https://upsconline.nic.in/ngrp/assets/PDF/instruction-photo-signature-upload-upsc.pdf",
+        "UPSC photo and signature upload guide, pages 2, 4 and 5",
+        "https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf#page=2",
       ),
     ],
   },
@@ -285,8 +292,8 @@ const existingExams = [
     shortName: "SSC",
     conductingBody: "Staff Selection Commission (SSC)",
     officialSite: "https://ssc.gov.in",
-    lastVerified,
-    title: "SSC Signature Size 2026 (10–20KB) – Resize Free | MyDocPro",
+    lastVerified: "2026-11",
+    title: "SSC Signature Size (10–20KB) – Resize Free | MyDocPro",
     metaDescription:
       "Prepare a JPG signature for SSC forms in your browser. Resize your scan, preview the result and check file size guidance and live photo tips before applying.",
     h1: "SSC Signature Resizer (CGL, CHSL, MTS, GD)",
@@ -387,7 +394,7 @@ const existingExams = [
       "Resize your IBPS photo, signature, thumb impression or handwritten declaration. Use the scanned image presets and check your recruitment’s instructions.",
     h1: "IBPS Photo, Signature, Thumb & Declaration Resizer",
     intro:
-      "Prepare the four image uploads using the PO/MT XVI scanning instructions. For Clerk/CSA, RRB and SO, check your recruitment’s notice before submitting.",
+      "These four JPEG presets follow IBPS PO/MT XVI. The 2026–27 calendar lists the same file sizes for CSA, RRB and SO. Check your own notice for dimensions and declaration wording.",
     documents: [
       jpg(
         "photo",
@@ -396,7 +403,7 @@ const existingExams = [
         50,
         [
           "Use a recent colour portrait against a light, preferably white, background.",
-          "Face the camera with clearly visible eyes. Avoid headwear that hides the face and dark glasses.",
+          "Keep your eyes visible. Remove caps, hats and dark glasses. Religious headwear must leave your face clear.",
         ],
         { widthPx: 200, heightPx: 230, ...preferred },
       ),
@@ -438,7 +445,7 @@ const existingExams = [
       required: true,
       note: "PO/MT XVI requires live capture during registration in addition to the uploaded photo. Follow the prompts for the recruitment you selected.",
       tips: [
-        "Use the webcam or the mobile capture option in the IBPS form. Choose a light background without shadows.",
+        "Use your webcam or scan the IBPS QR code with your phone. Choose a light background without shadows.",
         "Face the camera directly with eyes visible. Remove your cap and dark glasses.",
       ],
     },
@@ -453,10 +460,9 @@ const existingExams = [
       "The declaration is in block capitals or its text differs from the applicable notice.",
       "A document is placed in the wrong field or its edges are cropped.",
     ],
-    // TODO: Add the exact reusable declaration text when supplied for each CRP.
-    // The applicable official wording is linked at the paragraph itself below.
     notes: [
-      "For the PO/MT XVI declaration, copy the wording directly from Annexure III, PDF page 41, linked below. Use the declaration in your own notification for other posts.",
+      "For PO/MT XVI, scan in true colour at 200 dpi or higher. The pixel sizes are preferred. Check the size and legibility of every JPG or JPEG.",
+      "Use page 3 of the PO/MT XVI scanning guide for the declaration text. The Class 10 or equivalent certificate and any applicable Clause J(ix) certificate each need a separate A4 PDF of at most 500 KB.",
     ],
     faqs: [
       faq(
@@ -469,11 +475,11 @@ const existingExams = [
       ),
       faq(
         "Can I type the IBPS declaration?",
-        "Follow the handwriting instructions in your notice. If you need an accessible alternative, check the specific exception described there.",
+        "Write it by hand in English unless you qualify for an exception. Page 3 of the PO/MT XVI scanning guide explains the alternative for applicants who cannot write.",
       ),
       faq(
         "Where is the declaration I need to copy?",
-        "The PO/MT XVI wording appears under Hand-written declaration Image in Annexure III. Use the linked official page for the full wording and replace the candidate-name blank with your own name.",
+        "Open the PO/MT XVI registration page and select the photograph and signature scanning guide under Reference Documents. Copy the text from page 3 and fill in your name. Use the notice for your own post if applying elsewhere.",
       ),
       faq(
         "What size is the IBPS signature?",
@@ -483,20 +489,12 @@ const existingExams = [
     ],
     sources: [
       source(
-        "IBPS PO/MT XVI photo and signature guidelines, Annexure III",
-        "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf#page=39",
-      ),
-      source(
-        "Exact PO/MT XVI handwritten declaration, PDF page 41",
-        "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf#page=41",
-      ),
-      source(
-        "IBPS RRBs XV revised notification and scanning instructions",
-        "https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification_Revised.pdf#page=58",
+        "IBPS PO/MT XVI registration and scanning guidelines",
+        "https://ibpsreg.ibps.in/crppoxvijun26/",
       ),
       source(
         "IBPS 2026–27 calendar, registration file sizes across recruitment processes",
-        "https://www.ibps.in/wp-content/uploads/IBPS_CALENDAR_2026-27_final.pdf#page=2",
+        "https://ibps.in/wp-content/uploads/IBPS_CALENDAR_2026-27_final.pdf#page=1",
       ),
     ],
   },
@@ -506,10 +504,10 @@ const existingExams = [
     shortName: "RRB NTPC",
     conductingBody: "Railway Recruitment Boards (RRBs)",
     officialSite: "https://www.rrbapply.gov.in",
-    lastVerified,
-    title: "RRB NTPC 2026 Signature Size (30–49KB) – Resize Free | MyDocPro",
+    lastVerified: "2026-11",
+    title: "RRB NTPC Signature Size (30–49KB) – Resize Free | MyDocPro",
     metaDescription:
-      "Prepare a JPG signature for RRB NTPC 2026 in your browser. Check size guidance, preview your scan and read live photo and travel certificate instructions.",
+      "Prepare a JPG signature for RRB NTPC in your browser. Check size guidance, preview your scan and read live photo and travel certificate instructions.",
     h1: "RRB NTPC Signature Resizer",
     intro:
       "Prepare your signature for RRB NTPC Graduate CEN 06/2026. The portal captures your photo live and has a separate PDF field for eligible travel-pass applicants.",
@@ -592,41 +590,20 @@ const existingExams = [
   },
 ];
 
-// The repository contains source links and a historical month, not archived evidence.
-// Do not silently turn those links into a newly verified current-cycle claim.
 export const exams = [
-  ...existingExams.map((exam) => {
-    const todo = `TODO(verify): recheck every numeric requirement and cycle-specific rule against the current official notice — ${exam.officialSite}`;
-    const mark = (text) => (/\d/.test(text) ? `${text} ${todo}` : text);
-    return {
-      ...exam,
-      updated: "2026-12-04",
-      verificationTodo: todo,
-      intro: mark(exam.intro),
-      title: exam.title.replace(/ 2026/g, ""),
-      metaDescription: exam.metaDescription.replace(/ 2026/g, ""),
-      steps: exam.steps.map(mark),
-      notes: (exam.notes || []).map(mark),
-      livePhoto: {
-        ...exam.livePhoto,
-        note: mark(exam.livePhoto.note),
-        tips: (exam.livePhoto.tips || []).map(mark),
+  ...existingExams.map((exam) => ({
+    ...exam,
+    updated: "2026-12-17",
+    notes: exam.notes || [],
+    documents: exam.documents.map((doc) => ({
+      ...doc,
+      dimensions: {
+        widthPx: doc.widthPx ?? null,
+        heightPx: doc.heightPx ?? null,
+        physicalSize: doc.physicalSize ?? null,
       },
-      rejectionReasons: exam.rejectionReasons.map(mark),
-      documents: exam.documents.map((doc) => ({
-        ...doc,
-        dimensions: {
-          widthPx: doc.widthPx ?? null,
-          heightPx: doc.heightPx ?? null,
-          physicalSize: doc.physicalSize ?? null,
-        },
-        verificationTodo: todo,
-        rules: doc.rules.map(mark),
-        ...(doc.rangeNote ? { rangeNote: mark(doc.rangeNote) } : {}),
-      })),
-      faqs: exam.faqs.map((item) => ({ ...item, answer: mark(item.answer) })),
-    };
-  }),
+    })),
+  })),
   ...examScaffolds,
 ].map((exam) => ({
   ...exam,

@@ -2,7 +2,7 @@ export const sizeEditorial = {
   "3-5x4-5-cm": [
     [
       "When to choose this portrait",
-      "Choose 3.5 × 4.5 cm when the application instructions explicitly request a photograph 35 mm wide and 45 mm high. This page prepares that rectangle; it does not establish which application cycle accepts it. A school admission form, recruitment attachment and printed identity photograph can have different requirements even when their photo boxes look alike. Read the instructions beside the actual upload field before selecting a preset. TODO(verify): confirm current Passport Seva uses of this size and any applicable digital KB range — https://www.passportindia.gov.in/ . There is no universal typical KB range that can safely be applied to every form requesting this physical size.",
+      "Choose 3.5 × 4.5 cm when the instructions request a photograph 35 mm wide and 45 mm high. School admission forms, recruitment applications and identity cards can have different requirements even when their photo boxes look alike. For Passport Seva, check the instructions for your service and applicant category before preparing a photo. If you need to upload a file, check the accepted format and KB range separately from the print dimensions.",
     ],
     [
       "Keep the head inside the crop",
@@ -16,7 +16,7 @@ export const sizeEditorial = {
   "2x2-5-cm": [
     [
       "A small photograph needs deliberate preparation",
-      "The 2 × 2.5 cm preset creates a compact 4:5 portrait. Use it for a small photograph box or digital attachment only when the receiving form explicitly asks for 20 × 25 mm. Do not select it merely because an application calls its attachment a passport-size photo: that phrase does not specify a single dimension. Institution-specific admission forms and identity-card instructions must be checked individually. TODO(verify): identify current SSC forms, if any, accepting this size and their minimum and maximum KB values — https://ssc.gov.in/ . Until that check is complete, no SSC acceptance claim or typical KB range is attached to this preset.",
+      "The 2 × 2.5 cm preset creates a compact 4:5 portrait. Use it when the form asks for a photograph 20 mm wide and 25 mm high. If an application only says ‘passport-size’, check its detailed instructions for the actual measurements. For SSC, read the notice for your examination before preparing a file. If the portal asks you to take a live photo, use its camera prompt. For a saved image, check the upload field for the permitted format and KB range.",
     ],
     [
       "Frame for a two-centimetre width",

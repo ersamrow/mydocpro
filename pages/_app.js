@@ -60,7 +60,7 @@ export default function App({ Component, pageProps }) {
   return (
     <LocaleProvider locale={locale}>
       <div id="app" data-clarity-mask="true">
-        {!pageProps.exam && <SiteScripts />}
+        <SiteScripts includeClarity={!pageProps.exam} />
         <Header id={pageProps.exam ? "exam-photo" : pageId} />
         <Component {...pageProps} />
         <Footer examLinks={pageProps.examLinks} pageId={pageId} />

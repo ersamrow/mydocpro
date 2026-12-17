@@ -24,6 +24,7 @@ import {
 } from "../src/processing.js";
 import { setImageDensity } from "../src/image-metadata.js";
 import { downloadName } from "../src/download-name.js";
+import { trackToolComplete, trackToolDownload } from "./analytics.js";
 import { cropBox } from "../src/image-geometry.js";
 import { resizeUnitPatch } from "../src/settings-ui.js";
 
@@ -219,6 +220,7 @@ export default function ImageStudio({ heading }) {
   const [outputFormat, setOutputFormat] = useState("keep");
   const [documentExport, setDocumentExport] = useState(null);
   const exportOptions = useRef(new WeakMap());
+  const lastDownloaded = useRef(null);
   const [downloadBlob, setDownloadBlob] = useState(null),
     downloadUrl = useObjectUrl(downloadBlob),
     [exportPending, setExportPending] = useState(false);
@@ -883,6 +885,15 @@ export default function ImageStudio({ heading }) {
               variant="primary"
               className="studio-download"
               href={downloadUrl}
+              onClick={(event) => {
+                // The editor auto-encodes previews, even on the initial upload.
+                if (event.defaultPrevented) return;
+                if (lastDownloaded.current !== downloadUrl) {
+                  lastDownloaded.current = downloadUrl;
+                  trackToolComplete("image-editor");
+                }
+                trackToolDownload(event, "image-editor");
+              }}
               download={downloadName(
                 filename,
                 `${(original?.name || "image").replace(/\.[^.]+$/, "")}_${documentExport ? "joined" : "edited"}.${extension}`,

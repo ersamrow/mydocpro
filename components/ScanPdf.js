@@ -9,6 +9,7 @@ import { useObjectUrl } from "./useObjectUrl.js";
 import { inspectFiles } from "../src/file-validation.js";
 import { size } from "../src/tool-settings.js";
 import { downloadName } from "../src/download-name.js";
+import { trackToolComplete, trackToolDownload } from "./analytics.js";
 import {
   applyFilter,
   detectDocumentQuad,
@@ -296,6 +297,7 @@ export default function ScanPdf({ heading }) {
       );
       if (!alive.current) return;
       setPdf(out);
+      if (out.size) trackToolComplete("scan-pdf");
       report("Your PDF is ready. Download it and check every page.");
     } catch (e) {
       report(e.message, true);
@@ -457,7 +459,13 @@ export default function ScanPdf({ heading }) {
             {pages.length} {pages.length === 1 ? "page" : "pages"}
           </span>
           {pdf && pdfUrl ? (
-            <Button as="a" variant="primary" href={pdfUrl} download={outName}>
+            <Button
+              as="a"
+              variant="primary"
+              href={pdfUrl}
+              download={outName}
+              onClick={(event) => trackToolDownload(event, "scan-pdf")}
+            >
               Download PDF ({size(pdf.size)})
             </Button>
           ) : (

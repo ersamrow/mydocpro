@@ -9,6 +9,7 @@ import styles from "./ExamDocumentTool.module.css";
 import Dropzone from "./Dropzone.js";
 import { useObjectUrl } from "./useObjectUrl.js";
 import { downloadName } from "../src/download-name.js";
+import { trackToolComplete, trackToolDownload } from "./analytics.js";
 
 const useFileUrl = useObjectUrl;
 
@@ -70,7 +71,10 @@ function ImagePreset({
         { fit, whitePaper },
         signal,
       );
-      if (!signal.aborted) setOutput(result);
+      if (!signal.aborted) {
+        setOutput(result);
+        if (result.blob.size) trackToolComplete("exam-photo");
+      }
     } catch (error) {
       if (!signal.aborted)
         setStatus(
@@ -249,6 +253,7 @@ function ImagePreset({
               as="a"
               variant="primary"
               href={outputUrl}
+              onClick={(event) => trackToolDownload(event, "exam-photo")}
               download={
                 doc.filename ||
                 downloadName(

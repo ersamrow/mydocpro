@@ -162,6 +162,13 @@ export const pageBodies = {
         </p>
         <h2>{"Advertising and analytics"}</h2>
         <p>
+          We count visits to individual exam guides and measure when a tool
+          prepares a result or you click a download link. These events identify
+          the tool used. They do not include filenames, file contents, form
+          entries or your tool settings. A download click does not tell us
+          whether you saved the file.
+        </p>
+        <p>
           {
             "This site uses Google Analytics to measure visits and page views. The AdSense loader is disabled in this release. If Google AdSense is enabled later, Google and third-party vendors may use cookies to serve and measure ads based on prior visits to this and other websites. Analytics may use cookies and collect browser, device and website activity information. Selected files and their contents are not sent to Analytics by the document tools; processing stays on your device. Learn more about "
           }

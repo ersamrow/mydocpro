@@ -17,6 +17,7 @@ import Link from "next/link";
 import { Icon } from "./Shared.js";
 import useToolSettings from "./useToolSettings.js";
 import ZipDownload from "./ZipDownload.js";
+import { trackToolComplete, trackToolDownload } from "./analytics.js";
 import { inspectFiles, throwIfCancelled } from "../src/file-validation.js";
 import { actionLabels } from "../src/ui-copy.js";
 import Settings from "./Settings.js";
@@ -53,7 +54,7 @@ const UpscSignaturePreset = dynamic(() => import("./UpscSignaturePreset.js"));
 
 const useResultUrl = useObjectUrl;
 
-function Download({ result }) {
+function Download({ result, onDownload }) {
   const { t } = useLocale();
   const url = useResultUrl(result.blob);
   const format =
@@ -75,6 +76,7 @@ function Download({ result }) {
       className="merge-bar-download"
       href={url}
       download={result.name}
+      onClick={onDownload}
       aria-label={t("Download {name}", { name: result.name })}
     >
       {t("Download {format} ↓", { format })}
@@ -105,19 +107,19 @@ function SelectedImagePreview({ file }) {
   ) : null;
 }
 
-function DownloadActions({ outputs }) {
+function DownloadActions({ outputs, onDownload }) {
   return (
     <div className="download-actions">
       {outputs.length > 1 ? (
-        <ZipDownload outputs={outputs} busy={false} />
+        <ZipDownload outputs={outputs} busy={false} onDownload={onDownload} />
       ) : (
-        <Download result={outputs[0]} />
+        <Download result={outputs[0]} onDownload={onDownload} />
       )}
     </div>
   );
 }
 
-function ResultPreview({ result }) {
+function ResultPreview({ result, onDownload }) {
   const { t } = useLocale();
   const image = [
     "image/jpeg",
@@ -155,6 +157,7 @@ function ResultPreview({ result }) {
           className="primary result-file-download"
           href={url}
           download={result.name}
+          onClick={onDownload}
           aria-label={t("Download {name}", { name: result.name })}
         >
           <span aria-hidden="true">↓</span> {t("Download")}
@@ -191,6 +194,7 @@ export default function Workspace({
   const { t, href } = useLocale();
   const [id, title] = tool,
     router = useRouter();
+  const onDownload = (event) => trackToolDownload(event, id);
   const directAnswer = !embedded && !metaOverride ? toolAnswers[id] : null;
   const [files, setFiles] = useState(initialFiles),
     [busy, setBusy] = useState(false),
@@ -450,6 +454,8 @@ export default function Workspace({
       }
       throwIfCancelled(signal);
       succeeded = true;
+      // Count one finished job, excluding partial batches and no-op compression.
+      if (alive.current && outputBytes > 0) trackToolComplete(id);
       if (alive.current)
         setStatus(
           note ||
@@ -1079,7 +1085,7 @@ export default function Workspace({
                   {t(busy ? "Processing…" : actionLabels[id] || "Save result")}
                 </Button>
                 {outputs.length > 0 && !busy && (
-                  <DownloadActions outputs={outputs} />
+                  <DownloadActions outputs={outputs} onDownload={onDownload} />
                 )}
                 {busy && (
                   <Button
@@ -1169,7 +1175,7 @@ export default function Workspace({
                 </p>
               )}
               {outputs.map((result, i) => (
-                <ResultPreview key={i} result={result} />
+                <ResultPreview key={i} result={result} onDownload={onDownload} />
               ))}
             </div>
           </div>

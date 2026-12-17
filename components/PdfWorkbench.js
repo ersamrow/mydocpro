@@ -5,6 +5,7 @@ import { useObjectUrl } from "./useObjectUrl.js";
 import { validateFiles } from "../src/tool-settings.js";
 import { inspectFiles } from "../src/file-validation.js";
 import { processPdf } from "../src/processing.js";
+import { trackToolComplete, trackToolDownload } from "./analytics.js";
 
 const values = { pages: "all", rotation: "0" };
 const noSettings = () => {};
@@ -76,6 +77,7 @@ export default function PdfWorkbench({
     setResult(null);
     abort.current = new AbortController();
     try {
+      let output;
       await processPdf(
         "pdf-workbench",
         files,
@@ -85,14 +87,17 @@ export default function PdfWorkbench({
           signal: abort.current.signal,
           onStatus: (s) => alive.current && setStatus(s),
           onOutput: (b) => {
-            if (alive.current) setResult(b);
+            output = b;
           },
         },
       );
-      if (alive.current)
+      if (alive.current && !abort.current.signal.aborted && output?.size) {
+        setResult(output);
+        trackToolComplete("pdf-toolkit");
         setStatus(
           `${selected.length} selected pages ready to download in the order shown.`,
         );
+      }
     } catch (e) {
       if (alive.current)
         setStatus(
@@ -227,6 +232,7 @@ export default function PdfWorkbench({
               variant="primary"
               href={url}
               download="edited-pages.pdf"
+              onClick={(event) => trackToolDownload(event, "pdf-toolkit")}
             >
               Download PDF – free
             </Button>

@@ -11,6 +11,7 @@ import { pdfRenderer } from "../src/processing.js";
 import { inspectFiles } from "../src/file-validation.js";
 import { validateFiles, size } from "../src/tool-settings.js";
 import { downloadName } from "../src/download-name.js";
+import { trackToolComplete, trackToolDownload } from "./analytics.js";
 import {
   exportSignedPdf,
   keyOutPaper,
@@ -599,6 +600,7 @@ export default function SignPdf({ heading }) {
       const out = await exportSignedPdf(file, items, mine.signal);
       if (!alive.current || mine.signal.aborted) return;
       setBlob(out);
+      if (out.size) trackToolComplete("sign-pdf");
       report("Your signed PDF is ready. Download it and check every page.");
     } catch (e) {
       if (e.name !== "AbortError") report(e.message, true);
@@ -719,7 +721,13 @@ export default function SignPdf({ heading }) {
                 : "Nothing placed yet"}
             </span>
             {blob && url ? (
-              <Button as="a" variant="primary" href={url} download={outName}>
+              <Button
+                as="a"
+                variant="primary"
+                href={url}
+                download={outName}
+                onClick={(event) => trackToolDownload(event, "sign-pdf")}
+              >
                 Download signed PDF ({size(blob.size)})
               </Button>
             ) : (

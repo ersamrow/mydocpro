@@ -1,29 +1,7 @@
 import { useEffect } from "react";
-import { loadAnalyticsWorker } from "./analytics-worker.js";
+import { isProductionSite, loadAnalytics } from "./analytics.js";
 
-const measurementId = "G-YZZFKYVDF4";
 const clarityProjectId = "zk587fqpuf";
-
-function loadAnalytics() {
-  if (document.getElementById("mydocpro-analytics-loader")) return;
-  window.dataLayer ??= [];
-  window.gtag ??= function () {
-    window.dataLayer.push(arguments);
-  };
-  window.gtag("js", new Date());
-  window.gtag("config", measurementId);
-
-  const tag = document.createElement("script");
-  tag.id = "mydocpro-analytics-loader";
-  tag.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
-  tag.async = true;
-  if (!window.isSecureContext || !navigator.serviceWorker || !window.Worker) {
-    document.head.appendChild(tag);
-    return;
-  }
-
-  loadAnalyticsWorker(tag);
-}
 
 function loadClarity() {
   if (document.getElementById("mydocpro-clarity-loader")) return;
@@ -43,11 +21,10 @@ function loadClarity() {
   document.head.appendChild(script);
 }
 
-export default function SiteScripts() {
+export default function SiteScripts({ includeClarity }) {
   useEffect(() => {
-    const production = ["mydocpro.co.in", "www.mydocpro.co.in"].includes(
-      window.location.hostname,
-    );
+    if (!isProductionSite()) return;
+    const tasks = includeClarity ? [loadAnalytics, loadClarity] : [loadAnalytics];
     let pending = [];
     function cancel() {
       for (const id of pending) {
@@ -58,13 +35,8 @@ export default function SiteScripts() {
     }
     function schedule() {
       cancel();
-      if (
-        !production ||
-        !navigator.onLine ||
-        document.readyState !== "complete"
-      )
-        return;
-      for (const task of [loadAnalytics, loadClarity]) {
+      if (!navigator.onLine || document.readyState !== "complete") return;
+      for (const task of tasks) {
         pending.push(
           window.requestIdleCallback
             ? window.requestIdleCallback(task, { timeout: 1500 })
@@ -82,6 +54,6 @@ export default function SiteScripts() {
       window.removeEventListener("online", schedule);
       window.removeEventListener("offline", cancel);
     };
-  }, []);
+  }, [includeClarity]);
   return null;
 }

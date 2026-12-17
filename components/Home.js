@@ -182,30 +182,40 @@ export default function Home({ heading, cards, examLinks }) {
           <h2>Choose a tool for your application documents</h2>
           <ul>
             <li>
-              <Link href="/resize-image">Resize a photo in cm and KB</Link>: set
-              dimensions, DPI and a maximum file size together. For a specific
-              shape, open the{" "}
+              <Link href="/cm-to-pixels">Convert cm to pixels</Link> at the DPI
+              on your form, then{" "}
+              <Link href="/resize-image">
+                resize the photo to fit a KB limit
+              </Link>
+              . For a 35 × 45 mm portrait, start with the{" "}
               <Link href="/resize-image/3-5x4-5-cm" prefetch={false}>
                 3.5 × 4.5 cm photo preset
               </Link>{" "}
               and check your form’s requirements.
             </li>
             <li>
-              <Link href="/merge-pdf">
-                Merge PDFs and images without uploading
-              </Link>
-              : arrange applications, certificates and photos into one PDF, then
-              check the page order before submitting.
+              Use the <Link href="/scan-pdf">online document scanner</Link> to
+              turn paper certificates into a PDF. If the pages are out of order,{" "}
+              <Link href="/organize-pdf">rearrange or rotate PDF pages</Link>{" "}
+              before submitting.
+            </li>
+            <li>
+              <Link href="/merge-pdf">Combine PDFs and images</Link> when the
+              form allows one attachment. Check page order and file size before
+              uploading the final copy.
             </li>
             <li>
               <Link href="/join-images">
                 Join Aadhaar front and back for A4 printing
-              </Link>
-              : choose the matching preset and A4 output, then adjust white
-              space and placement before downloading. Use non-sensitive samples
-              when sharing examples or reporting a problem.
+              </Link>{" "}
+              with the matching preset. Adjust the margins and check that both
+              sides are readable.
             </li>
           </ul>
+          <p>
+            For other applications, browse the{" "}
+            <Link href="/exam-photo">photo presets and upload checklists</Link>.
+          </p>
         </Card>
         <div className="trust">
           <span className="tool-icon">

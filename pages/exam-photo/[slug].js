@@ -7,7 +7,9 @@ export default function ExamPage({ exam, examLinks }) {
     <ExamLanding
       key={exam.slug}
       exam={exam}
-      relatedExams={examLinks.filter(({ slug }) => slug !== exam.slug)}
+      relatedExams={examLinks.filter(
+        ({ slug, checklistOnly }) => !checklistOnly && slug !== exam.slug,
+      )}
     />
   );
 }

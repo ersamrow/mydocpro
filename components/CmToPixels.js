@@ -20,6 +20,7 @@ const concise = (value) =>
   Number(value.toFixed(4)).toLocaleString("en-IN", {
     maximumFractionDigits: 4,
   });
+const isPositive = (value) => Number.isFinite(value) && value > 0;
 
 export default function CmToPixels() {
   const { locale, href } = useLocale();
@@ -32,23 +33,24 @@ export default function CmToPixels() {
       );
   const [direction, setDirection] = useState("to-pixels");
   const [unit, setUnit] = useState("cm");
-  const [amount, setAmount] = useState("3.5");
+  const [width, setWidth] = useState("3.5");
+  const [height, setHeight] = useState("");
   const [dpi, setDpi] = useState("300");
-  const value = Number(amount),
-    density = Number(dpi);
-  const converted =
-    direction === "to-pixels"
-      ? (value / units[unit].perInch) * density
-      : (value / density) * units[unit].perInch;
+  const toPixels = direction === "to-pixels";
+  const physicalUnit = unit === "inch" ? copy("inches", "इंच") : unit;
+  const inputUnit = toPixels ? physicalUnit : copy("pixels", "पिक्सेल");
+  const density = Number(dpi);
+  const validWidth = isPositive(Number(width));
+  const validHeight = height === "" || isPositive(Number(height));
+  const validDpi = isPositive(density);
+  const dimensions = height === "" ? [width] : [width, height];
+  const results = dimensions.map((value) =>
+    toPixels
+      ? Math.round((Number(value) / units[unit].perInch) * density)
+      : (Number(value) / density) * units[unit].perInch,
+  );
   const valid =
-    amount.trim() !== "" &&
-    dpi.trim() !== "" &&
-    value > 0 &&
-    density > 0 &&
-    Number.isFinite(converted) &&
-    Number.isFinite(value) &&
-    Number.isFinite(density);
-  const result = direction === "to-pixels" ? Math.round(converted) : converted;
+    validWidth && validHeight && validDpi && results.every(Number.isFinite);
 
   return (
     <ToolLayout className={styles.page}>
@@ -58,9 +60,7 @@ export default function CmToPixels() {
           {copy("All tools", "सभी टूल")}
         </Button>
         <h1>
-          {hi
-            ? hindiPageCopy["cm-to-pixels"].name
-            : "CM to Pixels Converter – Free"}
+          {hi ? hindiPageCopy["cm-to-pixels"].name : "CM to Pixels Converter"}
         </h1>
         <p className="intro">
           {copy(
@@ -72,8 +72,14 @@ export default function CmToPixels() {
       </div>
       <Card aria-labelledby="conversion-heading">
         <h2 id="conversion-heading">
-          {copy("Calculate a dimension", "एक माप की गणना करें")}
+          {copy("Convert dimensions", "माप बदलें")}
         </h2>
+        <p id="conversion-help">
+          {copy(
+            "For one measurement, enter a width and leave the height blank. For a photo, enter both dimensions and choose the DPI you need.",
+            "एक माप के लिए केवल चौड़ाई भरें और ऊँचाई खाली छोड़ दें। फोटो के लिए चौड़ाई और ऊँचाई दोनों भरें और ज़रूरी DPI चुनें।",
+          )}
+        </p>
         <div className={styles.fields}>
           <label htmlFor="conversion-direction">
             {copy("Conversion", "किसमें बदलना है")}
@@ -104,22 +110,36 @@ export default function CmToPixels() {
               ))}
             </select>
           </label>
+        </div>
+        <div className={`${styles.fields} ${styles.dimensions}`}>
           <label htmlFor="conversion-amount">
-            {direction === "to-pixels"
-              ? hi
-                ? `माप (${unit === "inch" ? "इंच" : unit})`
-                : `Size (${unit === "inch" ? "inches" : unit})`
-              : copy("Size (pixels)", "माप (पिक्सेल)")}
+            {copy("Width", "चौड़ाई")} ({inputUnit})
             <input
               id="conversion-amount"
               type="number"
               min="0"
               step="any"
               inputMode="decimal"
-              value={amount}
-              onChange={(event) => setAmount(event.target.value)}
-              aria-describedby="conversion-result"
-              aria-invalid={!valid}
+              required
+              value={width}
+              onChange={(event) => setWidth(event.target.value)}
+              aria-describedby="conversion-help conversion-result"
+              aria-invalid={!validWidth}
+            />
+          </label>
+          <label htmlFor="conversion-height">
+            {copy("Height", "ऊँचाई")} ({inputUnit},{" "}
+            {copy("optional", "वैकल्पिक")})
+            <input
+              id="conversion-height"
+              type="number"
+              min="0"
+              step="any"
+              inputMode="decimal"
+              value={height}
+              onChange={(event) => setHeight(event.target.value)}
+              aria-describedby="conversion-help conversion-result"
+              aria-invalid={!validHeight}
             />
           </label>
           <label htmlFor="conversion-dpi">
@@ -130,10 +150,11 @@ export default function CmToPixels() {
               min="0"
               step="any"
               inputMode="decimal"
+              required
               value={dpi}
               onChange={(event) => setDpi(event.target.value)}
               aria-describedby="conversion-result"
-              aria-invalid={!valid}
+              aria-invalid={!validDpi}
             />
           </label>
         </div>
@@ -147,19 +168,15 @@ export default function CmToPixels() {
           {valid ? (
             <>
               <strong>
-                {concise(result)}{" "}
-                {direction === "to-pixels"
-                  ? copy("px", "पिक्सेल")
-                  : unit === "inch"
-                    ? copy("inches", "इंच")
-                    : unit}
+                {results.map(concise).join(" × ")}{" "}
+                {toPixels ? copy("px", "पिक्सेल") : physicalUnit}
               </strong>
               <span>
                 {" "}
                 {hi
                   ? `${concise(density)} DPI पर`
                   : `at ${concise(density)} DPI`}
-                {direction === "to-pixels"
+                {toPixels
                   ? copy(
                       " · rounded to the nearest pixel",
                       " · निकटतम पूरे पिक्सेल तक",
@@ -173,16 +190,16 @@ export default function CmToPixels() {
           ) : (
             <span>
               {copy(
-                "Enter a positive, finite size and DPI to calculate the result.",
-                "गणना के लिए शून्य से बड़ा माप और DPI भरें। संख्याएँ गणना की सीमा में होनी चाहिए।",
+                "Enter a width and DPI greater than zero. Leave height blank or enter a positive value.",
+                "चौड़ाई और DPI शून्य से अधिक रखें। ऊँचाई खाली छोड़ें या शून्य से बड़ा माप भरें।",
               )}
             </span>
           )}
         </div>
         <p>
           {copy(
-            "For an image with width and height, calculate each dimension separately. DPI changes this conversion; it does not add detail to your source photo.",
-            "फोटो की चौड़ाई और ऊँचाई की गणना अलग-अलग करें। DPI बदलने से इस गणना का परिणाम बदलता है, लेकिन मूल फोटो में नया विवरण नहीं जुड़ता।",
+            "Changing the DPI changes the calculated dimensions. Your original photo stays the same.",
+            "DPI बदलने से गणना का परिणाम बदलता है। मूल फोटो में कोई बदलाव नहीं होता।",
           )}
         </p>
         <p>
@@ -215,14 +232,14 @@ export default function CmToPixels() {
       >
         <h2 id="conversion-table-heading">
           {copy(
-            "Common photo dimensions at 300 DPI",
-            "300 DPI पर फोटो के आम आकार",
+            "Photo sizes in pixels at 200 and 300 DPI",
+            "200 और 300 DPI पर फोटो के आम आकार पिक्सेल में",
           )}
         </h2>
         <p>
           {copy(
-            "Each size links to a pre-filled resizer. These are dimensional references; check the destination’s current photo and file-size requirements.",
-            "हर आकार से उसी माप वाला रीसाइज़र खुलता है। ये माप के संदर्भ हैं; आवेदन में फोटो के माप और फ़ाइल आकार की वर्तमान शर्तें जाँचें।",
+            "Select a size to open the photo resizer at 300 DPI. If your form asks for 200 DPI, change the DPI in the resizer before saving.",
+            "आकार चुनने पर रीसाइज़र 300 DPI पर खुलेगा। अगर फ़ॉर्म में 200 DPI चाहिए, तो सेव करने से पहले रीसाइज़र में DPI बदलें।",
           )}
         </p>
         <div
@@ -245,9 +262,8 @@ export default function CmToPixels() {
               <tr>
                 <th scope="col">{copy("Size in cm", "cm में माप")}</th>
                 <th scope="col">{copy("Size in mm", "mm में माप")}</th>
-                <th scope="col">
-                  {copy("Pixels at 300 DPI", "300 DPI पर पिक्सेल")}
-                </th>
+                <th scope="col">200 DPI</th>
+                <th scope="col">300 DPI</th>
               </tr>
             </thead>
             <tbody>
@@ -263,6 +279,9 @@ export default function CmToPixels() {
                     {Number((size.height * 10).toFixed(4))} mm
                   </td>
                   <td>
+                    {sizePixels(size, 200).join(" × ")} {copy("px", "पिक्सेल")}
+                  </td>
+                  <td>
                     {sizePixels(size, 300).join(" × ")} {copy("px", "पिक्सेल")}
                   </td>
                 </tr>
@@ -270,6 +289,18 @@ export default function CmToPixels() {
             </tbody>
           </table>
         </div>
+        <h3>
+          {copy(
+            "10 × 15 cm and 13 × 18 cm in pixels",
+            "10 × 15 cm और 13 × 18 cm का माप पिक्सेल में",
+          )}
+        </h3>
+        <p>
+          {copy(
+            "A 10 × 15 cm photo is 1,181 × 1,772 pixels at 300 DPI or 591 × 886 at 150 DPI. A 13 × 18 cm print needs 1,535 × 2,126 pixels at 300 DPI or 768 × 1,063 at 150 DPI. For a landscape print, swap the width and height.",
+            "10 × 15 cm की फोटो 300 DPI पर 1,181 × 1,772 और 150 DPI पर 591 × 886 पिक्सेल की होती है। 13 × 18 cm के प्रिंट के लिए 300 DPI पर 1,535 × 2,126 और 150 DPI पर 768 × 1,063 पिक्सेल चाहिए। आड़े प्रिंट के लिए चौड़ाई और ऊँचाई आपस में बदलें।",
+          )}
+        </p>
         <h3>{copy("How the conversion works", "गणना कैसे होती है")}</h3>
         <p>
           {copy(

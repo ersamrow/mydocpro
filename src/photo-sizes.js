@@ -96,6 +96,12 @@ export const resizeFaqs = [
     "How many pixels is a 3.5 × 4.5 cm photo?",
     "At 300 DPI it is 413 × 531 pixels; at 200 DPI it is 276 × 354 pixels. Pixels are rounded from centimetres ÷ 2.54 × DPI.",
   ],
+  ...photoSizes
+    .filter(({ slug }) => ["2x4-5-cm", "2-5x3-5-cm"].includes(slug))
+    .map((size) => [
+      `What is ${size.label} in pixels at 200 or 300 DPI?`,
+      `Use ${sizePixels(size, 200).join(" × ")} pixels at 200 DPI or ${sizePixels(size, 300).join(" × ")} pixels at 300 DPI. ${size.framing}`,
+    ]),
   [
     "Can I set dimensions and a KB limit together?",
     "Yes. Set dimensions and DPI, then enter Max size (KB, optional). Exact pixel dimensions stay fixed. If the selected format cannot meet the limit, the resizer reports an error.",

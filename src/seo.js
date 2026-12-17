@@ -20,8 +20,8 @@ export const toolSearch = {
     "Choose a photo size limit for an online form or enter a custom maximum in KB. Compress in your browser and download a JPG without uploading your photo.",
   ],
   "resize-image": [
-    "Resize Image in CM & Pixels with a KB Limit",
-    "Set exact photo width and height in pixels, cm or mm with an optional KB limit for online forms. Choose DPI, preview and download free without uploading.",
+    "Resize Image in CM, MM or Pixels with a KB Limit",
+    "Set photo width, height, DPI and a maximum size in KB. Try 2.5 × 3.5 cm or 2 × 4.5 cm, or enter your own dimensions. Preview and download free on your device.",
   ],
   "convert-image": [
     "Convert JPG, PNG and WebP Images Online Free",
@@ -64,8 +64,8 @@ export const toolSearch = {
     "Convert PDF to JPG online free. Select pages and DPI, preview the results and download separate images or a ZIP. PNG and WebP available; no upload needed.",
   ],
   "organize-pdf": [
-    "Organize PDF Free – Reorder, Rotate, Delete",
-    "Rearrange, rotate or remove pages from a PDF online for free. Check the new page order in the preview and download the document without an upload or account.",
+    "Free PDF Organizer – Reorder, Rotate & Delete Pages",
+    "Rearrange PDF pages with thumbnails or type the order you want. Rotate sideways scans, remove blank pages and save a new PDF without uploading your file.",
   ],
   "name-date": [
     "Add Name and Date Below Photo for Online Forms",
@@ -76,8 +76,8 @@ export const toolSearch = {
     "Put Aadhaar front and back images on one A4 PDF page with white space. Or join 2–6 images as JPG. Adjust margins and download without uploading your files.",
   ],
   "scan-pdf": [
-    "Scan Documents to PDF Online Free – Camera Scanner",
-    "Scan paper documents to PDF free: photograph pages, straighten and clean them, then download one PDF. Works on your phone and never uploads your photos.",
+    "Free Online Document Scanner – Scan to PDF",
+    "Scan up to 20 pages with your phone camera or choose existing photos. Adjust corners, clean up shadows and save one PDF without uploading your documents.",
   ],
   "sign-pdf": [
     "Sign PDF Online Free – Add Signature, Text & Date",
@@ -97,9 +97,9 @@ export function pageSeo(id = "") {
   const page =
     id === "cm-to-pixels"
       ? {
-          title: "CM to Pixels Converter – Free",
+          title: "CM to Pixels Converter – Width, Height & DPI",
           description:
-            "Convert cm, mm or inches to pixels and pixels to physical sizes at your chosen DPI. Check common photo size tables and open a pre-filled image resizer free.",
+            "Convert cm to px for one measurement or a photo’s width and height together. Choose a DPI, check common photo sizes or convert pixels back to centimetres.",
         }
       : Object.hasOwn(sitePages, id)
         ? sitePages[id]
@@ -211,14 +211,6 @@ export function pageSeo(id = "") {
           : []),
       ]
     : [];
-  if (known && !graph.some((item) => item["@type"] === "BreadcrumbList"))
-    graph.push({
-      "@type": "BreadcrumbList",
-      "@id": url + "#breadcrumb",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "MyDocPro", item: url },
-      ],
-    });
   return {
     name,
     title:

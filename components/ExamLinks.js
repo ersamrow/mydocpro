@@ -1,7 +1,32 @@
 import { useLocale } from "./Locale.js";
-export default function ExamLinks({ exams, footer = false }) {
+export default function ExamLinks({
+  exams,
+  footer = false,
+  checklists = false,
+}) {
   const { locale, t } = useLocale();
-  if (!exams?.length) return null;
+  const links = exams?.filter((exam) => exam.checklistOnly === checklists);
+  if (!links?.length) return null;
+  if (checklists)
+    return (
+      <nav
+        className="exam-links exam-links-footer"
+        aria-label="Upload checklists"
+      >
+        <h2>More application checklists</h2>
+        <p>
+          These pages link to the official instructions. Use the dimensions in
+          your notice to set up the resizer manually.
+        </p>
+        <ul>
+          {links.map(({ slug, shortName }) => (
+            <li key={slug}>
+              <a href={"/exam-photo/" + slug}>{shortName}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    );
   const heading =
     t(footer ? "Exam photo and signature tools" : "Choose your exam") +
     (locale === "hi" ? " (English)" : "");
@@ -14,7 +39,7 @@ export default function ExamLinks({ exams, footer = false }) {
     >
       <h2>{heading}</h2>
       <ul>
-        {exams.map(({ slug, shortName, description }) => (
+        {links.map(({ slug, shortName, description }) => (
           <li key={slug}>
             <a href={"/exam-photo/" + slug}>
               {footer ? (

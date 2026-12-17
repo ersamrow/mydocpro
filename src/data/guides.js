@@ -65,10 +65,15 @@ export const articles = [
   },
   {
     slug: "photo-vs-signature",
-    title: "Photo vs signature upload rules: what is usually different",
+    title: "Photo and Signature Uploads – Size, Format and Clarity",
     updated: "2026-12-17",
     description:
       "Prepare portraits and handwritten signatures as separate documents, preserving facial detail and complete pen strokes.",
+    shortcuts: [
+      ["/exam-photo/ssc", "SSC signature resizer"],
+      ["/exam-photo/ibps", "IBPS photo and signature sizes"],
+      ["/exam-photo/upsc", "UPSC photo and signature guide"],
+    ],
     tools: ["signature", "resize-image", "exam-photo"],
     exams: ["upsc", "ibps"],
     sections: [
@@ -96,6 +101,10 @@ export const articles = [
     updated: "2026-12-17",
     description:
       "Convert physical dimensions into pixels and distinguish image resolution, print density and encoded file size.",
+    shortcuts: [
+      ["/cm-to-pixels", "Convert cm to pixels at your DPI"],
+      ["/resize-image", "Resize an image in cm and KB"],
+    ],
     tools: ["cm-to-pixels", "resize-image", "passport-sheet"],
     exams: ["neet-ug"],
     sections: [
@@ -150,6 +159,10 @@ export const articles = [
     updated: "2026-12-17",
     description:
       "Build an ordered document bundle, reduce unnecessary image data and check pages, text and file size before uploading.",
+    shortcuts: [
+      ["/scan-pdf", "Scan paper documents to PDF"],
+      ["/organize-pdf", "Reorder or remove PDF pages"],
+    ],
     tools: ["merge-pdf", "compress-pdf", "split-pdf"],
     exams: ["rrb-ntpc"],
     sections: [
@@ -173,17 +186,27 @@ export const articles = [
   },
   {
     slug: "passport-photo-india",
-    title:
-      "Passport-size photo in India: dimensions, background and printing at home",
+    title: "Passport Photo Size in India – Dimensions and Printing",
     updated: "2026-12-17",
     description:
-      "Choose dimensions from the receiving instructions, prepare a clean portrait and test a photo sheet at actual print size.",
+      "Check the photo size your form asks for, convert mm to pixels and print at actual size. Learn when to use a single JPG or a sheet of passport photos.",
+    shortcuts: [
+      [
+        "/resize-image/3-5x4-5-cm",
+        "Resize to 35 × 45 mm if your form asks for it",
+      ],
+      ["/passport-sheet", "Arrange a 4 × 6 inch or A4 print sheet"],
+    ],
     tools: ["passport-sheet", "resize-image", "white-background"],
     exams: ["passport", "neet-ug"],
     sections: [
       [
-        "Start with the destination",
+        "Which passport photo size does your form require?",
         "The term ‘passport-size’ can mean different things on a school form, an exam application and a passport application. For Passport Seva, check the current instructions for your service and applicant category to see whether staff take the photo at your appointment or you need to supply one. If you need a print or a digital file, confirm its dimensions, background and head framing before cropping. Choose a preset only when it matches those instructions.",
+      ],
+      [
+        "Convert a 35 × 45 mm photo to pixels",
+        "If the form asks for 35 × 45 mm, set the width to 3.5 cm and the height to 4.5 cm. At 300 DPI that gives 413 × 531 pixels. At 200 DPI it gives 276 × 354 pixels. To check the width yourself, divide 35 by 25.4 to get inches, multiply by the requested DPI and round once. If your form gives pixel dimensions directly, enter those in the resizer. For a print, measure the finished photo after trimming.",
       ],
       [
         "Get the portrait right first",

@@ -24,6 +24,10 @@ export const homeFaqs = [
 
 export const calculatorFaqs = [
   [
+    "How many pixels are in 1 cm?",
+    "One centimetre is about 38 px at 96 DPI, 79 px at 200 DPI and 118 px at 300 DPI. For a longer measurement, convert the full length first and round once. For example, 2 cm at 200 DPI rounds to 157 px, even though doubling 79 gives 158.",
+  ],
+  [
     "How do I convert centimetres to pixels?",
     "Multiply centimetres by DPI and divide by 2.54. For example, 3.5 cm at 300 DPI is approximately 413 pixels. For millimetres divide by 25.4; for inches multiply directly by DPI. Pixel answers are rounded to whole pixels.",
   ],
@@ -207,6 +211,10 @@ const extraFaqs = {
     ],
   ],
   "scan-pdf": [
+    [
+      "How do I turn a JPG into a scanned PDF?",
+      "Select Choose pictures and open the JPG. Drag the four corners onto the edges of the paper to straighten it. Try Enhanced for text, or Original if a faint stamp disappears. Select Create PDF, then Download PDF. The result is an image of the page, so the text cannot be selected.",
+    ],
     [
       "Are my document photos uploaded?",
       "No. Page detection, straightening, cleanup and PDF creation all run in your browser, so your photos stay on your device.",

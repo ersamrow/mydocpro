@@ -23,15 +23,18 @@ const documentLabels = {
   declaration: "Declaration",
   certificate: "Travel certificate",
 };
-export const examLinks = exams.map(({ slug, shortName, documents }) => ({
-  slug,
-  shortName,
-  description: documents.length
-    ? documents
-        .map(({ type, label }) => documentLabels[type] || label)
-        .join(" · ")
-    : "Upload checklist",
-}));
+export const examLinks = exams.map(
+  ({ slug, shortName, documents, scaffold }) => ({
+    slug,
+    shortName,
+    checklistOnly: Boolean(scaffold),
+    description: documents.length
+      ? documents
+          .map(({ type, label }) => documentLabels[type] || label)
+          .join(" · ")
+      : "Upload checklist",
+  }),
+);
 export const routeIds = [
   ...standardRouteIds,
   "guides",

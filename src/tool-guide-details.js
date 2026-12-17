@@ -30,7 +30,7 @@ export const guideDetails = {
     ],
     checks:
       "Inspect the downloaded crop for clipped hair, shoulders, text or signature strokes. Confirm it is upright and has enough pixels for its destination; a crop ratio alone does not set a physical print size.",
-    related: ["resize-image", "exam-photo", "white-background"],
+    related: ["resize-image", "image-editor", "white-background"],
   },
   "merge-pdf": {
     steps: [
@@ -74,7 +74,7 @@ export const guideDetails = {
     ],
     checks:
       "Check that the downloaded PDF has one page per selected image, in the intended order. Zoom in on receipt totals, dates and small print, and check for excessive blank margins or sideways pages.",
-    related: ["crop-image", "compress-image", "merge-pdf"],
+    related: ["scan-pdf", "organize-pdf", "merge-pdf"],
   },
   "exam-photo": {
     steps: [
@@ -96,7 +96,7 @@ export const guideDetails = {
     ],
     checks:
       "Compare the download with the original at full size. Check thin strokes, dots and faint ink for accidental removal; the cleaned background is white, not transparent.",
-    related: ["crop-image", "resize-image", "join-images"],
+    related: ["crop-image", "resize-image", "sign-pdf"],
   },
   "passport-sheet": {
     steps: [
@@ -129,7 +129,7 @@ export const guideDetails = {
     ],
     checks:
       "Open the downloaded PDF and confirm its page count, reading order and orientation. If you omitted pages, verify the intended pages are absent and that no required cover or attachment was removed.",
-    related: ["split-pdf", "merge-pdf", "pdf-to-image"],
+    related: ["pdf-toolkit", "compress-pdf", "pdf-to-image"],
   },
   "name-date": {
     steps: [
@@ -162,7 +162,7 @@ export const guideDetails = {
     ],
     checks:
       "Open the PDF and zoom in on each page. Confirm no edges are cut off, the text is sharp, and the pages are in the right order and the right way up. Compress it afterwards if the receiving form has a size limit.",
-    related: ["compress-pdf", "merge-pdf", "jpg-to-pdf"],
+    related: ["compress-pdf", "organize-pdf", "sign-pdf"],
   },
   "sign-pdf": {
     steps: [
@@ -195,6 +195,6 @@ export const guideDetails = {
     ],
     checks:
       "Compare the downloaded image with the original, especially pale clothing, skin highlights and light ink. Check for remaining shadows and erased details; the tool whitens pixels and does not create a transparent cutout.",
-    related: ["crop-image", "signature", "exam-photo"],
+    related: ["remove-background", "signature", "exam-photo"],
   },
 };

@@ -15,6 +15,12 @@ const relatedLabels = {
   "jpg-to-pdf": "Convert JPG photos into one PDF",
   "pdf-to-image": "Convert PDF pages to JPG images",
   "split-pdf": "Split PDF pages or extract a page range",
+  "scan-pdf": "Scan paper documents to PDF with your camera",
+  "organize-pdf": "Reorder, rotate or delete PDF pages",
+  "sign-pdf": "Fill in and sign a PDF",
+  "pdf-toolkit": "Merge, organize and compress files in the PDF toolkit",
+  "remove-background": "Remove a busy background from a portrait",
+  "image-editor": "Crop, adjust and resize in the photo editor",
   "passport-sheet": "Make passport size photo sheets for printing",
 };
 export default function ToolGuide({ id }) {
@@ -175,9 +181,27 @@ export default function ToolGuide({ id }) {
         <p>
           A scanned PDF is often large because each page is a photo. You can{" "}
           <Link href="/split-pdf">split off only the pages you need</Link>{" "}
-          first, or <Link href="/scan-pdf">rescan at a lower quality</Link> if
-          compression cannot reach your target.
+          first. For a text-only document, try{" "}
+          <Link href="/scan-pdf">scanning in black and white</Link> and check
+          that every line remains legible.
         </p>
+      )}
+      {id === "scan-pdf" && (
+        <>
+          <h3>Should I scan a photo or convert it to PDF?</h3>
+          <p>
+            If the page looks wider at one end or you can see the desk around
+            it, use the scanner to line up the four corners. If you already have
+            straight, cropped images,{" "}
+            <Link href="/jpg-to-pdf">combine the photos into a PDF</Link>{" "}
+            without adjusting each page.
+          </p>
+          <p>
+            For a form with a faint signature, zoom in on the preview and
+            compare Enhanced with Original. Check the signature and the smallest
+            text again in the saved PDF before you send it.
+          </p>
+        </>
       )}
       {id === "jpg-to-pdf" && (
         <p>
@@ -242,12 +266,19 @@ export default function ToolGuide({ id }) {
           </li>
         ))}
       </ul>
-      <p>
-        Preparing an application? See the{" "}
-        <Link href="/exam-photo/neet-ug">NEET UG</Link> and{" "}
-        <Link href="/exam-photo/upsc">UPSC</Link> checklists and confirm the
-        current official notice.
-      </p>
+      {tool[3] !== "pdf" && (
+        <p>
+          Preparing an application? Check the{" "}
+          <Link href="/exam-photo/neet-ug">
+            NEET UG photo and signature sizes
+          </Link>{" "}
+          or the{" "}
+          <Link href="/exam-photo/upsc">
+            UPSC photo and signature requirements
+          </Link>{" "}
+          against your current notice.
+        </p>
+      )}
       <h3>Related tools</h3>
       <ul className="related-tools">
         {related.map((t) => (

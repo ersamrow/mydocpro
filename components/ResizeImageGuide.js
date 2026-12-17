@@ -88,17 +88,14 @@ export default function ResizeImageGuide() {
         output does not include this print-density metadata. Increasing DPI
         cannot restore missing detail from a blurry source.
       </p>
-      <h3>How do I resize a photo in cm and KB together?</h3>
+      <h3>What if my photo still exceeds the KB limit?</h3>
       <p>
-        Width and height control dimensions; KB measures file size. Format and
-        image detail also affect file size. Set your dimensions and DPI first,
-        then enter the maximum allowed KB in Max size (KB, optional). For
-        example, 3.5 × 4.5 cm at 300 DPI with a 50 KB maximum requests a 413 ×
-        531 pixel image within that limit. The resizer preserves those exact
-        pixel dimensions while adjusting compression. If it cannot meet the
-        limit, it reports an error instead of shrinking the image. Try JPG or
-        WebP if the destination accepts it, or a larger permitted limit. PNG is
-        lossless and may not fit a small KB target.
+        If the form specifies exact pixel dimensions, keep them fixed and try
+        JPG or WebP if the form accepts it. A PNG with many colours can exceed a
+        small limit. If the form only sets a maximum file size, you can{" "}
+        <Link href="/compress-image">compress the image to a KB limit</Link> and
+        allow the pixel dimensions to shrink. Check that small details remain
+        readable in the final file.
       </p>
       <p>
         Check the downloaded dimensions, size and framing against the receiving

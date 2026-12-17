@@ -317,8 +317,9 @@ export default function ScanPdf({ heading }) {
         </Button>
         <h1>{heading}</h1>
         <p className="intro">
-          Photograph paper documents and turn them into a clean, flat PDF. The
-          photos are processed in your browser and never uploaded.
+          Use your camera or choose existing photos. Straighten each page,
+          adjust shadows and save up to {MAX_SCAN_PAGES} pages in one PDF.
+          Your photos stay on your device.
         </p>
         <TrustBadges toolId="scan-pdf" />
       </div>

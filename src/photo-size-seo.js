@@ -2,10 +2,9 @@ import { pageSeo, siteOrigin } from "./seo.js";
 import { sizePixels, sizeFaqs, faqSchema } from "./photo-sizes.js";
 export function photoSizeSeo(size) {
   const base = pageSeo("resize-image");
-  const pixels = sizePixels(size).join(" × ");
-  const name = `Resize Photo to ${size.label} (${pixels} px) – Free`;
+  const name = `${size.label} Photo Resizer`;
   const url = `${siteOrigin}/resize-image/${size.slug}`;
-  const description = `Resize a photo to ${size.label}: ${pixels} pixels at 300 DPI. Centre-crop, preview, set an optional KB limit and download for free. Files stay on your device.`;
+  const description = `A ${size.label} photo is ${sizePixels(size, 200).join(" × ")} pixels at 200 DPI or ${sizePixels(size).join(" × ")} at 300 DPI. Preview the crop, set a KB limit and download for free.`;
   const graph = base.schema["@graph"]
     .map((item) => {
       if (item["@type"] === "WebPage")
@@ -33,7 +32,7 @@ export function photoSizeSeo(size) {
   return {
     ...base,
     name,
-    title: name + " | MyDocPro",
+    title: name + " – 200 & 300 DPI | MyDocPro",
     description,
     url,
     schema: { ...base.schema, "@graph": [...graph, faqSchema(sizeFaqs(size))] },

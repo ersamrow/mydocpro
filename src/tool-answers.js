@@ -13,12 +13,22 @@ export const toolAnswers = {
     ],
   },
   "resize-image": {
-    question: "How do I resize a photo in pixels and KB for an online form?",
+    question: "How do I resize an image in cm and KB together?",
     answer:
-      "Choose Pixels, enter the required width and height, select an accepted output format, then enter Max size (KB, optional). MyDocPro keeps those exact pixel dimensions while trying to meet the file-size limit. If that is impossible, it reports an error instead of shrinking the dimensions. For cm or mm, set the required DPI too.",
+      "Choose Centimetres, enter the width and height and set the required DPI. For a 2.5 × 3.5 cm JPG with a 50 KB limit at 300 DPI, use 2.5 for width, 3.5 for height and 50 for Max size (KB). Check that the result is 295 × 413 pixels. If the image cannot fit the limit, the resizer reports an error and keeps the dimensions you chose.",
     links: [
-      ["/guides/dpi-pixels-cm", "Understand pixels, centimetres and DPI"],
-      ["/compress-image", "Compress when smaller dimensions are allowed"],
+      ["/resize-image?preset=2-5x3-5-cm", "Set 2.5 × 3.5 cm at 300 DPI"],
+      ["/resize-image?preset=2x4-5-cm", "Set 2 × 4.5 cm at 300 DPI"],
+      ["/cm-to-pixels", "Compare photo sizes at 200 and 300 DPI"],
+    ],
+  },
+  "organize-pdf": {
+    question: "How do I reorder PDF pages and remove a blank page?",
+    answer:
+      "Use the thumbnails or enter the original page numbers in Pages in output order. If a four-page scan has the cover last and a blank second page, enter 4, 1, 3. The new PDF starts with the cover and skips the blank page. Rotate any sideways pages, then check that the download has three pages.",
+    links: [
+      ["/merge-pdf", "Add pages from another PDF or photo"],
+      ["/split-pdf", "Save selected pages as separate PDFs"],
     ],
   },
   "compress-pdf": {
@@ -40,6 +50,7 @@ export const toolAnswers = {
     links: [
       ["/crop-image", "Crop excess paper around a signature"],
       ["/resize-image", "Set signature dimensions and maximum KB"],
+      ["/exam-photo/ssc", "Check SSC signature size and prepare a JPG"],
     ],
   },
   "join-images": {

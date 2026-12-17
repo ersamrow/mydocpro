@@ -24,8 +24,13 @@
 .fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
   gap: 16px;
   max-width: 760px;
+}
+.dimensions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 16px;
 }
 .fields label {
   display: grid;
@@ -80,11 +85,22 @@
 .scroll thead {
   background: var(--ui-soft);
 }
+.scroll tbody th {
+  padding: 0;
+}
+.scroll th a {
+  display: block;
+  padding: 12px;
+  color: var(--ui-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 @media (max-width: 650px) {
   .fields {
     grid-template-columns: 1fr;
   }
   .scroll th,
+  .scroll th a,
   .scroll td {
     padding: 10px 6px;
     font-size: 12px;

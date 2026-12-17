@@ -33,10 +33,10 @@ export default function PhotoSizePage({ size }) {
         headingExtra={
           <>
             <p>
-              <strong>
-                {size.label} = {sizePixels(size).join(" × ")} pixels at 300 DPI
-              </strong>
-              ; {sizePixels(size, 200).join(" × ")} pixels at 200 DPI.
+              This preset starts at <strong>300 DPI</strong>. For a different
+              print density, change the DPI field or{" "}
+              <Link href="/cm-to-pixels">calculate the pixel dimensions</Link>{" "}
+              first.
             </p>
             {size.note && <p>{size.note}</p>}
           </>

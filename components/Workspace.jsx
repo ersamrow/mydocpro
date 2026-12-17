@@ -1211,6 +1211,9 @@ export default function Workspace({
           )}
         </>
       )}
+      {id === "exam-photo" && !embedded && (
+        <ExamLinks exams={examLinks} checklists />
+      )}
       {id !== "resize-image" && (
         <HelpContainer as="details" className="merge-help ui-help">
           <summary>

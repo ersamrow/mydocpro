@@ -341,6 +341,132 @@ export const verifiedAdditions = [
       source("CTET official website", "https://ctet.nic.in/"),
     ],
   },
+  {
+    slug: "sbi-po",
+    name: "State Bank of India Probationary Officer",
+    shortName: "SBI PO",
+    conductingBody: "State Bank of India (SBI)",
+    officialSite: "https://sbi.bank.in/web/careers",
+    lastVerified: verifiedOn,
+    title: "SBI PO Photo, Signature, Thumb & Declaration Size | MyDocPro",
+    metaDescription:
+      "Resize your SBI PO photo (20–50 KB), signature (10–20 KB), left thumb impression and handwritten declaration as JPG files in your browser. Free and private.",
+    h1: "SBI PO Photo, Signature, Thumb & Declaration Resizer",
+    intro:
+      "These four JPEG presets follow Annexure II of SBI's Probationary Officer advertisement CRPD/PO/2026-27/09. Check the advertisement for your own recruitment cycle before reusing them.",
+    documents: [
+      jpg(
+        "photo",
+        "Photograph",
+        20,
+        50,
+        [
+          "Use a recent passport-style colour photo against a light, preferably white, background.",
+          "Caps, hats and dark glasses are not acceptable. Religious headwear is allowed if it leaves the face clear.",
+        ],
+        {
+          widthPx: 200,
+          heightPx: 230,
+          dimensionsNote: "Preferred export dimensions in the advertisement.",
+        },
+      ),
+      jpg(
+        "signature",
+        "Signature",
+        10,
+        20,
+        [
+          "Sign on white paper with a black ink pen. Signatures in capital letters are not accepted.",
+        ],
+        {
+          widthPx: 140,
+          heightPx: 60,
+          dimensionsNote: "Preferred export dimensions in the advertisement.",
+        },
+      ),
+      jpg(
+        "thumb",
+        "Left-hand thumb impression",
+        20,
+        50,
+        [
+          "Press your left thumb on white paper using black or blue ink. If the left thumb is missing, the right thumb may be used.",
+        ],
+        {
+          widthPx: 240,
+          heightPx: 240,
+          dpi: 200,
+          dimensionsNote:
+            "Preferred 240 × 240 pixels at 200 DPI, about 3 × 3 cm.",
+        },
+      ),
+      jpg(
+        "declaration",
+        "Handwritten declaration",
+        50,
+        100,
+        [
+          "Write the declaration in English in your own handwriting, in black ink on white paper. Capital letters are not accepted.",
+          "Copy the exact declaration text from the advertisement and fill in your name and date of birth.",
+        ],
+        {
+          widthPx: 800,
+          heightPx: 400,
+          dpi: 200,
+          dimensionsNote:
+            "Preferred 800 × 400 pixels at 200 DPI, about 10 × 5 cm.",
+        },
+      ),
+    ],
+    livePhoto: {
+      required: true,
+      note: "The advertisement also requires a live photograph captured with a webcam or mobile phone, in addition to the uploaded photo.",
+      tips: [
+        "Use even light and a plain background, and look straight at the camera.",
+        "Remove caps and dark glasses before you capture the live photo.",
+      ],
+    },
+    steps: [
+      "Check that the advertisement is the one for your recruitment cycle.",
+      "Choose the matching document and open a clear scan or portrait.",
+      "Frame the face, thumb, signature or full declaration inside the crop and check the preview.",
+      "Download each JPG separately and match it to its SBI upload field.",
+    ],
+    rejectionReasons: [
+      "The signature or declaration is written in capital letters.",
+      "The thumb impression is smudged or the declaration text differs from the advertisement.",
+      "A file is placed in the wrong field or its edges are cropped.",
+    ],
+    notes: [
+      "Scan at 200 dpi or higher. The pixel sizes are marked preferred, so follow any limit shown beside the upload field.",
+    ],
+    faqs: [
+      faq(
+        "What is the SBI PO photo size?",
+        "A JPG or JPEG between 20 and 50 KB. The preferred size is 200 × 230 pixels.",
+      ),
+      faq(
+        "What is the SBI PO signature size?",
+        "A JPG or JPEG between 10 and 20 KB. The preferred size is 140 × 60 pixels.",
+      ),
+      faq(
+        "What size are the thumb impression and declaration?",
+        "The thumb impression is 20–50 KB at 240 × 240 pixels and the declaration is 50–100 KB at 800 × 400 pixels, both JPG at 200 DPI.",
+      ),
+      faq(
+        "Do I need a live photo?",
+        "Yes. The advertisement asks candidates to capture and upload a live photograph by webcam or mobile phone.",
+      ),
+      privateFiles,
+    ],
+    sources: [
+      source(
+        "SBI PO advertisement CRPD/PO/2026-27/09, Annexure II",
+        "https://sbi.bank.in/csfile/18062026_1_Detailed_Adv.2026.pdf",
+      ),
+      source("SBI careers", "https://sbi.bank.in/web/careers"),
+    ],
+  },
 ];
 
 // Printed-photo guidance read from official passport and PAN instructions.

@@ -7,10 +7,12 @@ export const pageBodies = {
       <>
         <h2>Who runs MyDocPro</h2>
         <p>
-          MyDocPro is run by {"{{OWNER_NAME}}"} in {"{{CITY}}"}, India. Started
-          in {"{{YEAR_STARTED}}"}. These owner details are awaiting completion;
-          the contact address for questions and corrections is{" "}
-          <a href="mailto:info@mydocpro.co.in">info@mydocpro.co.in</a>.
+          MyDocPro is an independent, free toolkit for preparing everyday
+          Indian application documents: exam photographs and signatures,
+          passport-size prints, scanned forms and PDF attachments. Questions,
+          corrections and feedback go to{" "}
+          <a href="mailto:info@mydocpro.co.in">info@mydocpro.co.in</a>, and
+          messages are read by the people who maintain the site.
         </p>
         <h2>Why it was built</h2>
         <p>
@@ -49,6 +51,45 @@ export const pageBodies = {
           without a verified preset, use the values in your own form. To report
           a correction, include the notice, application cycle, document field
           and relevant section.
+        </p>
+        <h2>What you can use here</h2>
+        <p>
+          The site groups its tools by job. For photographs there are
+          resizing to exact pixels or centimetres, compression to a maximum
+          file size, cropping, white-background cleanup and passport sheets.
+          For signatures there is a cleaner that keeps thin strokes. For
+          documents there are scanning, JPG to PDF, merge, split, reorder, sign
+          and compress tools. Each tool page explains the settings in plain
+          language, lists its limits and answers common questions. Written
+          guides under <Link href="/guides">Guides</Link> walk through complete
+          tasks, such as preparing an exam photo or scanning a form on a phone.
+        </p>
+        <h2>Editorial standards</h2>
+        <p>
+          Guides and tool instructions are written to explain a process, not to
+          repeat a form’s wording. We state what a tool does and what it cannot
+          do, we avoid promising that any file will be accepted, and we say so
+          when a rule can only be confirmed on an official notice. Exam sizes
+          are tied to the organisation’s own published instructions, shown with
+          a review date. When a notice changes, the preset or page is corrected
+          and the change is recorded in the <Link href="/updates">update log</Link>.
+          Pages without a verified source are marked and kept out of search
+          results until they are checked.
+        </p>
+        <h2>What MyDocPro does not do</h2>
+        <p>
+          MyDocPro does not submit applications for you, does not store your
+          paperwork in an account, and is not affiliated with any examination
+          body, ministry or government portal. It cannot override a portal’s
+          rules. Always read the current official notice and check the final
+          file before you upload it.
+        </p>
+        <h2>Funding</h2>
+        <p>
+          The tools are free to use. The site may show advertising to cover
+          hosting costs. Advertising is kept apart from upload, process and
+          download controls, and it does not influence how a file is processed
+          or what the guides recommend.
         </p>
         <h2>Built by the same team</h2>
         <p>
@@ -290,7 +331,7 @@ export const pageBodies = {
         </p>
         <p>
           {
-            "Expected response time: {{RESPONSE_TIME}} (owner to confirm). A reply is not guaranteed before an application deadline; use the receiving organisation’s official support for submission decisions."
+            "Replies are sent by email as soon as the maintainers can read your message. A reply is not guaranteed before an application deadline; use the receiving organisation’s official support for submission decisions."
           }
         </p>
       </>
@@ -351,6 +392,16 @@ export const pageBodies = {
   updates: function Content() {
     return (
       <>
+        <h2>21 December 2026 — Fuller guides and clearer About page</h2>
+        <p>
+          Extended all nine guides with worked examples, troubleshooting steps
+          and pre-upload checklists, including format choice, why scanned PDFs
+          grow large, how to convert centimetres to pixels by hand and how to
+          avoid common signature and background-editing mistakes. The About
+          page now describes the tools, editorial standards, limits and how the
+          site is funded, and unfinished owner placeholders were removed from
+          the About and Contact pages.
+        </p>
         <h2>17 December 2026 — Exam photo and signature requirements</h2>
         <p>
           Reviewed the JEE Main 2027, NEET UG 2026, UPSC Civil Services 2026 and

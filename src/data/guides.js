@@ -1,4 +1,5 @@
 import { settingPresets } from "../settings-ui.js";
+import { guideExtras } from "./guide-extras.js";
 
 export const articles = [
   {
@@ -284,8 +285,9 @@ export const articles = [
   },
 ].map((article) => ({
   ...article,
+  sections: [...article.sections, ...(guideExtras[article.slug] ?? [])],
   published: article.published ?? "2026-12-04",
-  updated: article.updated ?? "2026-12-04",
+  updated: "2026-12-21",
   publisher: "MyDocPro",
 }));
 

@@ -3,6 +3,17 @@ import { isProductionSite, loadAnalytics } from "./analytics.js";
 
 const clarityProjectId = "zk587fqpuf";
 
+function loadAds() {
+  if (document.getElementById("mydocpro-ads")) return;
+  const script = document.createElement("script");
+  script.id = "mydocpro-ads";
+  script.async = true;
+  script.crossOrigin = "anonymous";
+  script.src =
+    "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4905030687832208";
+  document.head.appendChild(script);
+}
+
 function loadClarity() {
   if (document.getElementById("mydocpro-clarity-loader")) return;
   window.clarity ??= function () {
@@ -24,7 +35,9 @@ function loadClarity() {
 export default function SiteScripts({ includeClarity }) {
   useEffect(() => {
     if (!isProductionSite()) return;
-    const tasks = includeClarity ? [loadAnalytics, loadClarity] : [loadAnalytics];
+    const tasks = includeClarity
+      ? [loadAds, loadAnalytics, loadClarity]
+      : [loadAds, loadAnalytics];
     let pending = [];
     function cancel() {
       for (const id of pending) {

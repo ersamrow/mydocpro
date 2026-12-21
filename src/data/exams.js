@@ -1,7 +1,8 @@
 import { examScaffolds } from "./exam-scaffolds.js";
+import { verifiedAdditions, checklistOverrides } from "./exams-verified-2.js";
 // These records describe the named application cycles. Recheck the linked notice
 // before reusing a preset for a later cycle, especially its live-capture rules.
-const lastVerified = "2026-12-17";
+const lastVerified = "2026-12-21";
 const jpg = (type, label, minKB, maxKB, rules, options = {}) => ({
   type,
   label,
@@ -591,7 +592,7 @@ const existingExams = [
 ];
 
 export const exams = [
-  ...existingExams.map((exam) => ({
+  ...[...existingExams, ...verifiedAdditions].map((exam) => ({
     ...exam,
     updated: "2026-12-17",
     notes: exam.notes || [],
@@ -604,7 +605,9 @@ export const exams = [
       },
     })),
   })),
-  ...examScaffolds,
+  ...examScaffolds
+    .filter((exam) => !verifiedAdditions.some((v) => v.slug === exam.slug))
+    .map((exam) => ({ ...exam, ...(checklistOverrides[exam.slug] ?? {}) })),
 ].map((exam) => ({
   ...exam,
   liveCapture: exam.livePhoto,

@@ -23,7 +23,7 @@ test("IndexNow includes current canonical routes and deduplicates changed pages"
   );
   assert.ok(
     !all.urlList.some(
-      (url) => url.includes("/hi/") || url.endsWith("/cuet-ug"),
+      (url) => url.includes("/hi/") || url.endsWith("/sbi-po"),
     ),
   );
   assert.ok(all.urlList.includes("https://mydocpro.co.in/"));

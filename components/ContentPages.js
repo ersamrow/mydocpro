@@ -7,8 +7,9 @@ export const pageBodies = {
       <>
         <h2>Who runs MyDocPro</h2>
         <p>
-          MyDocPro is an independent, free toolkit for preparing everyday
-          Indian application documents: exam photographs and signatures,
+          MyDocPro is run by Gobind Singh in Sangrur, Punjab, India, and
+          started in 2026. It is an independent, free toolkit for preparing
+          everyday Indian application documents: exam photographs and signatures,
           passport-size prints, scanned forms and PDF attachments. Questions,
           corrections and feedback go to{" "}
           <a href="mailto:info@mydocpro.co.in">info@mydocpro.co.in</a>, and

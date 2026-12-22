@@ -11,8 +11,6 @@
   width: 100%;
   height: auto;
 }
-#app .hero .trust-badges { height: auto; }
-#app .hero .eyebrow { display: none; }
 :root {
   --ui-green: #087f5b;
   --ui-green-hover: #05664a;
@@ -339,7 +337,7 @@ body {
   height: calc(100dvh - 155px);
   overflow: auto;
   overscroll-behavior: contain;
-  touch-action: pan-x pan-y;
+  touch-action: none;
   background: #dce5e3;
   border-radius: 12px;
 }
@@ -351,11 +349,11 @@ body {
 }
 #app .inspect-media :is(img, canvas) {
   width: 100%;
-  height: auto;
+  height: 100%;
   max-height: none;
   max-width: none;
   object-fit: contain;
-  background: white;
+  background: transparent;
   margin: auto;
 }
 #app .inspect-open {
@@ -402,6 +400,13 @@ body:has(dialog[open]) {
   }
 }
 @media (max-width: 520px) {
+  #app #grid .card p {
+    display: block;
+    overflow: visible;
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
   #app .hero .art {
     display: none;
   }

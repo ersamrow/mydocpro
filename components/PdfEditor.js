@@ -164,6 +164,8 @@ export default function PdfEditor({
     [mergePreviewSize, setMergePreviewSize] = useState(6),
     [status, setStatus] = useState("");
   const savedPages = useRef([]);
+  const removedPages = useRef([]);
+  const [restoreVersion, setRestoreVersion] = useState(0);
   const dragged = useRef(null),
     skipSort = useRef(false),
     previousPages = useRef(values.pages);
@@ -279,7 +281,11 @@ export default function PdfEditor({
         }
         if (!disposed) {
           // File positions change on removal. Match by File identity instead.
-          const remaining = new Set(list);
+          // Preserve explicit removals when another source is appended.
+          removedPages.current = removedPages.current.filter(({file}) => files.includes(file));
+          const remaining = new Set(list.filter(page => !removedPages.current.some(
+            item => page.file === item.file && page.index === item.index
+          )));
           const restored = [];
           for (const saved of savedPages.current) {
             const page = list.find(
@@ -318,7 +324,7 @@ export default function PdfEditor({
       task?.cancel();
       void doc?.destroy();
     };
-  }, [files, onPdf]);
+  }, [files, onPdf, restoreVersion]);
   useEffect(() => {
     if (workbench || previousPages.current === values.pages) return;
     previousPages.current = values.pages;
@@ -342,6 +348,7 @@ export default function PdfEditor({
       ...h.slice(-49),
       {
         entries: [...entries],
+        removed: removedPages.current,
         pages: values.pages,
         pageRotations: { ...values.pageRotations },
       },
@@ -499,6 +506,10 @@ export default function PdfEditor({
               }
               onClick={() => {
                 remember();
+                removedPages.current = [
+                  ...removedPages.current,
+                  ...entries.filter(e => !selected.has(e.key)).map(({file,index}) => ({file,index})),
+                ];
                 commit(entries.filter((e) => selected.has(e.key)));
                 setStatus(
                   "Excluded pages removed from this view. Undo to restore them.",
@@ -507,6 +518,13 @@ export default function PdfEditor({
             >
               Remove excluded
             </Button>
+            {removedPages.current.length > 0 && (
+              <Button disabled={disabled} onClick={() => {
+                removedPages.current = [];
+                setRestoreVersion(v => v + 1);
+                setStatus("Removed pages restored at the end.");
+              }}>Restore removed ({removedPages.current.length})</Button>
+            )}
           </>
         )}
         {(split || workbench) &&
@@ -537,6 +555,7 @@ export default function PdfEditor({
           disabled={disabled || !history.length}
           onClick={() => {
             const prev = history.at(-1);
+            removedPages.current = prev.removed;
             setHistory((h) => h.slice(0, -1));
             commit(prev.entries, prev.pages);
             if (organize) onValues({ pageRotations: prev.pageRotations });

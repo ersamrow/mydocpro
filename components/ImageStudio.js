@@ -682,7 +682,7 @@ export default function ImageStudio({ heading }) {
           All tools
         </Button>
         <h1>{heading}</h1>
-        <p>
+        <p className="intro">
           Upload a photo, make your changes, and download. You can undo any
           edit.
         </p>

@@ -282,10 +282,18 @@ export default function PdfEditor({
         if (!disposed) {
           // File positions change on removal. Match by File identity instead.
           // Preserve explicit removals when another source is appended.
-          removedPages.current = removedPages.current.filter(({file}) => files.includes(file));
-          const remaining = new Set(list.filter(page => !removedPages.current.some(
-            item => page.file === item.file && page.index === item.index
-          )));
+          removedPages.current = removedPages.current.filter(({ file }) =>
+            files.includes(file),
+          );
+          const remaining = new Set(
+            list.filter(
+              (page) =>
+                !removedPages.current.some(
+                  (item) =>
+                    page.file === item.file && page.index === item.index,
+                ),
+            ),
+          );
           const restored = [];
           for (const saved of savedPages.current) {
             const page = list.find(
@@ -508,7 +516,9 @@ export default function PdfEditor({
                 remember();
                 removedPages.current = [
                   ...removedPages.current,
-                  ...entries.filter(e => !selected.has(e.key)).map(({file,index}) => ({file,index})),
+                  ...entries
+                    .filter((e) => !selected.has(e.key))
+                    .map(({ file, index }) => ({ file, index })),
                 ];
                 commit(entries.filter((e) => selected.has(e.key)));
                 setStatus(
@@ -519,11 +529,16 @@ export default function PdfEditor({
               Remove excluded
             </Button>
             {removedPages.current.length > 0 && (
-              <Button disabled={disabled} onClick={() => {
-                removedPages.current = [];
-                setRestoreVersion(v => v + 1);
-                setStatus("Removed pages restored at the end.");
-              }}>Restore removed ({removedPages.current.length})</Button>
+              <Button
+                disabled={disabled}
+                onClick={() => {
+                  removedPages.current = [];
+                  setRestoreVersion((v) => v + 1);
+                  setStatus("Removed pages restored at the end.");
+                }}
+              >
+                Restore removed ({removedPages.current.length})
+              </Button>
             )}
           </>
         )}

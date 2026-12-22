@@ -51,6 +51,23 @@ const path = require("node:path");
         .evaluate((el) => el.style.width),
       "125%",
     );
+    const viewport = page.locator(".inspect-dialog[open] .inspect-viewport");
+    await viewport.evaluate((target) => {
+      const send = (type, end) =>
+        target.dispatchEvent(
+          new TouchEvent(type, {
+            bubbles: true,
+            touches: [100, end].map(
+              (clientX, identifier) =>
+                new Touch({ identifier, target, clientX, clientY: 120 }),
+            ),
+          }),
+        );
+      send("touchstart", 200);
+      send("touchmove", 300);
+      target.dispatchEvent(new TouchEvent("touchend", { bubbles: true }));
+    });
+    await viewport.locator('.inspect-media[style*="250%"]').waitFor();
     await page.keyboard.press("Escape");
     await page.locator("#process:enabled").click();
     await page
@@ -78,12 +95,18 @@ const path = require("node:path");
     await page.getByRole("button", { name: "Clear history" }).click();
     await capture("home-mobile");
     const favorite = page.locator(".footer-identity .google-source");
-    assert.equal(await favorite.getAttribute("href"),
-      "https://www.google.com/preferences/favorites?q=mydocpro.co.in");
+    assert.equal(
+      await favorite.getAttribute("href"),
+      "https://www.google.com/preferences/favorites?q=mydocpro.co.in",
+    );
     await favorite.scrollIntoViewIfNeeded();
-    await favorite.locator("img").evaluate(img => img.decode());
-    assert.ok((await favorite.boundingBox()).y >=
-      await page.locator('.footer-identity a[href*="whatsapp.com"]').evaluate(el => el.getBoundingClientRect().bottom));
+    await favorite.locator("img").evaluate((img) => img.decode());
+    assert.ok(
+      (await favorite.boundingBox()).y >=
+        (await page
+          .locator('.footer-identity a[href*="whatsapp.com"]')
+          .evaluate((el) => el.getBoundingClientRect().bottom)),
+    );
     await capture("footer-mobile");
     await page.goto(base + "/exam-photo/rrb-ntpc");
     await page.locator(".exam-review").waitFor();

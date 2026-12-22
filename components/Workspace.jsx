@@ -1158,11 +1158,13 @@ export default function Workspace({
                     onClick={() => {
                       setSettingsOpen(true);
                       const panel = actionsRef.current?.closest(".workpanel");
-                      panel
-                        ?.querySelector(
-                          isMerge ? ".merge-page-editor" : ".ui-options-card",
-                        )
-                        ?.scrollIntoView({ block: "center" });
+                      const settings = panel?.querySelector(
+                        isMerge ? ".merge-page-editor" : ".ui-options-card",
+                      );
+                      if (isMerge && settings) settings.open = true;
+                      requestAnimationFrame(() =>
+                        settings?.scrollIntoView({ block: "start" }),
+                      );
                     }}
                   >
                     {t(isMerge ? "Arrange pages" : "Adjust settings")}

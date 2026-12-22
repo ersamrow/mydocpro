@@ -137,7 +137,6 @@ export function Footer({ examLinks, pageId }) {
     <footer className="site-footer">
       <div className="footer-identity">
         <Logo />
-        <p>{t("Made for your everyday paperwork. Built for your privacy.")}</p>
         <p>
           {t(
             "MyDocPro is free to use. No account, no watermark, and your files stay on your device.",
@@ -159,7 +158,9 @@ export function Footer({ examLinks, pageId }) {
           />
         </a>
       </div>
-      <nav aria-labelledby="footer-projects">
+      <ExamLinks exams={examLinks} footer />
+      <PhotoSizeLinks compact={pageId !== "resize-image"} />
+      <nav className="product-directory" aria-labelledby="footer-projects">
         <h2 id="footer-projects">{t("Our Products")}</h2>
         <div className="footer-projects">
           <Card as="a" href="https://greetlo.in/">
@@ -197,8 +198,6 @@ export function Footer({ examLinks, pageId }) {
           </Card>
         </div>
       </nav>
-      <ExamLinks exams={examLinks} footer />
-      <PhotoSizeLinks compact={pageId !== "resize-image"} />
       <div className="footer-bottom">
         <nav className="foot-links" aria-label={t("MyDocPro information")}>
           <ContentLinks />

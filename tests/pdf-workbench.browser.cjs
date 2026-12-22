@@ -133,6 +133,18 @@ const assert = require("node:assert/strict");
       path: "ui-audit/pdf-workbench-mobile.png",
       fullPage: true,
     });
+    await page.getByRole("checkbox", { name: "Select a.pdf page 1" }).uncheck();
+    await page.getByRole("button", { name: "Remove excluded" }).click();
+    await page.getByRole("button", { name: /Restore removed/ }).click();
+    await page.waitForFunction(
+      () =>
+        document.querySelectorAll(".page-select input:enabled").length === 3,
+    );
+    assert.ok(
+      await page
+        .getByRole("checkbox", { name: "Select a.pdf page 1" })
+        .isChecked(),
+    );
     assert.deepEqual(errors, []);
     console.log(
       "PDF workspace: multi-file previews, selection, order, rotation, export and mobile layout passed.",

@@ -3,7 +3,21 @@ import { useRouter } from "next/router";
 import { Icon } from "./Shared.js";
 import { Card } from "./ui.js";
 
-// Only used by getStaticProps. Card text and icons come from the local tool catalog.
+// Keep mobile cards short while retaining the full catalog text for search.
+const summaries = {
+  "compress-image": "Fit a photo under a KB limit.",
+  "resize-image": "Set pixels, cm, mm or inches.",
+  "merge-pdf": "Combine PDFs and images.",
+  "compress-pdf": "Reduce a PDF’s file size.",
+  "jpg-to-pdf": "Turn photos into PDF pages.",
+  signature: "Clean up a scanned signature.",
+  "image-editor": "Crop, resize and convert photos.",
+  "pdf-toolkit": "Select, reorder and rotate pages.",
+  "scan-pdf": "Straighten scans and save a PDF.",
+  "sign-pdf": "Add signatures, dates and text.",
+  "remove-background": "Cut out a person from a photo.",
+  "white-background": "Brighten a paper background.",
+};
 export function ToolCard({
   tool: [id, title, description, category, icon, tag],
 }) {
@@ -16,7 +30,7 @@ export function ToolCard({
         {tag && <span className="tag">{tag}</span>}
       </div>
       <h3>{title}</h3>
-      <p>{description}</p>
+      <p>{summaries[id] || description}</p>
       <span className="go">
         <Icon name="arrow-up-right" />
       </span>

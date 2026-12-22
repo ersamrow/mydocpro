@@ -36,8 +36,11 @@ export default function PreviewZoom({ children }) {
       <div
         className="inspect-viewport"
         onTouchStart={(e) => {
-          const {clientX, clientY} = e.touches[0];
-          pan.current = [clientX + e.currentTarget.scrollLeft, clientY + e.currentTarget.scrollTop];
+          const { clientX, clientY } = e.touches[0];
+          pan.current = [
+            clientX + e.currentTarget.scrollLeft,
+            clientY + e.currentTarget.scrollTop,
+          ];
           if (e.touches.length === 2)
             gesture.current = scale / Math.max(1, distance(e.touches));
         }}
@@ -58,7 +61,10 @@ export default function PreviewZoom({ children }) {
           gesture.current = null;
         }}
       >
-        <div className="inspect-media" style={{ width: scale * 100 + "%", height: scale * 100 + "%" }}>
+        <div
+          className="inspect-media"
+          style={{ width: scale * 100 + "%", height: scale * 100 + "%" }}
+        >
           {children}
         </div>
       </div>

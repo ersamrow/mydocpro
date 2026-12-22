@@ -78,6 +78,10 @@ const path = require("node:path");
     await page
       .locator("#upload")
       .setInputFiles(path.join(__dirname, "two-pages.pdf"));
+    await page.locator("#target").fill("50");
+    await page.locator("#quality").waitFor({ state: "hidden" });
+    assert.equal(await page.locator("#dpi, .quality-preview").count(), 0);
+    await page.locator("#target").fill("");
     await page.locator(".quality-preview>summary").click();
     await page.locator(".quality-preview img").waitFor();
     await page.locator("#process:enabled").click();
@@ -106,6 +110,18 @@ const path = require("node:path");
         () => document.documentElement.scrollWidth <= innerWidth + 1,
       ),
     );
+    await page.goto(base + "/exam-photo/rrb-ntpc");
+    const row = page.locator(".ec-row").filter({ hasText: "free-travel certificate" });
+    const input = row.locator('input[type="file"]');
+    await input.setInputFiles({
+      name: "broken.pdf",
+      mimeType: "application/pdf",
+      buffer: Buffer.from("%PDF-1.7"),
+    });
+    await row.locator(".ec-problem").waitFor();
+    assert.equal(await row.locator(".ec-state").innerText(), "Not checked");
+    await input.setInputFiles(path.join(__dirname, "two-pages.pdf"));
+    await row.locator(".ec-state").filter({ hasText: "Ready" }).waitFor();
     assert.deepEqual(errors, []);
     console.log(
       "Workflow checks passed: slider ranges, KB presets, format buttons, quality slider, original-format hiding, compact preferences, PDF preview and downloads.",

@@ -59,7 +59,25 @@ export async function inspectForExam(file) {
   const head = new Uint8Array(await file.slice(0, 64 * 1024).arrayBuffer());
   const kind = sniffKind(head);
   const info = { kind, size: file.size, name: file.name };
-  if (kind && kind !== "pdf") {
+  if (kind === "pdf") {
+    const { pdfRenderer } = await import("./processing.js");
+    const pdf = await pdfRenderer(file);
+    try {
+      if (!pdf.numPages) throw Error("No pages");
+      for (let n = 1; n <= pdf.numPages; n++) {
+        const page = await pdf.getPage(n);
+        try {
+          await page.getOperatorList();
+        } finally {
+          page.cleanup();
+        }
+      }
+    } catch {
+      throw Error("A PDF page could not be read. Export a fresh copy and try again.");
+    } finally {
+      await pdf.destroy();
+    }
+  } else if (kind) {
     info.dpi = readDensity(head, kind);
     try {
       const bitmap = await createImageBitmap(file);

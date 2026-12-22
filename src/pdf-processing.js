@@ -242,10 +242,10 @@ async function rasterPdf(doc, dpi, quality, signal, onStatus) {
 async function compressPdf(file, values, { signal, onStatus, onOutput }) {
   const target = numeric(values, "target", 0, 100000, 0);
   const limit = target ? Math.floor(target * 1000 * 0.97) : 0;
-  if (limit && file.size <= limit)
+  if (target && file.size <= target * 1000)
     return {
       skipped: true,
-      message: "Your PDF is already small — it is below the selected target.",
+      message: "Your PDF is already small — it fits the selected target.",
     };
   const startDpi = numeric(values, "dpi", 36, 200, 110);
   const startQuality = numeric(values, "quality", 1, 100, 65) / 100;
@@ -305,7 +305,7 @@ async function compressPdf(file, values, { signal, onStatus, onOutput }) {
         "Your PDF is already small. No smaller version was produced; keep the original.",
     };
   const warnings =
-    limit && best.size > limit
+    target && best.size > target * 1000
       ? [
           `The smallest result is ${(best.size / 1000).toFixed(1)} KB, above the ${target} KB target.${textPreserved ? " Text and page layout were preserved." : " Try fewer pages if your upload limit is strict."}`,
         ]
@@ -391,7 +391,7 @@ async function imagesToPdf(files, values, signal, onStatus) {
   return {
     blob: best,
     warnings:
-      limit && best.size > limit
+      target && best.size > target * 1000
         ? [
             `The result is ${(best.size / 1000).toFixed(1)} KB, above the ${target} KB target. Try fewer images or a larger limit.`,
           ]
@@ -521,10 +521,23 @@ export async function processPdf(
       docs.set(file, doc);
     }
     if (!order.length) throw Error("Wait for page previews before merging.");
-    for (const [completed, { file, index, rotation = 0 }] of order.entries()) {
+    // One copier per source preserves shared fonts and images across pages.
+    // Keep destination positions separate so sources can be interleaved.
+    const pages = new Array(order.length);
+    for (const [file, doc] of docs) {
+      const positions = [];
+      order.forEach((entry, position) => {
+        if (entry.file === file) positions.push(position);
+      });
+      if (!positions.length) continue;
+      await checkpoint(signal);
+      const copied = await out.copyPages(doc, positions.map((i) => order[i].index));
+      positions.forEach((position, i) => { pages[position] = copied[i]; });
+    }
+    for (const [completed, { rotation = 0 }] of order.entries()) {
       status(`Merging page ${completed + 1} of ${order.length}…`);
       await checkpoint(signal);
-      const [page] = await out.copyPages(docs.get(file), [index]);
+      const page = pages[completed];
       if (id === "pdf-workbench")
         page.setRotation(degrees((page.getRotation().angle + rotation) % 360));
       out.addPage(page);

@@ -797,7 +797,13 @@ export default function Workspace({
                 ))}
             </PreviewContainer>
             {id === "compress-pdf" && files.length > 0 && (
-              <PdfQualityPreview file={files[0]} values={values} busy={busy} />
+              values.target ? (
+                <p className="pdf-task-help">
+                  Resolution and JPEG quality are automatic. Clear the maximum PDF size to adjust them manually and preview the result.
+                </p>
+              ) : (
+                <PdfQualityPreview file={files[0]} values={values} busy={busy} />
+              )
             )}
           </div>
           <div className="merge-controls">

@@ -160,6 +160,7 @@ export default function PdfEditor({
     [previewPage, setPreviewPage] = useState(0),
     [mergePreviewSize, setMergePreviewSize] = useState(6),
     [status, setStatus] = useState("");
+  const savedPages = useRef([]);
   const dragged = useRef(null),
     skipSort = useRef(false),
     previousPages = useRef(values.pages);
@@ -199,6 +200,12 @@ export default function PdfEditor({
     media.addEventListener("change", updatePreviewSize);
     return () => media.removeEventListener("change", updatePreviewSize);
   }, [compact]);
+  // Keep only committed edits. Partial preview loads must not replace them.
+  useEffect(() => {
+    if ((workbench || compact) && pdf.ready)
+      savedPages.current = entries.map(({ file, index, selected, rotation }) =>
+        ({ file, index, selected, rotation }));
+  }, [entries, pdf.ready, workbench, compact]);
   useEffect(() => {
     let disposed = false,
       task,
@@ -261,7 +268,19 @@ export default function PdfEditor({
           await doc.destroy();
           doc = null;
         }
-        if (!disposed) onPdf({ entries: list, ready: true, error: "" });
+        if (!disposed) {
+          // File positions change on removal. Match by File identity instead.
+          const remaining = new Set(list);
+          const restored = [];
+          for (const saved of savedPages.current) {
+            const page = list.find((item) =>
+              item.file === saved.file && item.index === saved.index && remaining.has(item));
+            if (!page) continue;
+            remaining.delete(page);
+            restored.push({ ...page, selected: saved.selected, rotation: saved.rotation });
+          }
+          onPdf({ entries: [...restored, ...remaining], ready: true, error: "" });
+        }
       } catch (e) {
         if (!disposed)
           onPdf({

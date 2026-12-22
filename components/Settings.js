@@ -24,7 +24,7 @@ export default function Settings({
         label = t(label);
         if (props.placeholder) props.placeholder = t(props.placeholder);
         if (
-          !visibleField(key, values) ||
+          !visibleField(key, values, id) ||
           exclude.includes(key) ||
           (only && !only.includes(key))
         )

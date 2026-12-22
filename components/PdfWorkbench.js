@@ -59,7 +59,7 @@ export default function PdfWorkbench({
       if (alive.current) {
         onFilesChange(next);
         setStatus(
-          "Pages load in file order. Uncheck any pages you do not want to include.",
+          "New pages are appended. Uncheck any pages you do not want to include.",
         );
       }
     } catch (e) {
@@ -166,8 +166,8 @@ export default function PdfWorkbench({
               Manage uploaded files <span>{files.length} files</span>
             </summary>
             <p className="pdf-task-help">
-              Adding or removing source files reloads the pages and resets page
-              edits.
+              Existing pages keep their order, rotation and selection. Changing
+              source files clears undo history.
             </p>
             <ul className="pdf-source-list">
               {files.map((file, i) => (

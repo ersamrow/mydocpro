@@ -67,6 +67,16 @@ const assert = require("node:assert/strict");
         exact: true,
       })
       .click();
+    await page.locator("#workbench-upload").setInputFiles({
+      name: "extra.pdf",
+      mimeType: "application/pdf",
+      buffer: Buffer.from(await b.save()),
+    });
+    await page.locator(".page-select input:enabled").nth(3).waitFor();
+    assert.equal(await page.getByRole("checkbox", { name: "Select a.pdf page 1" }).isChecked(), false);
+    await page.locator(".pdf-source-manager summary").click();
+    await page.getByRole("button", { name: "Remove extra.pdf" }).click();
+    await page.waitForFunction(() => document.querySelectorAll(".page-select input:enabled").length === 3);
     await make.click();
     const output = page.getByRole("link", {
       name: "Download PDF – free",

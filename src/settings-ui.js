@@ -26,7 +26,7 @@ export function resizeUnitPatch(values, patch) {
 
 export function settingsSummary(id, values, t = (text) => text) {
   return fields(id)
-    .filter((field) => visibleField(field.id, values))
+    .filter((field) => visibleField(field.id, values, id))
     .map((field) => {
       const value = values[field.id] ?? field.value;
       if (field.id === "output-name" && !value) return t("Default filename");
@@ -53,7 +53,9 @@ export function sliderBounds(key, field, values) {
         : field.step || 1,
   };
 }
-export function visibleField(key, values) {
+export function visibleField(key, values, id) {
+  if (id === "compress-pdf" && values.target &&
+      (key === "quality" || key === "dpi")) return false;
   if (["printWidth", "printMargin", "printPosition"].includes(key))
     return values.printPage === "a4" || values.format === "application/pdf";
   if (key === "printPage" && values.format === "application/pdf") return false;

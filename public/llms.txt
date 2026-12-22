@@ -1,58 +1,87 @@
 # MyDocPro
 
-> Compress, resize and convert images, merge and split PDFs, and prepare application photos for free. Files stay on your device while you use the tools.
+> MyDocPro (mydocpro.co.in) is a free website with 21 image and PDF tools for preparing photos, signatures and documents for online forms, especially Indian exam and job applications. Files are processed in the user's browser and are not uploaded to a server. No sign-up and no watermark.
 
-## Tools and site information
+Key facts:
 
-- [Free Online Photo Editor, No Sign-up](https://mydocpro.co.in/image-editor): Crop, rotate and resize photos for free. Adjust brightness and contrast in your browser, then download the edited image without a watermark or upload.
-- [Free PDF Tools Online – Merge, Split, Compress](https://mydocpro.co.in/pdf-toolkit): Merge, split, compress and organize PDFs free in your browser. Convert photos to PDFs or export pages as images, without uploads, sign-ups or watermarks.
-- [Compress Image to 20 KB, 50 KB, 100 KB or 200 KB](https://mydocpro.co.in/compress-image): Choose a photo size limit for an online form or enter a custom maximum in KB. Compress in your browser and download a JPG without uploading your photo.
-- [Resize Image in CM, MM or Pixels with a KB Limit](https://mydocpro.co.in/resize-image): Set photo width, height, DPI and a maximum size in KB. Try 2.5 × 3.5 cm or 2 × 4.5 cm, or enter your own dimensions. Preview and download free on your device.
-- [Convert JPG, PNG and WebP Images Online Free](https://mydocpro.co.in/convert-image): Convert JPG to PNG, PNG to JPG, or images to and from WebP for free. Choose your output format and download without uploading your image. No sign-up needed.
-- [Crop Image Online Free – Crop & Rotate Photos](https://mydocpro.co.in/crop-image): Crop an image online free with square, passport or custom ratios. Rotate your photo, adjust the selection and preview before downloading. No upload needed.
-- [Free Online Document Scanner – Scan to PDF or JPG](https://mydocpro.co.in/scan-pdf): Use your phone camera or choose photos. Straighten the edges and save up to 20 pages in one PDF or one page as a JPG. Your files stay on your device.
-- [Sign PDF Online Free – Add Signature, Text & Date](https://mydocpro.co.in/sign-pdf): Sign and fill a PDF free: draw, type or upload your signature, add text, today's date and check marks, then download the result. Files stay on your device.
-- [Merge PDF and JPG into One File – No Upload](https://mydocpro.co.in/merge-pdf): Combine PDFs and JPG images into one PDF in your browser. Arrange pages and download free without uploading documents. Image pages use A4; no account needed.
-- [Split PDF Online Free – Separate PDF Pages](https://mydocpro.co.in/split-pdf): Split PDF pages online free. Extract page ranges, separate each page or split every N pages. Download PDFs or a ZIP with no upload, sign-up or watermark.
-- [Compress Scanned PDF to 200 KB – No Upload](https://mydocpro.co.in/compress-pdf): Try a 200 KB, 100 KB or 500 KB target for a scanned PDF without uploading it. Check text readability and final size; some files cannot reach the target.
-- [JPG to PDF Converter Online Free](https://mydocpro.co.in/jpg-to-pdf): Convert JPG to PDF online free. Merge photos into one PDF, arrange their order and choose A4, Letter or image-sized pages. No upload, sign-up or watermark.
-- [Free Exam Photo Resizer for Application Forms](https://mydocpro.co.in/exam-photo): Resize application photos to standard sizes for free in your browser. Choose DPI and maximum KB, then check your form’s requirements before downloading.
-- [Clean Scanned Signature on White Background](https://mydocpro.co.in/signature): Clean a scanned signature on white paper for online forms. Adjust the threshold, check faint strokes and save JPG, PNG or WebP locally. Resize separately.
-- [Passport Size Photo Maker Free – A4 Print Sheet](https://mydocpro.co.in/passport-sheet): Make passport size photo sheets free on A4 or 4 × 6 inch paper. Choose dimensions, DPI, copies and cut guides. Print at 100% and check the form’s rules.
-- [PDF to JPG Converter Online Free](https://mydocpro.co.in/pdf-to-image): Convert PDF to JPG online free. Select pages and DPI, preview the results and download separate images or a ZIP. PNG and WebP available; no upload needed.
-- [Free PDF Organizer – Reorder, Rotate & Delete Pages](https://mydocpro.co.in/organize-pdf): Rearrange PDF pages with thumbnails or type the order you want. Rotate sideways scans, remove blank pages and save a new PDF without uploading your file.
-- [Add Name and Date Below Photo for Online Forms](https://mydocpro.co.in/name-date): Add a name and date strip below your photo for an application form. Preview spelling, download locally, then resize the complete image if required.
-- [Aadhaar Front & Back on One A4 Page – Join Images](https://mydocpro.co.in/join-images): Put Aadhaar front and back images on one A4 PDF page with white space. Or join 2–6 images as JPG. Adjust margins and download without uploading your files.
-- [Remove Photo Background Online Free – On Device](https://mydocpro.co.in/remove-background): Remove the background from a portrait free online and replace it with white, blue or transparent. AI runs in your browser, so your photo is never uploaded.
-- [Whiten a Light Photo Background Online Free](https://mydocpro.co.in/white-background): Make a plain photo background white free using edge-connected colour matching. Adjust tolerance and preview before downloading. Files stay on your device.
-- [Terms of Use — MyDocPro](https://mydocpro.co.in/terms): Read the conditions for using MyDocPro browser tools, checking downloads, following official upload instructions and handling files you are authorised to use.
-- [About MyDocPro – Free, Private Document Tools](https://mydocpro.co.in/about): Learn how MyDocPro's free image and PDF tools work, how files are processed in your browser, which limits apply and where to get help with your documents.
-- [Privacy Policy](https://mydocpro.co.in/privacy): Learn which files MyDocPro processes on your device and how it handles browser storage, advertising, analytics and messages sent through the contact form.
-- [Contact Us](https://mydocpro.co.in/contact): Contact MyDocPro with questions, feedback, bug reports or tool requests. Find our support details and send a message about our free image and PDF tools.
-- [Image & PDF Tools Help and Troubleshooting](https://mydocpro.co.in/help): Find answers to common MyDocPro problems with photo dimensions, file size limits, PDF compression, missing downloads and offline access to image and PDF tools.
-- [MyDocPro Updates – Image and PDF Tool Improvements](https://mydocpro.co.in/updates): Explore MyDocPro updates for free image and PDF tools, including photo size presets, DPI conversion, download improvements, clearer guidance and navigation.
-- [Practical photo and PDF guides](https://mydocpro.co.in/guides): Learn to prepare readable photos, signatures and PDF attachments: practical checks for dimensions, file size, background, printing and application uploads.
-- [Why was my exam photo rejected? 10 common reasons and fixes](https://mydocpro.co.in/guides/exam-photo-rejected): Diagnose upload errors separately from photo-content problems, with ten checks you can perform on your downloaded file.
-- [How to reduce photo size in KB without blurry faces](https://mydocpro.co.in/guides/photo-under-20kb-50kb): Choose the largest file size your form allows to keep facial details clear. Open the compressor with a 20 KB, 50 KB, 100 KB or 200 KB limit below.
-- [Photo and Signature Uploads – Size, Format and Clarity](https://mydocpro.co.in/guides/photo-vs-signature): Prepare portraits and handwritten signatures as separate documents, preserving facial detail and complete pen strokes.
-- [How to convert cm to pixels for prints and online forms](https://mydocpro.co.in/guides/dpi-pixels-cm): Work out the pixels for a 13 × 18 cm print, a 10 × 15 cm photo or a form upload. Learn when to change DPI, crop the image or reduce its file size.
-- [How to scan multiple pages into one PDF on your phone](https://mydocpro.co.in/guides/scan-documents-on-phone): Scan both sides of a form, fix crooked edges and check faint handwriting. Save the pages as one PDF or download just the signed page as a JPG.
-- [How to scan a signature on your phone so it stays readable](https://mydocpro.co.in/guides/scan-signature-phone): Capture a flat, evenly lit signature, clean the paper carefully and export without losing thin pen strokes.
-- [How to merge or compress PDFs for portals with size limits](https://mydocpro.co.in/guides/pdf-government-size-limits): Build an ordered document bundle, reduce unnecessary image data and check pages, text and file size before uploading.
-- [Passport Photo Size in India – Dimensions and Printing](https://mydocpro.co.in/guides/passport-photo-india): Check the photo size your form asks for, convert mm to pixels and print at actual size. Learn when to use a single JPG or a sheet of passport photos.
-- [How to make a white background for an application photo](https://mydocpro.co.in/guides/white-application-background): Choose between light-background cleanup and person segmentation, then inspect the edges for lost hair or altered features.
-- [NEET UG Photo, Signature & Thumb Resizer](https://mydocpro.co.in/exam-photo/neet-ug): Prepare photo, signature and hand impression JPGs for NEET UG 2026. Check file size guidance and preview your images locally before submitting the form.
-- [JEE Main Photo & Signature Resizer](https://mydocpro.co.in/exam-photo/jee-main): Resize photo and signature JPGs for JEE Main 2027 in your browser. Review file size guidance, preview the results and download free without uploading files.
-- [UPSC Photo & Signature Resizer](https://mydocpro.co.in/exam-photo/upsc): Prepare your UPSC photo and triple signature scan as JPG files for free. Review sizing guidance, preview the results and download locally with no sign-up.
-- [SSC Signature Resizer (CGL, CHSL, MTS, GD)](https://mydocpro.co.in/exam-photo/ssc): Prepare a JPG signature for SSC forms in your browser. Resize your scan, preview the result and check file size guidance and live photo tips before applying.
-- [IBPS Photo, Signature, Thumb & Declaration Resizer](https://mydocpro.co.in/exam-photo/ibps): Resize your IBPS photo, signature, thumb impression or handwritten declaration. Use the scanned image presets and check your recruitment’s instructions.
-- [RRB NTPC Signature Resizer](https://mydocpro.co.in/exam-photo/rrb-ntpc): Prepare a JPG signature for RRB NTPC in your browser. Check size guidance, preview your scan and read live photo and travel certificate instructions.
-- [CUET UG Photo & Signature Resizer](https://mydocpro.co.in/exam-photo/cuet-ug): Prepare the CUET UG 2026 photo (10–200 KB) and signature (10–50 KB) as JPG files in your browser. Preview the result and download free without uploading files.
-- [GATE Photo & Signature Resizer](https://mydocpro.co.in/exam-photo/gate): Resize your GATE 2027 photograph (5–600 KB, 200×260 to 530×690 px) and signature (3–300 KB) in your browser. Preview and download free without uploading files.
-- [NDA Photo & Signature Resizer](https://mydocpro.co.in/exam-photo/nda): Prepare the UPSC NDA & NA (I) 2027 photo (20–200 KB) and triple signature (20–100 KB) as JPG files in your browser. Free, with no sign-up or upload.
-- [CTET Photo & Signature Resizer](https://mydocpro.co.in/exam-photo/ctet): Resize your CTET photograph (10–100 KB, 3.5 × 4.5 cm) and signature (3–30 KB, 3.5 × 1.5 cm) as JPG files in your browser. Free and private.
-- [SBI PO Photo, Signature, Thumb & Declaration Resizer](https://mydocpro.co.in/exam-photo/sbi-po): Resize your SBI PO photo (20–50 KB), signature (10–20 KB), left thumb impression and handwritten declaration as JPG files in your browser. Free and private.
-- [3.5 × 4.5 cm Photo Resizer](https://mydocpro.co.in/resize-image/3-5x4-5-cm): A 3.5 × 4.5 cm photo is 276 × 354 pixels at 200 DPI or 413 × 531 at 300 DPI. Preview the crop, set a KB limit and download for free.
-- [2 × 2.5 cm Photo Resizer](https://mydocpro.co.in/resize-image/2x2-5-cm): A 2 × 2.5 cm photo is 157 × 197 pixels at 200 DPI or 236 × 295 at 300 DPI. Preview the crop, set a KB limit and download for free.
-- [CM to Pixels Converter – Width, Height & DPI](https://mydocpro.co.in/cm-to-pixels): Convert cm to pixels or pixels to cm. Check 10 × 15 and 13 × 18 cm photos at 150, 200 or 300 DPI, or enter your own width, height and DPI.
-- [फोटो का सही आकार, आसान हिंदी में](https://mydocpro.co.in/hi): फोटो की चौड़ाई और ऊँचाई cm, mm या पिक्सेल में बदलें। DPI और KB सीमा चुनें, सही फोटो आकार देखें और मुफ़्त डाउनलोड करें। फ़ाइल आपके डिवाइस पर रहती है।
+- Price: free. File-size, page-count and processing limits apply to each tool.
+- Privacy: selected files stay on the user's device. Users download results to keep them.
+- PDF limits: up to 100 MB total and 300 pages. Phones may run out of memory below these limits.
+- Offline use: supported browsers can run the tools offline after one online visit, once the site shows that it works offline.
+- Languages: English, with a photo sizing page in Hindi.
+- Photo with both dimensions and a KB limit: use Resize Image. If only the KB limit matters: use Compress Image.
+- Accuracy: photo presets are generic. MyDocPro does not guarantee acceptance by any organisation. Always check the current official notice for size, format and live-photo rules before submitting.
+- Support: info@mydocpro.co.in
+
+## Image tools
+
+- [Image Editor](https://mydocpro.co.in/image-editor): Crop, rotate, resize, compress and convert a photo in one workspace
+- [Compress Image](https://mydocpro.co.in/compress-image): Reduce a photo to a target size such as 20 KB, 50 KB, 100 KB or 200 KB
+- [Resize Image](https://mydocpro.co.in/resize-image): Set size in cm, mm, inches or pixels, with DPI and an optional maximum KB
+- [Convert Image](https://mydocpro.co.in/convert-image): Convert between JPG, PNG and WebP
+- [Crop Image](https://mydocpro.co.in/crop-image): Crop and rotate photos with preset or custom ratios
+- [Join Images](https://mydocpro.co.in/join-images): Put 2 to 6 images, such as the front and back of an ID card, into one JPG or A4 PDF
+- [Remove Background](https://mydocpro.co.in/remove-background): Cut out a person and use a white, blue or transparent background
+- [Whiten Background](https://mydocpro.co.in/white-background): Turn a plain, light photo background white
+- [Signature Cleaner](https://mydocpro.co.in/signature): Clean a scanned signature on a white background
+- [Add Name and Date](https://mydocpro.co.in/name-date): Add a name and date strip below a photo
+
+## PDF tools
+
+- [PDF Toolkit](https://mydocpro.co.in/pdf-toolkit): Merge, split, organize, compress and convert PDFs in one workspace
+- [Merge PDF](https://mydocpro.co.in/merge-pdf): Combine PDFs and images into one document
+- [Split PDF](https://mydocpro.co.in/split-pdf): Extract selected pages from a PDF
+- [Compress PDF](https://mydocpro.co.in/compress-pdf): Make scanned or image-heavy PDFs smaller for upload limits
+- [Organize PDF](https://mydocpro.co.in/organize-pdf): Reorder, rotate or delete pages
+- [Sign PDF](https://mydocpro.co.in/sign-pdf): Add a signature, text, date and check marks
+- [Scan to PDF](https://mydocpro.co.in/scan-pdf): Straighten phone photos of documents and save as PDF or JPG
+- [JPG to PDF](https://mydocpro.co.in/jpg-to-pdf): Turn photos and scans into a PDF
+- [PDF to Image](https://mydocpro.co.in/pdf-to-image): Save PDF pages as JPG or PNG
+
+## Application and passport photos
+
+- [Exam Photo Presets](https://mydocpro.co.in/exam-photo): Prepare photos for application forms, with checklists for each exam
+- [Passport Photo Sheet](https://mydocpro.co.in/passport-sheet): Arrange passport photos on a 4×6 inch or A4 print sheet
+- [3.5 × 4.5 cm Photo Resizer](https://mydocpro.co.in/resize-image/3-5x4-5-cm): Resize a photo to 3.5 × 4.5 cm
+- [2 × 2.5 cm Photo Resizer](https://mydocpro.co.in/resize-image/2x2-5-cm): Resize a photo to 2 × 2.5 cm
+- [CM to Pixels Converter](https://mydocpro.co.in/cm-to-pixels): Convert width and height between cm and pixels at a chosen DPI
+- [Photo sizing in Hindi](https://mydocpro.co.in/hi): फोटो का सही आकार, आसान हिंदी में
+
+## Exam pages
+
+- [NEET UG](https://mydocpro.co.in/exam-photo/neet-ug): Photo, signature and hand impressions
+- [JEE Main](https://mydocpro.co.in/exam-photo/jee-main): Photo and signature
+- [UPSC](https://mydocpro.co.in/exam-photo/upsc): Photo and signature
+- [SSC](https://mydocpro.co.in/exam-photo/ssc): Signature for CGL, CHSL, MTS and GD
+- [IBPS](https://mydocpro.co.in/exam-photo/ibps): Photo, signature, thumb impression and declaration
+- [SBI PO](https://mydocpro.co.in/exam-photo/sbi-po): Photo, signature, thumb impression and declaration
+- [RRB NTPC](https://mydocpro.co.in/exam-photo/rrb-ntpc): Signature and travel certificate
+- [CUET UG](https://mydocpro.co.in/exam-photo/cuet-ug): Photo and signature
+- [GATE](https://mydocpro.co.in/exam-photo/gate): Photo and signature
+- [NDA](https://mydocpro.co.in/exam-photo/nda): Photo and signature
+- [CTET](https://mydocpro.co.in/exam-photo/ctet): Photo and signature
+
+## Guides
+
+- [All guides](https://mydocpro.co.in/guides): Index of photo and PDF guides
+- [Why was my exam photo rejected?](https://mydocpro.co.in/guides/exam-photo-rejected): Ten common reasons and fixes
+- [Reduce photo size in KB without blurry faces](https://mydocpro.co.in/guides/photo-under-20kb-50kb): Choosing a file size that keeps the face clear
+- [Photo and signature uploads](https://mydocpro.co.in/guides/photo-vs-signature): Size, format and clarity for each file
+- [Convert cm to pixels](https://mydocpro.co.in/guides/dpi-pixels-cm): How DPI, cm and pixels relate for prints and forms
+- [Scan multiple pages into one PDF](https://mydocpro.co.in/guides/scan-documents-on-phone): Scanning documents with a phone
+- [Scan a signature on a phone](https://mydocpro.co.in/guides/scan-signature-phone): Keeping thin pen strokes readable
+- [PDFs for portals with size limits](https://mydocpro.co.in/guides/pdf-government-size-limits): Merging and compressing before upload
+- [Passport photo size in India](https://mydocpro.co.in/guides/passport-photo-india): Dimensions, pixels and printing
+- [White background for an application photo](https://mydocpro.co.in/guides/white-application-background): Choosing a method and checking edges
+
+## About and support
+
+- [About](https://mydocpro.co.in/about): What MyDocPro does and how files are processed
+- [Help](https://mydocpro.co.in/help): Limits, offline use, installation and troubleshooting
+- [Contact](https://mydocpro.co.in/contact): Support and content corrections
+- [Privacy Policy](https://mydocpro.co.in/privacy): How data is handled
+
+## Optional
+
+- [Updates](https://mydocpro.co.in/updates): Recent tool improvements
+- [Terms of Use](https://mydocpro.co.in/terms): Terms for using the site

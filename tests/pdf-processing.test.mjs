@@ -3,6 +3,39 @@ import assert from "node:assert/strict";
 import { PDFDocument, degrees } from "pdf-lib";
 import { pageIndices } from "../src/page-indices.js";
 import { processPdf } from "../src/pdf-processing.js";
+import { readFile } from "node:fs/promises";
+
+test("interleaved exports reuse shared images", async () => {
+  const source = await PDFDocument.create();
+  const png = await readFile(new URL("photo.png", import.meta.url));
+  const image = await source.embedPng(png);
+  for (let i = 0; i < 30; i++) source.addPage([500 + i, 600]).drawImage(image);
+  const file = new File([await source.save()], "shared.pdf");
+  const other = await sourceFile();
+  const order = source.getPages().map((_, index) => ({ file, index })).reverse();
+  order.splice(1, 0, { file: other, index: 0, rotation: 90 });
+  for (const id of ["merge-pdf", "pdf-workbench"]) {
+    let output;
+    await processPdf(id, [file, other], {}, {
+      order, onOutput: (blob) => { output = blob; },
+    });
+    assert.ok(output.size < file.size * 2, "shared image should not be duplicated");
+    const pdf = await PDFDocument.load(await output.arrayBuffer());
+    assert.deepEqual(pdf.getPages().map((page) => page.getWidth()),
+      order.map((entry) => entry.file === other ? 300 : 500 + entry.index));
+    assert.equal(pdf.getPage(1).getRotation().angle, id === "merge-pdf" ? 90 : 180);
+  }
+});
+
+test("a PDF just inside the maximum is left intact", async () => {
+  const source = await sourceFile();
+  const file = new File([source, " ".repeat(9900 - source.size)], "fits.pdf");
+  const result = await processPdf("compress-pdf", [file], { target: "10" }, {
+    onOutput: () => assert.fail("Unnecessary recompression"),
+  });
+  assert.equal(result.skipped, true);
+  assert.match(result.message, /fits/);
+});
 
 async function sourceFile() {
   const pdf = await PDFDocument.create();

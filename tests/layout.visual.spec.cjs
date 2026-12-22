@@ -49,15 +49,16 @@ for (const route of [
       await page.locator(".ui-settings--compact").scrollIntoViewIfNeeded();
     }
     if (["resize-image", "compress-pdf"].includes(route)) {
-      const preview = await page.locator(".merge-canvas").boundingBox();
+      // Mobile uses display: contents on the desktop column wrapper.
+      const preview = await page.locator(".merge-page-editor").boundingBox();
       const options = await page
         .locator(".merge-controls > .ui-options-card")
         .boundingBox();
-      if (page.viewportSize().width >= 900)
+      if (page.viewportSize().width > 900)
         expect(
-          preview.x,
+          options.x,
           "Desktop settings sit beside the preview",
-        ).toBeGreaterThanOrEqual(options.x + options.width);
+        ).toBeGreaterThanOrEqual(preview.x + preview.width);
       else
         expect(
           options.y,

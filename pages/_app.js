@@ -32,11 +32,25 @@ import { catalogTool, listDocumentTools } from "../src/agent-catalog.js";
 import { LocaleProvider } from "../components/Locale.js";
 import { stripLocale } from "../src/localization.js";
 import "../src/localization.css";
+import "../src/workflow.css";
+import { tools } from "../src/tools.js";
 
 export default function App({ Component, pageProps }) {
   const locale = pageProps.locale || "en";
   const pageId =
     locale === "hi" ? stripLocale("/" + pageProps.id).slice(1) : pageProps.id;
+  useEffect(() => {
+    if (!tools.some(([id]) => id === pageId)) return;
+    try {
+      const recent = JSON.parse(localStorage.getItem("mdp-recent") || "[]");
+      localStorage.setItem(
+        "mdp-recent",
+        JSON.stringify(
+          [pageId, ...recent.filter((id) => id !== pageId)].slice(0, 4),
+        ),
+      );
+    } catch {}
+  }, [pageId]);
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);

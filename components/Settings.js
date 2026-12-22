@@ -55,6 +55,7 @@ export default function Settings({
                 {numeric && (
                   <input
                     {...props}
+                    inputMode={props.step === "any" ? "decimal" : "numeric"}
                     id={key}
                     value={values[key]}
                     disabled={busy}
@@ -137,6 +138,7 @@ export default function Settings({
                 {numeric ? (
                   <input
                     {...props}
+                    inputMode={props.step === "any" ? "decimal" : "numeric"}
                     className="range-exact"
                     id={key}
                     aria-label={t("{label} — exact value", { label })}

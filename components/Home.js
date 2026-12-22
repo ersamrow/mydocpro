@@ -10,8 +10,35 @@ import { Icon } from "./Shared.js";
 import ToolCards from "./ToolCards.js";
 import { tools } from "../src/tools.js";
 import { photoSizes, photoSizeHref } from "../src/photo-sizes.js";
-export default function Home({ heading, cards, examLinks }) {
+const featured = [
+  "compress-image",
+  "resize-image",
+  "merge-pdf",
+  "compress-pdf",
+  "jpg-to-pdf",
+  "signature",
+];
+const catalog = [
+  ...featured.map((id) => tools.find((t) => t[0] === id)),
+  ...tools.filter((t) => !featured.includes(t[0])),
+];
+function category([id, , , group]) {
+  return ["signature", "sign-pdf"].includes(id) ? "signature" : group;
+}
+export default function Home({ cards, examLinks }) {
   const router = useRouter();
+  const [recent, setRecent] = useState([]);
+  useEffect(() => {
+    try {
+      const ids = JSON.parse(localStorage.getItem("mdp-recent") || "[]");
+      setRecent(
+        ids
+          .map((id) => tools.find((t) => t[0] === id))
+          .filter(Boolean)
+          .slice(0, 4),
+      );
+    } catch {}
+  }, []);
   const [filter, setFilter] = useState("all"),
     [search, setSearch] = useState("");
   useEffect(() => {
@@ -24,23 +51,45 @@ export default function Home({ heading, cards, examLinks }) {
     setFilter(["image", "pdf"].includes(hash) ? hash : "all");
     if (hash) document.getElementById("tools")?.scrollIntoView();
   }, [router.asPath]);
-  const shown = tools.filter(
+  const shown = catalog.filter(
     (t) =>
-      (filter === "all" || t[3] === filter) &&
+      (filter === "all" || category(t) === filter) &&
       `${t[1]} ${t[2]}`.toLowerCase().includes(search.toLowerCase()),
   );
   return (
     <>
       <section className="hero">
         <div>
-          <span className="eyebrow">
-            <i /> SMALL TOOLS. BIG HELP.
-          </span>
-          <h1>{heading}</h1>
-          <p>
-            Resize a photo. Tidy up a PDF. Get that form submitted.
-            <br /> Free, simple tools that keep your files on your device.
-          </p>
+          <h1>Free image & PDF tools</h1>
+          <p>Prepare photos, signatures and documents for online forms.</p>
+          <div className="search">
+            <Icon name="search" />
+            <input
+              id="search"
+              aria-label="Search tools"
+              type="search"
+              placeholder="Search tools, e.g. resize or merge"
+              onKeyDown={(e) => {
+                if (e.key === "Enter")
+                  document.querySelector("#grid .card")?.focus();
+              }}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            {search && (
+              <Button
+                type="button"
+                className="clear-search"
+                aria-label="Clear search"
+                onClick={() => {
+                  setSearch("");
+                  document.getElementById("search")?.focus();
+                }}
+              >
+                ×
+              </Button>
+            )}
+          </div>
           <TrustBadges toolId="" />
         </div>
         <div className="art" aria-hidden="true">
@@ -70,6 +119,78 @@ export default function Home({ heading, cards, examLinks }) {
         </div>
       </section>
       <main className="main" id="tools">
+        {recent.length > 0 && !search && (
+          <div className="recent-tools">
+            <strong>Recently used</strong>
+            {recent.map(([id, title]) => (
+              <Link href={"/" + id} key={id}>
+                {title}
+              </Link>
+            ))}
+            <Button
+              className="secondary"
+              onClick={() => {
+                setRecent([]);
+                try {
+                  localStorage.removeItem("mdp-recent");
+                } catch {}
+              }}
+            >
+              Clear history
+            </Button>
+          </div>
+        )}
+        <div className="section-head">
+          <div>
+            <h2>{search ? "Search results" : "Browse tools"}</h2>
+          </div>
+        </div>
+        <div className="filters">
+          {[
+            ["all", "All tools", "grid2x2"],
+            ["image", "Image tools", "image"],
+            ["pdf", "PDF tools", "file-text"],
+            ["special", "Exam photos", "sparkles"],
+            ["signature", "Signatures", "pen-line"],
+          ].map(([id, label, icon]) => (
+            <Button
+              key={id}
+              aria-pressed={filter === id}
+              className={"filter " + (filter === id ? "active" : "")}
+              onClick={() => setFilter(id)}
+            >
+              <Icon name={icon} />
+              {label}
+              <span className="count">
+                {id === "all"
+                  ? tools.length
+                  : tools.filter((t) => category(t) === id).length}
+              </span>
+            </Button>
+          ))}
+          <span className="result-count" role="status">
+            {shown.length} {shown.length === 1 ? "tool" : "tools"} available
+          </span>
+        </div>
+        <ToolCards shown={shown} cards={cards}>
+          {!shown.length && (
+            <div className="empty">
+              <h3>No matching tools</h3>
+              <p>Try “photo” or “PDF”, or browse the full toolkit.</p>
+              <Button
+                className="secondary"
+                onClick={() => {
+                  setSearch("");
+                  setFilter("all");
+                  document.getElementById("search")?.focus();
+                }}
+              >
+                Show all tools
+              </Button>
+            </div>
+          )}
+        </ToolCards>
+        <ExamLinks exams={examLinks} />
         <div className="quick">
           <Icon name="zap" />
           <strong>IN A HURRY?</strong>
@@ -104,80 +225,7 @@ export default function Home({ heading, cards, examLinks }) {
             <Icon name="arrow-up-right" />
           </span>
         </div>
-        <div className="section-head">
-          <div>
-            <h2>Your everyday toolkit</h2>
-            <p>One less thing between you and “submitted”.</p>
-          </div>
-          <div className="search">
-            <Icon name="search" />
-            <input
-              id="search"
-              aria-label="Search tools"
-              placeholder="Find a tool…"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-            {search && (
-              <Button
-                type="button"
-                className="clear-search"
-                aria-label="Clear search"
-                onClick={() => {
-                  setSearch("");
-                  document.getElementById("search")?.focus();
-                }}
-              >
-                ×
-              </Button>
-            )}
-          </div>
-        </div>
-        <div className="filters">
-          {[
-            ["all", "All tools", "grid2x2"],
-            ["image", "Image tools", "image"],
-            ["pdf", "PDF tools", "file-text"],
-            ["special", "Photo essentials", "sparkles"],
-          ].map(([id, label, icon]) => (
-            <Button
-              key={id}
-              aria-pressed={filter === id}
-              className={"filter " + (filter === id ? "active" : "")}
-              onClick={() => setFilter(id)}
-            >
-              <Icon name={icon} />
-              {label}
-              <span className="count">
-                {id === "all"
-                  ? tools.length
-                  : tools.filter((t) => t[3] === id).length}
-              </span>
-            </Button>
-          ))}
-          <span className="result-count" role="status">
-            {shown.length} {shown.length === 1 ? "tool" : "tools"} available
-          </span>
-        </div>
-        <ToolCards shown={shown} cards={cards}>
-          {!shown.length && (
-            <div className="empty">
-              <h3>No matching tools</h3>
-              <p>Try “photo” or “PDF”, or browse the full toolkit.</p>
-              <Button
-                className="secondary"
-                onClick={() => {
-                  setSearch("");
-                  setFilter("all");
-                  document.getElementById("search")?.focus();
-                }}
-              >
-                Show all tools
-              </Button>
-            </div>
-          )}
-        </ToolCards>
-        <ExamLinks exams={examLinks} />
+
         <Card className="tool-guide">
           <h2>Choose a tool for your application documents</h2>
           <ul>

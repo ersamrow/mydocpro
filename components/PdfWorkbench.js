@@ -211,6 +211,7 @@ export default function PdfWorkbench({
         <ActionBar className="pdf-workbench-actions process-actions">
           <strong>
             {selected.length} of {pdf.entries.length} pages selected
+            {result && " · PDF · " + (result.size / 1000).toFixed(1) + " KB"}
           </strong>
           {!result && (
             <Button

@@ -117,6 +117,7 @@ try {
     "all-tools",
     "ui",
     "workflow",
+    "experience",
     "combined",
     "pdf-workbench",
     "productivity",

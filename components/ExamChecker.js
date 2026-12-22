@@ -29,7 +29,8 @@ function Row({ doc, result, onResult }) {
     setBusy(true);
     setProblem("");
     try {
-      if (file.size > 100 * 1048576) throw Error("Please use a file under 100 MB.");
+      if (file.size > 100 * 1048576)
+        throw Error("Please use a file under 100 MB.");
       const info = await inspectForExam(file);
       if (!alive.current) return;
       const checks = checkDocument(doc, info);
@@ -45,7 +46,9 @@ function Row({ doc, result, onResult }) {
   const spec = [
     doc.format,
     formatExamFileRange(doc),
-    ...formatExamDimensions(doc).filter((line) => line !== "See official notice"),
+    ...formatExamDimensions(doc).filter(
+      (line) => line !== "See official notice",
+    ),
   ].join(" · ");
   return (
     <li className={`ec-row ec-${result?.verdict || "idle"}`}>
@@ -66,7 +69,11 @@ function Row({ doc, result, onResult }) {
         accept={doc.format === "PDF" ? "application/pdf,.pdf" : "image/*"}
         onFiles={choose}
         disabled={busy}
-        title={result ? `Check another file for ${doc.label}` : `Drop your ${doc.label.toLowerCase()} file here`}
+        title={
+          result
+            ? `Check another file for ${doc.label}`
+            : `Drop your ${doc.label.toLowerCase()} file here`
+        }
         buttonLabel={`Choose ${doc.label.toLowerCase()} file`}
         className="ec-drop"
       />
@@ -115,6 +122,11 @@ export default function ExamChecker({ exam }) {
         {exam.shortName} requirements. Files are checked in your browser and are
         not uploaded.
       </p>
+      <div className="exam-meter" aria-hidden="true">
+        {exam.documents.map((doc) => (
+          <span key={doc.type} data-verdict={results[doc.type]?.verdict} />
+        ))}
+      </div>
       <p className="ec-summary" role="status">
         {checked.length
           ? `${ready.length} of ${exam.documents.length} documents ready` +

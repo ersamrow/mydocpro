@@ -1,3 +1,4 @@
+import PreviewZoom from "./PreviewZoom.js";
 import { Button } from "./ui.js";
 import { useEffect, useRef, useState } from "react";
 import { pdfRenderer, pageIndices } from "../src/processing.js";
@@ -76,12 +77,14 @@ function Zoom({ entry, rotation, onClose }) {
       </div>
       <div className="zoom-content" role="status">
         {message}
-        <canvas
-          ref={canvas}
-          role="img"
-          aria-label={`Page ${entry.index + 1} preview`}
-          hidden={!!message}
-        />
+        <PreviewZoom>
+          <canvas
+            ref={canvas}
+            role="img"
+            aria-label={`Page ${entry.index + 1} preview`}
+            hidden={!!message}
+          />
+        </PreviewZoom>
       </div>
     </dialog>
   );
@@ -203,8 +206,14 @@ export default function PdfEditor({
   // Keep only committed edits. Partial preview loads must not replace them.
   useEffect(() => {
     if ((workbench || compact) && pdf.ready)
-      savedPages.current = entries.map(({ file, index, selected, rotation }) =>
-        ({ file, index, selected, rotation }));
+      savedPages.current = entries.map(
+        ({ file, index, selected, rotation }) => ({
+          file,
+          index,
+          selected,
+          rotation,
+        }),
+      );
   }, [entries, pdf.ready, workbench, compact]);
   useEffect(() => {
     let disposed = false,
@@ -273,13 +282,25 @@ export default function PdfEditor({
           const remaining = new Set(list);
           const restored = [];
           for (const saved of savedPages.current) {
-            const page = list.find((item) =>
-              item.file === saved.file && item.index === saved.index && remaining.has(item));
+            const page = list.find(
+              (item) =>
+                item.file === saved.file &&
+                item.index === saved.index &&
+                remaining.has(item),
+            );
             if (!page) continue;
             remaining.delete(page);
-            restored.push({ ...page, selected: saved.selected, rotation: saved.rotation });
+            restored.push({
+              ...page,
+              selected: saved.selected,
+              rotation: saved.rotation,
+            });
           }
-          onPdf({ entries: [...restored, ...remaining], ready: true, error: "" });
+          onPdf({
+            entries: [...restored, ...remaining],
+            ready: true,
+            error: "",
+          });
         }
       } catch (e) {
         if (!disposed)
@@ -436,6 +457,58 @@ export default function PdfEditor({
           </section>
         ))}
       <div className="page-toolbar" hidden={readOnly}>
+        {(split || workbench) && (
+          <strong className="page-total" aria-live="polite">
+            {ordered.length} / {entries.length} selected
+          </strong>
+        )}
+        {workbench && (
+          <>
+            <Button
+              disabled={disabled || !selected.size}
+              onClick={() => {
+                remember();
+                commit(
+                  entries.map((e) =>
+                    selected.has(e.key)
+                      ? { ...e, rotation: ((e.rotation || 0) + 90) % 360 }
+                      : e,
+                  ),
+                );
+              }}
+            >
+              Rotate selected
+            </Button>
+            <Button
+              disabled={
+                disabled || !selected.size || selected.size === entries.length
+              }
+              onClick={() => {
+                remember();
+                commit([
+                  ...entries.filter((e) => selected.has(e.key)),
+                  ...entries.filter((e) => !selected.has(e.key)),
+                ]);
+              }}
+            >
+              Move selected to start
+            </Button>
+            <Button
+              disabled={
+                disabled || !selected.size || selected.size === entries.length
+              }
+              onClick={() => {
+                remember();
+                commit(entries.filter((e) => selected.has(e.key)));
+                setStatus(
+                  "Excluded pages removed from this view. Undo to restore them.",
+                );
+              }}
+            >
+              Remove excluded
+            </Button>
+          </>
+        )}
         {(split || workbench) &&
           [
             ["Select all", new Set(entries.map(selectionKey))],
@@ -460,6 +533,7 @@ export default function PdfEditor({
           ))}
         <Button
           className="secondary"
+          aria-label="↶ Undo"
           disabled={disabled || !history.length}
           onClick={() => {
             const prev = history.at(-1);
@@ -469,7 +543,7 @@ export default function PdfEditor({
             setStatus("Previous change restored.");
           }}
         >
-          ↶ Undo
+          ↶ Undo <span aria-hidden="true">({history.length})</span>
         </Button>
         <Button
           className="secondary"
@@ -540,7 +614,11 @@ export default function PdfEditor({
             <figure
               key={entry.key}
               className="page-thumbnail"
-              data-selected={workbench ? entry.selected !== false : undefined}
+              data-selected={
+                workbench || split
+                  ? selected.has(selectionKey(entry))
+                  : undefined
+              }
               draggable={compact && !disabled}
               onDragStart={
                 compact

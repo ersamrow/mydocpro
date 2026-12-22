@@ -144,6 +144,20 @@ export function Footer({ examLinks, pageId }) {
           )}
         </p>
         <WhatsAppChannel />
+        <a
+          className="google-source"
+          href="https://www.google.com/preferences/favorites?q=mydocpro.co.in"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src="/brand/google-source.svg"
+            width="293"
+            height="55"
+            loading="lazy"
+            alt={t("Add MyDocPro to your favorite sources on Google")}
+          />
+        </a>
       </div>
       <nav aria-labelledby="footer-projects">
         <h2 id="footer-projects">{t("Our Products")}</h2>

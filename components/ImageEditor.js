@@ -1,3 +1,5 @@
+import PreviewZoom from "./PreviewZoom.js";
+import { useDialogFocus } from "./dialog.js";
 import { Button } from "./ui.js";
 import { useEffect, useRef, useState } from "react";
 import { processImage } from "../src/processing.js";
@@ -10,6 +12,31 @@ export function BlobImage({ blob, alt, ...props }) {
   return url ? (
     <img {...props} src={url} alt={alt ?? t("Image preview")} />
   ) : null;
+}
+function InspectImage({ blob }) {
+  const { t } = useLocale();
+  const ref = useRef(null);
+  useDialogFocus(ref);
+  return (
+    <>
+      <Button className="inspect-open" onClick={() => ref.current.showModal()}>
+        {t("Expand preview")}
+      </Button>
+      <dialog
+        className="inspect-dialog"
+        ref={ref}
+        aria-label={t("Image preview")}
+      >
+        <div className="zoom-heading">
+          <strong>{t("Image preview")}</strong>
+          <Button onClick={() => ref.current.close()}>{t("Close")}</Button>
+        </div>
+        <PreviewZoom>
+          <BlobImage blob={blob} alt={t("Image preview")} />
+        </PreviewZoom>
+      </dialog>
+    </>
+  );
 }
 export default function ImageEditor({
   files,
@@ -99,6 +126,7 @@ export default function ImageEditor({
             />
           )}
         </div>
+        {result && <InspectImage blob={result} />}
         <p className="image-preview-note" role="status">
           {t(note)} {t("Apply this edit to update your download.")}
         </p>
@@ -119,9 +147,10 @@ export default function ImageEditor({
           values={values}
           onValues={onValues}
           busy={busy}
-          previewHeight={id === "resize-image" ? 220 : 380}
+          previewHeight={id === "resize-image" ? 330 : 400}
         />
       )}
+      {hasManipulator && result && <InspectImage blob={result} />}
       <ResultContainer
         className={hasManipulator ? "ui-preview-details" : undefined}
       >
@@ -199,6 +228,7 @@ export default function ImageEditor({
                   )}
                 </div>
               </div>
+              {!hasManipulator && result && <InspectImage blob={result} />}
               <p className="image-preview-note" role="status">
                 {t(note)}
               </p>

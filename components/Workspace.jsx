@@ -1,3 +1,4 @@
+import OutputFacts from "./OutputFacts.js";
 import TrustBadges from "./TrustBadges.js";
 import { useLocale } from "./Locale.js";
 import {
@@ -10,7 +11,7 @@ import {
 } from "./ui.js";
 import ExamLinks from "./ExamLinks.js";
 import WhatsAppChannel from "./WhatsAppChannel.js";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useCallback, Fragment, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -119,7 +120,8 @@ function DownloadActions({ outputs, onDownload }) {
   );
 }
 
-function ResultPreview({ result, onDownload }) {
+function ResultPreview({ result, onDownload, id, values }) {
+  const [imageSize, setImageSize] = useState(null);
   const { t } = useLocale();
   const image = [
     "image/jpeg",
@@ -136,20 +138,31 @@ function ResultPreview({ result, onDownload }) {
       {image && url && (
         <img
           src={url}
+          onLoad={({ currentTarget: img }) =>
+            setImageSize({
+              blob: result.blob,
+              size: [img.naturalWidth, img.naturalHeight],
+            })
+          }
           width="64"
           height="64"
           alt={t("Preview of {name}", { name: result.name })}
         />
       )}
-      <span>
+      <div className="file-report">
         <strong>{result.name}</strong>
-        <small>{size(result.blob.size)}</small>
+        <OutputFacts
+          blob={result.blob}
+          id={id}
+          values={values}
+          dimensions={imageSize?.blob === result.blob ? imageSize.size : null}
+        />
         {result.warnings?.map((warning) => (
           <small className="result-warning" key={warning}>
             {t(warning)}
           </small>
         ))}
-      </span>
+      </div>
       {url && (
         <Button
           as="a"
@@ -234,6 +247,11 @@ export default function Workspace({
     initialSettings,
     metaOverride?.url || id,
   );
+  const updatePdf = useCallback((next) => {
+    setPdf(next);
+    setOutputs([]);
+    setStatus("");
+  }, []);
   const upload = useRef(null),
     replace = useRef(false),
     alive = useRef(true),
@@ -491,7 +509,7 @@ export default function Workspace({
   const FileContainer = "div";
   const PreviewContainer = isMerge ? "details" : "div";
   const HelpContainer = Card;
-  const PreferenceContainer = isMerge || embedded ? "details" : "div";
+  const PreferenceContainer = id === "convert-image" ? "div" : "details";
   const Heading = embedded ? "h2" : "h1";
   const compactSettings = !["convert-image", "merge-pdf"].includes(id);
   const sideLayout = !isMerge;
@@ -586,7 +604,7 @@ export default function Workspace({
         <ol
           className="workflow-steps"
           aria-label={t("Tool workflow")}
-          hidden={sideLayout && files.length > 0}
+          hidden={embedded}
         >
           {(isMerge
             ? ["Add PDFs or images", "Arrange pages", "Merge & download"]
@@ -784,7 +802,7 @@ export default function Workspace({
                     onValues={onValues}
                     busy={busy || validating}
                     pdf={pdf}
-                    onPdf={setPdf}
+                    onPdf={updatePdf}
                   />
                 ) : (
                   <ImageEditor
@@ -796,15 +814,20 @@ export default function Workspace({
                   />
                 ))}
             </PreviewContainer>
-            {id === "compress-pdf" && files.length > 0 && (
-              values.target ? (
+            {id === "compress-pdf" &&
+              files.length > 0 &&
+              (values.target ? (
                 <p className="pdf-task-help">
-                  Resolution and JPEG quality are automatic. Clear the maximum PDF size to adjust them manually and preview the result.
+                  Resolution and JPEG quality are automatic. Clear the maximum
+                  PDF size to adjust them manually and preview the result.
                 </p>
               ) : (
-                <PdfQualityPreview file={files[0]} values={values} busy={busy} />
-              )
-            )}
+                <PdfQualityPreview
+                  file={files[0]}
+                  values={values}
+                  busy={busy}
+                />
+              ))}
           </div>
           <div className="merge-controls">
             {isMerge && (
@@ -999,35 +1022,36 @@ export default function Workspace({
                   }}
                   busy={busy || validating}
                 />
+
+                <div className="settings-toolbar">
+                  <Button
+                    className="secondary"
+                    disabled={busy || validating || !canUndo}
+                    onClick={undo}
+                  >
+                    {t("Undo settings")}
+                  </Button>
+                  <Button
+                    className="secondary"
+                    disabled={busy || validating}
+                    onClick={reset}
+                  >
+                    {t("Reset settings")}
+                  </Button>
+                </div>
                 <PreferenceContainer className="merge-preferences">
-                  {(isMerge || embedded) && (
-                    <summary>Preferences & reset</summary>
+                  {id !== "convert-image" && (
+                    <summary>{t("Preferences")}</summary>
                   )}
-                  <div className="settings-toolbar">
-                    <Button
-                      className="secondary"
-                      disabled={busy || validating || !canUndo}
-                      onClick={undo}
-                    >
-                      {t("Undo settings")}
-                    </Button>
-                    <Button
-                      className="secondary"
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={remember}
                       disabled={busy || validating}
-                      onClick={reset}
-                    >
-                      {t("Reset settings")}
-                    </Button>
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={remember}
-                        disabled={busy || validating}
-                        onChange={(e) => setRemember(e.target.checked)}
-                      />{" "}
-                      {t("Remember settings on this device")}
-                    </label>
-                  </div>
+                      onChange={(e) => setRemember(e.target.checked)}
+                    />{" "}
+                    {t("Remember settings on this device")}
+                  </label>
                   <p className="preference-note" role="status">
                     {t(storageNote)}
                   </p>
@@ -1050,6 +1074,8 @@ export default function Workspace({
                           : "{count} files ready to download",
                         { count: outputs.length },
                       ) +
+                      " · " +
+                      size(outputs.reduce((sum, r) => sum + r.blob.size, 0)) +
                       (error ? t(" · Some files could not be completed") : "")
                     : !isPdf
                       ? t(
@@ -1126,6 +1152,31 @@ export default function Workspace({
               {t(status)}
             </div>
             <div className="outputs ui-results" id="outputs" tabIndex={-1}>
+              {!!outputs.length && !busy && (
+                <div className="result-tools">
+                  <Button
+                    onClick={() => {
+                      setSettingsOpen(true);
+                      const panel = actionsRef.current?.closest(".workpanel");
+                      panel
+                        ?.querySelector(
+                          isMerge ? ".merge-page-editor" : ".ui-options-card",
+                        )
+                        ?.scrollIntoView({ block: "center" });
+                    }}
+                  >
+                    {t(isMerge ? "Arrange pages" : "Adjust settings")}
+                  </Button>
+                  <Button
+                    onClick={() => {
+                      replace.current = true;
+                      upload.current.click();
+                    }}
+                  >
+                    {t("Process another")}
+                  </Button>
+                </div>
+              )}
               {outputs.length > 0 && id !== "convert-image" && (
                 <div className="results-summary">
                   <h2>
@@ -1181,7 +1232,13 @@ export default function Workspace({
                 </p>
               )}
               {outputs.map((result, i) => (
-                <ResultPreview key={i} result={result} onDownload={onDownload} />
+                <ResultPreview
+                  id={id}
+                  values={values}
+                  key={i}
+                  result={result}
+                  onDownload={onDownload}
+                />
               ))}
             </div>
           </div>

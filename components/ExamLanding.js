@@ -122,6 +122,15 @@ export default function ExamLanding({ exam, relatedExams }) {
 
         {!exam.scaffold && (
           <div id="exam-prepare">
+            <div className="exam-source">
+              <strong>
+                {checked
+                  ? "Requirements checked on " + checked
+                  : "General guidance"}
+              </strong>
+              <a href={exam.sources[0].url}>Read the official notice ↗</a>
+              <a href="#ec-title">Check existing files ↓</a>
+            </div>
             <ExamDocumentTool key={exam.slug} exam={exam} />
           </div>
         )}

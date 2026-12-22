@@ -126,6 +126,18 @@ function ImagePreset({
               )
               .join(" · ")}
           </p>
+          <div className="exam-review">
+            <strong>Before you download</strong>
+            <ul>
+              {doc.rules.map((rule) => (
+                <li key={rule}>{rule}</li>
+              ))}
+            </ul>
+            <small>
+              Review the content yourself. File checks cover technical
+              requirements only.
+            </small>
+          </div>
           {doc.rangeNote && <p className={styles.hint}>{doc.rangeNote}</p>}
           {!hasFrame && (
             <p className={styles.hint}>
@@ -248,6 +260,20 @@ function ImagePreset({
       </div>
       {file && (
         <ActionBar className="process-actions">
+          {output && !busy && (
+            <strong
+              className="exam-verdict"
+              data-warning={!!output.issues.length}
+            >
+              {output.issues.length
+                ? "Review issues below"
+                : hasSize
+                  ? "File checks passed"
+                  : "Confirm limits in notice"}{" "}
+              · {(output.blob.size / 1000).toFixed(2)} KB · {output.width} ×{" "}
+              {output.height} px
+            </strong>
+          )}
           {output && outputUrl && !busy ? (
             <Button
               as="a"

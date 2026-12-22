@@ -73,10 +73,26 @@ const assert = require("node:assert/strict");
       buffer: Buffer.from(await b.save()),
     });
     await page.locator(".page-select input:enabled").nth(3).waitFor();
-    assert.equal(await page.getByRole("checkbox", { name: "Select a.pdf page 1" }).isChecked(), false);
+    assert.equal(
+      await page
+        .getByRole("checkbox", { name: "Select a.pdf page 1" })
+        .isChecked(),
+      false,
+    );
     await page.locator(".pdf-source-manager summary").click();
     await page.getByRole("button", { name: "Remove extra.pdf" }).click();
-    await page.waitForFunction(() => document.querySelectorAll(".page-select input:enabled").length === 3);
+    await page.waitForFunction(
+      () =>
+        document.querySelectorAll(".page-select input:enabled").length === 3,
+    );
+    await page.getByRole("button", { name: "Remove excluded" }).click();
+    assert.equal(await page.locator(".page-thumbnail").count(), 2);
+    await page.getByRole("button", { name: "↶ Undo", exact: true }).click();
+    assert.equal(await page.locator(".page-thumbnail").count(), 3);
+    for (const name of ["Rotate selected", "Move selected to start"]) {
+      await page.getByRole("button", { name, exact: true }).click();
+      await page.getByRole("button", { name: "↶ Undo", exact: true }).click();
+    }
     await make.click();
     const output = page.getByRole("link", {
       name: "Download PDF – free",

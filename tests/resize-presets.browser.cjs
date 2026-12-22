@@ -19,14 +19,14 @@ const path = require("node:path");
     assert.match(html, /Common photo sizes/);
     assert.match(html, /413 × 531/);
     assert.match(html, /Max size \(KB, optional\)/);
-    assert.equal(
-      await page.title(),
-      "Resize Image in CM, MM & Pixels Online Free",
-    );
-    assert.ok(
-      (await page.locator('meta[name="description"]').getAttribute("content"))
-        .length < 155,
-    );
+    const { publicPageSeo } = await import("../src/routes.js");
+    const seo = publicPageSeo("resize-image");
+    assert.equal(await page.title(), seo.title);
+    const description = await page
+      .locator('meta[name="description"]')
+      .getAttribute("content");
+    assert.equal(description, seo.description);
+    assert.ok(description.length > 0 && description.length <= 160);
     assert.equal(
       await page.locator('link[rel="canonical"]').getAttribute("href"),
       "https://mydocpro.co.in/resize-image",

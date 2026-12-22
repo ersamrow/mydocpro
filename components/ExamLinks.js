@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLocale } from "./Locale.js";
 export default function ExamLinks({
   exams,
@@ -5,6 +6,7 @@ export default function ExamLinks({
   checklists = false,
 }) {
   const { locale, t } = useLocale();
+  const [search, setSearch] = useState("");
   const links = exams?.filter((exam) => exam.checklistOnly === checklists);
   if (!links?.length) return null;
   if (checklists)
@@ -27,6 +29,11 @@ export default function ExamLinks({
         </ul>
       </nav>
     );
+  const matches = links.filter(({ shortName, slug }) =>
+    (shortName + " " + slug)
+      .toLowerCase()
+      .includes(search.trim().toLowerCase()),
+  );
   const heading =
     t(footer ? "Exam photo and signature tools" : "Choose your exam") +
     (locale === "hi" ? " (English)" : "");
@@ -38,8 +45,21 @@ export default function ExamLinks({
       aria-label={heading}
     >
       <h2>{heading}</h2>
+      {!footer && (
+        <input
+          className="exam-search"
+          type="search"
+          placeholder={t("Search exams by name")}
+          aria-label={t("Search exams by name")}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      )}
+      {!matches.length && (
+        <p role="status">{t("No matching exams. Try a shorter name.")}</p>
+      )}
       <ul>
-        {links.map(({ slug, shortName, description }) => (
+        {matches.map(({ slug, shortName, description }) => (
           <li key={slug}>
             <a href={"/exam-photo/" + slug}>
               {footer ? (

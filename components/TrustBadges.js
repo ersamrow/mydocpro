@@ -3,6 +3,7 @@ import { useLocale } from "./Locale.js";
 export default function TrustBadges({ toolId, claims = trustForTool(toolId) }) {
   const { t } = useLocale();
   const badges = [
+    toolId === "" && "Offline after setup",
     claims.free !== false && "100% Free",
     claims.noSignup !== false && "No sign-up",
     claims.noWatermark !== false && "No watermark",
